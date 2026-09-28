@@ -20,12 +20,15 @@ class _EligibilityScreenState extends State<EligibilityScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFA),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
                 // Logo
                 Container(
                   width: 60,
@@ -56,48 +59,18 @@ class _EligibilityScreenState extends State<EligibilityScreen> {
                   ),
                 ),
                 const SizedBox(height: 4),
-                const Text(
-                  'Government of India',
+                Text(
+                  l10n?.govtOfIndia ?? 'Government of India',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                     color: Color(0xFF757575),
                   ),
                 ),
-                const SizedBox(height: 24),
-                
-                // Step Indicator
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF3E8DF), // Soft beige background
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: const Text(
-                    'Step 1 of 4',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF3E2723), // Dark brown
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(height: 4, width: 36, decoration: BoxDecoration(color: const Color(0xFF6D4C41), borderRadius: BorderRadius.circular(2))),
-                    const SizedBox(width: 8),
-                    Container(height: 4, width: 36, decoration: BoxDecoration(color: const Color(0xFFF3E8DF), borderRadius: BorderRadius.circular(2))),
-                    const SizedBox(width: 8),
-                    Container(height: 4, width: 36, decoration: BoxDecoration(color: const Color(0xFFF3E8DF), borderRadius: BorderRadius.circular(2))),
-                    const SizedBox(width: 8),
-                    Container(height: 4, width: 36, decoration: BoxDecoration(color: const Color(0xFFF3E8DF), borderRadius: BorderRadius.circular(2))),
-                  ],
-                ),
                 const SizedBox(height: 32),
                 
+
                 // Title
                 Text(
                   l10n?.areYouSTStudent ?? 'Are you a Scheduled Tribe (ST) student?',
@@ -224,9 +197,19 @@ class _EligibilityScreenState extends State<EligibilityScreen> {
                   ),
                 ),
                 
-                const SizedBox(height: 40),
-                
-                // Continue Button
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            
+            // Bottom Actions (Pinned to bottom)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24.0, 0, 24.0, 24.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // Continue Button
                 SizedBox(
                   width: double.infinity,
                   height: 56,
@@ -284,9 +267,10 @@ class _EligibilityScreenState extends State<EligibilityScreen> {
                     ),
                   ],
                 ),
-              ],
+                ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

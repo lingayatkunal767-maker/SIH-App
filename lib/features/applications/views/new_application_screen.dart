@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/applications/views/scholarship_details_screen.dart';
+import 'package:sih_app/features/profile/views/create_profile_screen.dart';
 
 class NewApplicationScreen extends StatefulWidget {
   const NewApplicationScreen({super.key});
@@ -140,12 +141,10 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                       height: 56,
                       child: ElevatedButton(
                         onPressed: () {
-                          if (_selectedSchemeIndex == 1) {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (context) => const ScholarshipDetailsScreen()),
-                            );
-                          }
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => const CreateProfileScreen()),
+                          );
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: primaryBrown,
@@ -165,8 +164,6 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
-                            const SizedBox(width: 8),
-                            const Icon(Icons.arrow_forward, size: 20),
                           ],
                         ),
                       ),

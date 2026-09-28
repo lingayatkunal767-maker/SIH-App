@@ -525,4 +525,479 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get verifiedBadge => 'सत्यापित';
+
+  @override
+  String get documentsHeading => 'दस्तावेज़';
+
+  @override
+  String get requiredForApplication => 'आपके आवेदन के लिए आवश्यक';
+
+  @override
+  String get fourDocuments => '4 दस्तावेज़';
+
+  @override
+  String get scholarDigiVaultRecord => 'स्कॉलर डिजीवॉल्ट रिकॉर्ड';
+
+  @override
+  String get twoOfFourReady => '4 में से 2 तैयार';
+
+  @override
+  String get stCertificate => 'एसटी प्रमाणपत्र';
+
+  @override
+  String get verifiedFromDigiVault => 'सत्यापित • डिजीवॉल्ट से';
+
+  @override
+  String get incomeCertificate => 'आय प्रमाणपत्र (FY 23-24)';
+
+  @override
+  String get recentMarksheet => 'हालिया मार्कशीट (कक्षा 12 / डिग्री)';
+
+  @override
+  String get requiredNotYetLinked => 'आवश्यक • अभी तक लिंक नहीं';
+
+  @override
+  String get addButton => 'जोड़ें';
+
+  @override
+  String get selectSource => 'स्रोत चुनें';
+
+  @override
+  String get digilockerSource => 'डिजीलॉकर';
+
+  @override
+  String get digilockerDesc => 'आधिकारिक दस्तावेज़ प्राप्त करें';
+
+  @override
+  String get digivaultSource => 'डिजीवॉल्ट';
+
+  @override
+  String get digivaultDesc => 'सहेजा गया मौजूदा दस्तावेज़ चुनें';
+
+  @override
+  String get uploadSource => 'अपलोड करें';
+
+  @override
+  String get uploadDesc => 'फ़ोन से दस्तावेज़ जोड़ें';
+
+  @override
+  String get institutionVerificationCert => 'संस्थान सत्यापन प्रमाणपत्र';
+
+  @override
+  String get requiredAvailableInDigivault => 'आवश्यक • डिजीवॉल्ट में उपलब्ध';
+
+  @override
+  String get finalVerification => 'अंतिम सत्यापन';
+
+  @override
+  String get motaAy2425 => 'जनजातीय कार्य मंत्रालय • AY 2024–25';
+
+  @override
+  String get applicationReadiness => 'आवेदन की तैयारी';
+
+  @override
+  String get fourOfFourCompleted => '4 में से 4 पूरे हुए';
+
+  @override
+  String get personalInformation => 'व्यक्तिगत जानकारी';
+
+  @override
+  String get rahulGavitStCategory => 'राहुल गावित • ST श्रेणी';
+
+  @override
+  String get educationAndInstitution => 'शिक्षा और संस्थान';
+
+  @override
+  String get govtTribalSchool => 'शासकीय जनजातीय उच्चतर माध्यमिक';
+
+  @override
+  String get documentsLabel => 'दस्तावेज़';
+
+  @override
+  String get fourRequiredDocs => '4 आवश्यक दस्तावेज़';
+
+  @override
+  String get bankDbt => 'बैंक / DBT';
+
+  @override
+  String get aadhaarSeeded => 'आधार लिंक है';
+
+  @override
+  String get readyBadge => 'तैयार';
+
+  @override
+  String get confirmationText =>
+      'मैं पुष्टि करता हूं कि दी गई जानकारी सही है और सभी आधिकारिक जनजातीय रिकॉर्ड से मेल खाती है।';
+
+  @override
+  String get submitApplication => 'आवेदन जमा करें';
+
+  @override
+  String get dbtEnabledUnderPfms =>
+      'PFMS के तहत डायरेक्ट बेनिफिट ट्रांसफर (DBT) सक्षम है';
+
+  @override
+  String get applicationSubmittedTitle => 'आवेदन जमा किया गया';
+
+  @override
+  String get applicationSubmittedDesc =>
+      'आपका छात्रवृत्ति आवेदन सफलतापूर्वक जनजातीय कार्य मंत्रालय को जमा कर दिया गया है।';
+
+  @override
+  String get scholarshipLabel => 'छात्रवृत्ति';
+
+  @override
+  String get ay202425Pill => 'AY 2024–25';
+
+  @override
+  String get copyBtn => 'कॉपी';
+
+  @override
+  String get statusLabel => 'स्थिति';
+
+  @override
+  String get submittedStatusPill => 'जमा किया गया';
+
+  @override
+  String get submittedOnLabel => 'जमा करने की तिथि';
+
+  @override
+  String get todayTime => 'आज, सुबह 10:45';
+
+  @override
+  String get viewApplicationBtn => 'आवेदन देखें';
+
+  @override
+  String get doneBtn => 'पूर्ण';
+
+  @override
+  String get motaGovIndiaFooter => 'जनजातीय कार्य मंत्रालय • भारत सरकार';
+
+  @override
+  String get applicationDetailsTitle => 'आवेदन विवरण';
+
+  @override
+  String get schemeLabel => 'योजना';
+
+  @override
+  String get idLabel => 'ID';
+
+  @override
+  String get documentChecking => 'दस्तावेज़ की जाँच';
+
+  @override
+  String get applicationProgress => 'आवेदन की प्रगति';
+
+  @override
+  String get step3Of7 => '7 में से चरण 3';
+
+  @override
+  String get whereIsMyApplication => 'मेरा आवेदन कहाँ है?';
+
+  @override
+  String get statusSubmitted => 'जमा किया गया';
+
+  @override
+  String get statusInstituteCheck => 'संस्थान की जाँच';
+
+  @override
+  String get statusDocumentCheck => 'दस्तावेज़ की जाँच';
+
+  @override
+  String get checkingYourDocuments => 'आपके दस्तावेज़ों की जाँच हो रही है';
+
+  @override
+  String get statusFinalCheck => 'अंतिम जाँच';
+
+  @override
+  String get statusApproved => 'स्वीकृत';
+
+  @override
+  String get statusDbtMandate => 'DBT जनादेश';
+
+  @override
+  String get statusPaid => 'भुगतान किया गया';
+
+  @override
+  String get applicationHealthTitle => 'आवेदन का स्वास्थ्य';
+
+  @override
+  String get isEverythingReady => 'क्या सब कुछ तैयार है?';
+
+  @override
+  String get fourOfFive => '4 / 5';
+
+  @override
+  String get healthReady => 'तैयार';
+
+  @override
+  String get healthPersonal => 'व्यक्तिगत';
+
+  @override
+  String get healthStStatus => 'ST स्थिति';
+
+  @override
+  String get healthEducation => 'शिक्षा';
+
+  @override
+  String get healthInstitution => 'संस्थान';
+
+  @override
+  String get healthDocuments => 'दस्तावेज़';
+
+  @override
+  String get actionNeededTitle => 'कार्रवाई आवश्यक है';
+
+  @override
+  String get whatDoINeedToFix => 'मुझे क्या ठीक करना है?';
+
+  @override
+  String get incomeCertFix => 'आय प्रमाण पत्र';
+
+  @override
+  String get needsCorrection => 'सुधार की आवश्यकता है';
+
+  @override
+  String get fixBtn => 'ठीक करें';
+
+  @override
+  String get documentsSummary => '4 तैयार · 1 की आवश्यकता...';
+
+  @override
+  String get paymentTitle => 'भुगतान';
+
+  @override
+  String get notPaidYet => 'अभी तक भुगतान नहीं हुआ';
+
+  @override
+  String get motaUnifiedPortal => 'MOTA एकीकृत पोर्टल';
+
+  @override
+  String get documentVerification => 'दस्तावेज़ सत्यापन';
+
+  @override
+  String get needsCorrectionBadge => 'सुधार की आवश्यकता';
+
+  @override
+  String get incomeCertificateFy => 'आय प्रमाण पत्र\n(FY 2024–25)';
+
+  @override
+  String get whatIsWrong => 'क्या गलत है?';
+
+  @override
+  String get nameMismatchError => 'नाम आवेदन की जानकारी से मेल नहीं खाता।';
+
+  @override
+  String get whatToDo => 'क्या करें';
+
+  @override
+  String get uploadCorrectedCert => 'सुधारा हुआ आय प्रमाण पत्र अपलोड करें।';
+
+  @override
+  String get uploadAgainBtn => 'फिर से अपलोड करें';
+
+  @override
+  String get askJagoBtn => 'JAGO से पूछें';
+
+  @override
+  String get documentUploadMta => 'दस्तावेज़ अपलोड • MTA पोर्टल';
+
+  @override
+  String get incomeCertificateTitle => 'आय प्रमाण पत्र';
+
+  @override
+  String get chooseLinkValidCert =>
+      'अपना वैध आय प्रमाण पत्र चुनें और लिंक करें।';
+
+  @override
+  String get chooseDocSource => 'दस्तावेज़ स्रोत चुनें';
+
+  @override
+  String get digilockerFetchVerified =>
+      'सत्यापित डिजिटल दस्तावेज़ प्राप्त करें';
+
+  @override
+  String get digivaultChooseSaved => 'सहेजा गया सत्यापित दस्तावेज़ चुनें';
+
+  @override
+  String get uploadFromPhone => 'फोन से अपलोड करें';
+
+  @override
+  String get uploadPhoneDesc => 'PDF, JPG या PNG फ़ाइल • फोटो लेने का विकल्प';
+
+  @override
+  String get selectedBtn => 'चुना गया';
+
+  @override
+  String get selectedDocumentLabel => 'चुना हुआ दस्तावेज़';
+
+  @override
+  String get verifiedBadgeGreen => 'सत्यापित';
+
+  @override
+  String get annualFamilyIncome => 'वार्षिक पारिवारिक आय';
+
+  @override
+  String get fromDigivault => 'DigiVault से';
+
+  @override
+  String get changeBtn => 'बदलें';
+
+  @override
+  String get continueArrowBtn => 'जारी रखें';
+
+  @override
+  String get verifiedDocsLinkDesc =>
+      'सत्यापित दस्तावेज़ सीधे आपके छात्रवृत्ति आवेदन से लिंक होते हैं।';
+
+  @override
+  String get applicationRefLabel => 'आवेदन संदर्भ';
+
+  @override
+  String get eLockerSyncBadge => 'ई-लॉकर सिंक';
+
+  @override
+  String get stateRevenueRegistry =>
+      'राज्य राजस्व और भूमि रजिस्ट्री • जारी 2024';
+
+  @override
+  String get statusCheckingBadge => 'जांच हो रही है';
+
+  @override
+  String get statusUploadedTitle => 'अपलोड किया गया';
+
+  @override
+  String get statusUploadedDesc => 'दस्तावेज़ सुरक्षित रूप से प्राप्त हुआ';
+
+  @override
+  String get statusCheckingTitle => 'जांच हो रही है';
+
+  @override
+  String get statusCheckingDesc => 'स्वचालित मुहर और वैधता सत्यापन';
+
+  @override
+  String get statusVerifiedTitle => 'सत्यापित';
+
+  @override
+  String get statusVerifiedDesc => 'अंतिम डोजियर जमा करने के लिए तैयार';
+
+  @override
+  String get documentBeingChecked => 'आपके दस्तावेज़ की जांच की जा रही है।';
+
+  @override
+  String get nationalTribalPortalFooter =>
+      'राष्ट्रीय जनजातीय छात्रवृत्ति पोर्टल • प्रत्यक्ष लाभ हस्तांतरण';
+
+  @override
+  String get applicationUnderVerificationMsg => 'आवेदन सत्यापन के अधीन है';
+
+  @override
+  String get newApplicationTitle => 'नया आवेदन';
+
+  @override
+  String get backToApplications => 'आवेदन पर वापस जाएं';
+
+  @override
+  String get checkScholarshipStatus => 'छात्रवृत्ति की स्थिति जांचें';
+
+  @override
+  String get verifyingActiveScholarships =>
+      'शैक्षणिक वर्ष 2024-25 के लिए सक्रिय छात्रवृत्ति का सत्यापन।';
+
+  @override
+  String get underVerificationBadge => 'सत्यापन प्रक्रिया में';
+
+  @override
+  String get academicYearLabel => 'शैक्षणिक वर्ष: AY 2024–25';
+
+  @override
+  String get applicationIdLabel => 'आवेदन आईडी: #MOTA-2024-88412';
+
+  @override
+  String get currentStatusLabel => 'वर्तमान स्थिति';
+
+  @override
+  String get underVerificationStatus => 'सत्यापन प्रक्रिया में';
+
+  @override
+  String get alreadyHaveAppTitle =>
+      'आपके पास पहले से ही एक छात्रवृत्ति आवेदन प्रगति पर है।';
+
+  @override
+  String get alreadyHaveAppDesc =>
+      'मंत्रालय के दिशानिर्देशों के तहत एक छात्र एक समय में केवल एक छात्रवृत्ति प्राप्त कर सकता है।';
+
+  @override
+  String get backBtn => 'वापस';
+
+  @override
+  String get askJagoTitle => 'जागो से पूछें';
+
+  @override
+  String get askJagoDesc => 'जनजातीय वॉयस असिस्टेंट';
+
+  @override
+  String get bolKeJaaneinBtn => 'बोल के जानें';
+
+  @override
+  String get govtOfIndia => 'भारत सरकार';
+
+  @override
+  String get verifyYourIdentity => 'अपनी पहचान सत्यापित करें';
+
+  @override
+  String get govIndiaVerification => 'भारत सरकार सत्यापन';
+
+  @override
+  String get verifyThroughDigilocker => 'डिजीलॉकर के\nमाध्यम से सत्यापित करें';
+
+  @override
+  String get verifyAction => 'सत्यापित करें';
+
+  @override
+  String get fetchCertDigilocker =>
+      'डिजीलॉकर से अपना आधिकारिक अनुसूचित जनजाति प्रमाणपत्र सुरक्षित रूप से प्राप्त करें';
+
+  @override
+  String get stCasteCertificateTitle => 'एसटी जाति प्रमाणपत्र';
+
+  @override
+  String get digivaultStored => 'डिजीवॉल्ट\nमें सुरक्षित';
+
+  @override
+  String get certificateNo => 'प्रमाणपत्र क्र.';
+
+  @override
+  String get issuedAuthority => 'जारीकर्ता प्राधिकारी';
+
+  @override
+  String get createProfile => 'प्रोफ़ाइल बनाएँ';
+
+  @override
+  String get yourDetails => 'आपका विवरण';
+
+  @override
+  String get verifyProfileInfo =>
+      'अपनी प्रोफ़ाइल जानकारी सत्यापित करें और पूर्ण करें';
+
+  @override
+  String get fullName => 'पूरा नाम';
+
+  @override
+  String get dateOfBirth => 'जन्म तिथि';
+
+  @override
+  String get gender => 'लिंग';
+
+  @override
+  String get emailAddress => 'ईमेल पता';
+
+  @override
+  String get enterEmailAddress => 'ईमेल पता दर्ज करें';
+
+  @override
+  String get stateTitle => 'राज्य';
+
+  @override
+  String get districtTitle => 'ज़िला';
 }

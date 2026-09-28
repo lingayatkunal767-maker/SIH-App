@@ -89,11 +89,11 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 16),
 
             // Language Selector
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
+            Material(
+              color: Colors.white,
+              shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE0E0E0)),
+                side: const BorderSide(color: Color(0xFFE0E0E0)),
               ),
               child: ListTile(
                 leading: const Icon(Icons.language, color: Color(0xFF6D4C41)),
@@ -126,11 +126,11 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 16),
 
             // Logout Button
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
+            Material(
+              color: Colors.white,
+              shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE0E0E0)),
+                side: const BorderSide(color: Color(0xFFE0E0E0)),
               ),
               child: ListTile(
                 onTap: () {

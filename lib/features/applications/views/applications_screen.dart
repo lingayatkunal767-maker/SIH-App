@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/applications/views/new_application_screen.dart';
+import 'package:sih_app/features/applications/views/check_scholarship_status_screen.dart';
 
 class ApplicationsScreen extends StatelessWidget {
   final Function(int) onNavigate;
@@ -330,7 +331,14 @@ class ApplicationsScreen extends StatelessWidget {
                       width: double.infinity,
                       height: 44,
                       child: OutlinedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const CheckScholarshipStatusScreen(),
+                            ),
+                          );
+                        },
                         style: OutlinedButton.styleFrom(
                           foregroundColor: primaryBrown,
                           side: BorderSide(color: primaryBrown, width: 1.5),
@@ -483,8 +491,6 @@ class ApplicationsScreen extends StatelessWidget {
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
-                            const SizedBox(width: 8),
-                            const Icon(Icons.arrow_forward, size: 16),
                           ],
                         ),
                       ),

@@ -79,7 +79,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accessScholarshipServices => 'Access your scholarship services';
 
   @override
-  String get mobileNumber => 'MOBILE NUMBER';
+  String get mobileNumber => 'Mobile Number';
 
   @override
   String get enterMobileNumber => 'Enter 10-digit mobile number';
@@ -524,4 +524,483 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verifiedBadge => 'Verified';
+
+  @override
+  String get documentsHeading => 'Documents';
+
+  @override
+  String get requiredForApplication => 'Required for your application';
+
+  @override
+  String get fourDocuments => '4 Documents';
+
+  @override
+  String get scholarDigiVaultRecord => 'Scholar DigiVault Record';
+
+  @override
+  String get twoOfFourReady => '2 OF 4 READY';
+
+  @override
+  String get stCertificate => 'ST Certificate';
+
+  @override
+  String get verifiedFromDigiVault => 'Verified • From DigiVault';
+
+  @override
+  String get incomeCertificate => 'Income Certificate (FY 23-24)';
+
+  @override
+  String get recentMarksheet => 'Recent Marksheet (Class 12 / Degree)';
+
+  @override
+  String get requiredNotYetLinked => 'Required • Not yet linked';
+
+  @override
+  String get addButton => 'Add';
+
+  @override
+  String get selectSource => 'SELECT SOURCE';
+
+  @override
+  String get digilockerSource => 'DigiLocker';
+
+  @override
+  String get digilockerDesc => 'Fetch an official document';
+
+  @override
+  String get digivaultSource => 'DigiVault';
+
+  @override
+  String get digivaultDesc => 'Choose an existing saved document';
+
+  @override
+  String get uploadSource => 'Upload';
+
+  @override
+  String get uploadDesc => 'Add a document from the phone';
+
+  @override
+  String get institutionVerificationCert =>
+      'Institution Verification Certificate';
+
+  @override
+  String get requiredAvailableInDigivault =>
+      'Required • Available in DigiVault';
+
+  @override
+  String get finalVerification => 'FINAL VERIFICATION';
+
+  @override
+  String get motaAy2425 => 'Ministry of Tribal Affairs • AY 2024–25';
+
+  @override
+  String get applicationReadiness => 'Application Readiness';
+
+  @override
+  String get fourOfFourCompleted => '4 of 4 Completed';
+
+  @override
+  String get personalInformation => 'Personal Information';
+
+  @override
+  String get rahulGavitStCategory => 'Rahul Gavit • ST Category';
+
+  @override
+  String get educationAndInstitution => 'Education & Institution';
+
+  @override
+  String get govtTribalSchool => 'Govt. Tribal Higher Secondary';
+
+  @override
+  String get documentsLabel => 'Documents';
+
+  @override
+  String get fourRequiredDocs => '4 required documents';
+
+  @override
+  String get bankDbt => 'Bank / DBT';
+
+  @override
+  String get aadhaarSeeded => 'Aadhaar seeded';
+
+  @override
+  String get readyBadge => 'Ready';
+
+  @override
+  String get confirmationText =>
+      'I confirm that the information provided is correct and matches all official tribal records.';
+
+  @override
+  String get submitApplication => 'Submit Application';
+
+  @override
+  String get dbtEnabledUnderPfms =>
+      'Direct Benefit Transfer (DBT) enabled under PFMS';
+
+  @override
+  String get applicationSubmittedTitle => 'Application Submitted';
+
+  @override
+  String get applicationSubmittedDesc =>
+      'Your scholarship application has been successfully submitted to the Ministry of Tribal Affairs.';
+
+  @override
+  String get scholarshipLabel => 'Scholarship';
+
+  @override
+  String get ay202425Pill => 'AY 2024–25';
+
+  @override
+  String get copyBtn => 'Copy';
+
+  @override
+  String get statusLabel => 'Status';
+
+  @override
+  String get submittedStatusPill => 'SUBMITTED';
+
+  @override
+  String get submittedOnLabel => 'Submitted On';
+
+  @override
+  String get todayTime => 'Today, 10:45 AM';
+
+  @override
+  String get viewApplicationBtn => 'View Application';
+
+  @override
+  String get doneBtn => 'Done';
+
+  @override
+  String get motaGovIndiaFooter =>
+      'MINISTRY OF TRIBAL AFFAIRS • GOVERNMENT OF INDIA';
+
+  @override
+  String get applicationDetailsTitle => 'Application Details';
+
+  @override
+  String get schemeLabel => 'SCHEME';
+
+  @override
+  String get idLabel => 'ID';
+
+  @override
+  String get documentChecking => 'DOCUMENT CHECKING';
+
+  @override
+  String get applicationProgress => 'Application Progress';
+
+  @override
+  String get step3Of7 => 'STEP 3 OF 7';
+
+  @override
+  String get whereIsMyApplication => 'Where is my application?';
+
+  @override
+  String get statusSubmitted => 'Submitted';
+
+  @override
+  String get statusInstituteCheck => 'Institute Check';
+
+  @override
+  String get statusDocumentCheck => 'Document Check';
+
+  @override
+  String get checkingYourDocuments => 'Checking your documents';
+
+  @override
+  String get statusFinalCheck => 'Final Check';
+
+  @override
+  String get statusApproved => 'Approved';
+
+  @override
+  String get statusDbtMandate => 'DBT Mandate';
+
+  @override
+  String get statusPaid => 'Paid';
+
+  @override
+  String get applicationHealthTitle => 'Application Health';
+
+  @override
+  String get isEverythingReady => 'Is everything ready?';
+
+  @override
+  String get fourOfFive => '4 / 5';
+
+  @override
+  String get healthReady => 'READY';
+
+  @override
+  String get healthPersonal => 'Personal';
+
+  @override
+  String get healthStStatus => 'ST Status';
+
+  @override
+  String get healthEducation => 'Education';
+
+  @override
+  String get healthInstitution => 'Institution';
+
+  @override
+  String get healthDocuments => 'Documents';
+
+  @override
+  String get actionNeededTitle => 'Action Needed';
+
+  @override
+  String get whatDoINeedToFix => 'What do I need to fix?';
+
+  @override
+  String get incomeCertFix => 'Income Certificate';
+
+  @override
+  String get needsCorrection => 'Needs correction';
+
+  @override
+  String get fixBtn => 'Fix';
+
+  @override
+  String get documentsSummary => '4 ready · 1 need...';
+
+  @override
+  String get paymentTitle => 'Payment';
+
+  @override
+  String get notPaidYet => 'Not paid yet';
+
+  @override
+  String get motaUnifiedPortal => 'MOTA UNIFIED PORTAL';
+
+  @override
+  String get documentVerification => 'DOCUMENT VERIFICATION';
+
+  @override
+  String get needsCorrectionBadge => 'NEEDS CORRECTION';
+
+  @override
+  String get incomeCertificateFy => 'Income Certificate\n(FY 2024–25)';
+
+  @override
+  String get whatIsWrong => 'WHAT IS WRONG?';
+
+  @override
+  String get nameMismatchError =>
+      'Name does not match the application information.';
+
+  @override
+  String get whatToDo => 'WHAT TO DO';
+
+  @override
+  String get uploadCorrectedCert => 'Upload a corrected income certificate.';
+
+  @override
+  String get uploadAgainBtn => 'Upload Again';
+
+  @override
+  String get askJagoBtn => 'Ask JAGO';
+
+  @override
+  String get documentUploadMta => 'DOCUMENT UPLOAD • MTA PORTAL';
+
+  @override
+  String get incomeCertificateTitle => 'Income Certificate';
+
+  @override
+  String get chooseLinkValidCert =>
+      'Choose and link your valid income certificate.';
+
+  @override
+  String get chooseDocSource => 'CHOOSE DOCUMENT SOURCE';
+
+  @override
+  String get digilockerFetchVerified => 'Fetch verified digital document';
+
+  @override
+  String get digivaultChooseSaved => 'Choose a saved verified document';
+
+  @override
+  String get uploadFromPhone => 'Upload from Phone';
+
+  @override
+  String get uploadPhoneDesc => 'PDF, JPG or PNG file • Option to take photo';
+
+  @override
+  String get selectedBtn => 'Selected';
+
+  @override
+  String get selectedDocumentLabel => 'SELECTED DOCUMENT';
+
+  @override
+  String get verifiedBadgeGreen => 'VERIFIED';
+
+  @override
+  String get annualFamilyIncome => 'Annual Family Income';
+
+  @override
+  String get fromDigivault => 'From DigiVault';
+
+  @override
+  String get changeBtn => 'Change';
+
+  @override
+  String get continueArrowBtn => 'Continue';
+
+  @override
+  String get verifiedDocsLinkDesc =>
+      'Verified documents link directly to your scholarship application.';
+
+  @override
+  String get applicationRefLabel => 'APPLICATION REF';
+
+  @override
+  String get eLockerSyncBadge => 'e-Locker Sync';
+
+  @override
+  String get stateRevenueRegistry =>
+      'State Revenue & Land Registry • Issued 2024';
+
+  @override
+  String get statusCheckingBadge => 'Checking';
+
+  @override
+  String get statusUploadedTitle => 'Uploaded';
+
+  @override
+  String get statusUploadedDesc => 'Document securely received';
+
+  @override
+  String get statusCheckingTitle => 'Checking';
+
+  @override
+  String get statusCheckingDesc => 'Automated seal & validity validation';
+
+  @override
+  String get statusVerifiedTitle => 'Verified';
+
+  @override
+  String get statusVerifiedDesc => 'Ready for final dossier submission';
+
+  @override
+  String get documentBeingChecked => 'Your document is being checked.';
+
+  @override
+  String get nationalTribalPortalFooter =>
+      'NATIONAL TRIBAL SCHOLARSHIP PORTAL • DIRECT BENEFIT TRANSFER';
+
+  @override
+  String get applicationUnderVerificationMsg =>
+      'Application is under verification';
+
+  @override
+  String get newApplicationTitle => 'New Application';
+
+  @override
+  String get backToApplications => 'Back to Applications';
+
+  @override
+  String get checkScholarshipStatus => 'Check Scholarship Status';
+
+  @override
+  String get verifyingActiveScholarships =>
+      'Verifying active scholarships for Academic Year 2024–25.';
+
+  @override
+  String get underVerificationBadge => 'UNDER VERIFICATION';
+
+  @override
+  String get academicYearLabel => 'Academic Year: AY 2024–25';
+
+  @override
+  String get applicationIdLabel => 'Application ID: #MOTA-2024-88412';
+
+  @override
+  String get currentStatusLabel => 'Current Status';
+
+  @override
+  String get underVerificationStatus => 'Under Verification';
+
+  @override
+  String get alreadyHaveAppTitle =>
+      'You already have a scholarship application in progress.';
+
+  @override
+  String get alreadyHaveAppDesc =>
+      'A student can receive only one scholarship at a time under Ministry guidelines.';
+
+  @override
+  String get backBtn => 'Back';
+
+  @override
+  String get askJagoTitle => 'Ask JAGO';
+
+  @override
+  String get askJagoDesc => 'TRIBAL VOICE ASSISTANT';
+
+  @override
+  String get bolKeJaaneinBtn => 'Bol Ke Jaanein';
+
+  @override
+  String get govtOfIndia => 'Government of India';
+
+  @override
+  String get verifyYourIdentity => 'Verify Your Identity';
+
+  @override
+  String get govIndiaVerification => 'Government of India Verification';
+
+  @override
+  String get verifyThroughDigilocker => 'Verify through\nDigiLocker';
+
+  @override
+  String get verifyAction => 'Verify';
+
+  @override
+  String get fetchCertDigilocker =>
+      'Fetch your official Scheduled Tribe certificate securely from DigiLocker';
+
+  @override
+  String get stCasteCertificateTitle => 'ST Caste Certificate';
+
+  @override
+  String get digivaultStored => 'DigiVault\nStored';
+
+  @override
+  String get certificateNo => 'Certificate No.';
+
+  @override
+  String get issuedAuthority => 'Issued Authority';
+
+  @override
+  String get createProfile => 'Create Profile';
+
+  @override
+  String get yourDetails => 'Your Details';
+
+  @override
+  String get verifyProfileInfo =>
+      'Verify and complete your profile information';
+
+  @override
+  String get fullName => 'Full Name';
+
+  @override
+  String get dateOfBirth => 'Date of Birth';
+
+  @override
+  String get gender => 'Gender';
+
+  @override
+  String get emailAddress => 'Email Address';
+
+  @override
+  String get enterEmailAddress => 'Enter email address';
+
+  @override
+  String get stateTitle => 'State';
+
+  @override
+  String get districtTitle => 'District';
 }

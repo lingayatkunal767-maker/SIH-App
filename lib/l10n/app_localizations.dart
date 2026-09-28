@@ -239,7 +239,7 @@ abstract class AppLocalizations {
   /// No description provided for @mobileNumber.
   ///
   /// In en, this message translates to:
-  /// **'MOBILE NUMBER'**
+  /// **'Mobile Number'**
   String get mobileNumber;
 
   /// No description provided for @enterMobileNumber.
@@ -1105,6 +1105,930 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Verified'**
   String get verifiedBadge;
+
+  /// No description provided for @documentsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get documentsHeading;
+
+  /// No description provided for @requiredForApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Required for your application'**
+  String get requiredForApplication;
+
+  /// No description provided for @fourDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'4 Documents'**
+  String get fourDocuments;
+
+  /// No description provided for @scholarDigiVaultRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholar DigiVault Record'**
+  String get scholarDigiVaultRecord;
+
+  /// No description provided for @twoOfFourReady.
+  ///
+  /// In en, this message translates to:
+  /// **'2 OF 4 READY'**
+  String get twoOfFourReady;
+
+  /// No description provided for @stCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'ST Certificate'**
+  String get stCertificate;
+
+  /// No description provided for @verifiedFromDigiVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified • From DigiVault'**
+  String get verifiedFromDigiVault;
+
+  /// No description provided for @incomeCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Income Certificate (FY 23-24)'**
+  String get incomeCertificate;
+
+  /// No description provided for @recentMarksheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Marksheet (Class 12 / Degree)'**
+  String get recentMarksheet;
+
+  /// No description provided for @requiredNotYetLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Required • Not yet linked'**
+  String get requiredNotYetLinked;
+
+  /// No description provided for @addButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addButton;
+
+  /// No description provided for @selectSource.
+  ///
+  /// In en, this message translates to:
+  /// **'SELECT SOURCE'**
+  String get selectSource;
+
+  /// No description provided for @digilockerSource.
+  ///
+  /// In en, this message translates to:
+  /// **'DigiLocker'**
+  String get digilockerSource;
+
+  /// No description provided for @digilockerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch an official document'**
+  String get digilockerDesc;
+
+  /// No description provided for @digivaultSource.
+  ///
+  /// In en, this message translates to:
+  /// **'DigiVault'**
+  String get digivaultSource;
+
+  /// No description provided for @digivaultDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an existing saved document'**
+  String get digivaultDesc;
+
+  /// No description provided for @uploadSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get uploadSource;
+
+  /// No description provided for @uploadDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a document from the phone'**
+  String get uploadDesc;
+
+  /// No description provided for @institutionVerificationCert.
+  ///
+  /// In en, this message translates to:
+  /// **'Institution Verification Certificate'**
+  String get institutionVerificationCert;
+
+  /// No description provided for @requiredAvailableInDigivault.
+  ///
+  /// In en, this message translates to:
+  /// **'Required • Available in DigiVault'**
+  String get requiredAvailableInDigivault;
+
+  /// No description provided for @finalVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'FINAL VERIFICATION'**
+  String get finalVerification;
+
+  /// No description provided for @motaAy2425.
+  ///
+  /// In en, this message translates to:
+  /// **'Ministry of Tribal Affairs • AY 2024–25'**
+  String get motaAy2425;
+
+  /// No description provided for @applicationReadiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Readiness'**
+  String get applicationReadiness;
+
+  /// No description provided for @fourOfFourCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'4 of 4 Completed'**
+  String get fourOfFourCompleted;
+
+  /// No description provided for @personalInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Information'**
+  String get personalInformation;
+
+  /// No description provided for @rahulGavitStCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Rahul Gavit • ST Category'**
+  String get rahulGavitStCategory;
+
+  /// No description provided for @educationAndInstitution.
+  ///
+  /// In en, this message translates to:
+  /// **'Education & Institution'**
+  String get educationAndInstitution;
+
+  /// No description provided for @govtTribalSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Govt. Tribal Higher Secondary'**
+  String get govtTribalSchool;
+
+  /// No description provided for @documentsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get documentsLabel;
+
+  /// No description provided for @fourRequiredDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'4 required documents'**
+  String get fourRequiredDocs;
+
+  /// No description provided for @bankDbt.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank / DBT'**
+  String get bankDbt;
+
+  /// No description provided for @aadhaarSeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Aadhaar seeded'**
+  String get aadhaarSeeded;
+
+  /// No description provided for @readyBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get readyBadge;
+
+  /// No description provided for @confirmationText.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm that the information provided is correct and matches all official tribal records.'**
+  String get confirmationText;
+
+  /// No description provided for @submitApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Application'**
+  String get submitApplication;
+
+  /// No description provided for @dbtEnabledUnderPfms.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct Benefit Transfer (DBT) enabled under PFMS'**
+  String get dbtEnabledUnderPfms;
+
+  /// No description provided for @applicationSubmittedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Submitted'**
+  String get applicationSubmittedTitle;
+
+  /// No description provided for @applicationSubmittedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your scholarship application has been successfully submitted to the Ministry of Tribal Affairs.'**
+  String get applicationSubmittedDesc;
+
+  /// No description provided for @scholarshipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholarship'**
+  String get scholarshipLabel;
+
+  /// No description provided for @ay202425Pill.
+  ///
+  /// In en, this message translates to:
+  /// **'AY 2024–25'**
+  String get ay202425Pill;
+
+  /// No description provided for @copyBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copyBtn;
+
+  /// No description provided for @statusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get statusLabel;
+
+  /// No description provided for @submittedStatusPill.
+  ///
+  /// In en, this message translates to:
+  /// **'SUBMITTED'**
+  String get submittedStatusPill;
+
+  /// No description provided for @submittedOnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted On'**
+  String get submittedOnLabel;
+
+  /// No description provided for @todayTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, 10:45 AM'**
+  String get todayTime;
+
+  /// No description provided for @viewApplicationBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'View Application'**
+  String get viewApplicationBtn;
+
+  /// No description provided for @doneBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get doneBtn;
+
+  /// No description provided for @motaGovIndiaFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'MINISTRY OF TRIBAL AFFAIRS • GOVERNMENT OF INDIA'**
+  String get motaGovIndiaFooter;
+
+  /// No description provided for @applicationDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Details'**
+  String get applicationDetailsTitle;
+
+  /// No description provided for @schemeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SCHEME'**
+  String get schemeLabel;
+
+  /// No description provided for @idLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ID'**
+  String get idLabel;
+
+  /// No description provided for @documentChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'DOCUMENT CHECKING'**
+  String get documentChecking;
+
+  /// No description provided for @applicationProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Progress'**
+  String get applicationProgress;
+
+  /// No description provided for @step3Of7.
+  ///
+  /// In en, this message translates to:
+  /// **'STEP 3 OF 7'**
+  String get step3Of7;
+
+  /// No description provided for @whereIsMyApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is my application?'**
+  String get whereIsMyApplication;
+
+  /// No description provided for @statusSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get statusSubmitted;
+
+  /// No description provided for @statusInstituteCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Institute Check'**
+  String get statusInstituteCheck;
+
+  /// No description provided for @statusDocumentCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Document Check'**
+  String get statusDocumentCheck;
+
+  /// No description provided for @checkingYourDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your documents'**
+  String get checkingYourDocuments;
+
+  /// No description provided for @statusFinalCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Final Check'**
+  String get statusFinalCheck;
+
+  /// No description provided for @statusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get statusApproved;
+
+  /// No description provided for @statusDbtMandate.
+  ///
+  /// In en, this message translates to:
+  /// **'DBT Mandate'**
+  String get statusDbtMandate;
+
+  /// No description provided for @statusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get statusPaid;
+
+  /// No description provided for @applicationHealthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Health'**
+  String get applicationHealthTitle;
+
+  /// No description provided for @isEverythingReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Is everything ready?'**
+  String get isEverythingReady;
+
+  /// No description provided for @fourOfFive.
+  ///
+  /// In en, this message translates to:
+  /// **'4 / 5'**
+  String get fourOfFive;
+
+  /// No description provided for @healthReady.
+  ///
+  /// In en, this message translates to:
+  /// **'READY'**
+  String get healthReady;
+
+  /// No description provided for @healthPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get healthPersonal;
+
+  /// No description provided for @healthStStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'ST Status'**
+  String get healthStStatus;
+
+  /// No description provided for @healthEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get healthEducation;
+
+  /// No description provided for @healthInstitution.
+  ///
+  /// In en, this message translates to:
+  /// **'Institution'**
+  String get healthInstitution;
+
+  /// No description provided for @healthDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get healthDocuments;
+
+  /// No description provided for @actionNeededTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Action Needed'**
+  String get actionNeededTitle;
+
+  /// No description provided for @whatDoINeedToFix.
+  ///
+  /// In en, this message translates to:
+  /// **'What do I need to fix?'**
+  String get whatDoINeedToFix;
+
+  /// No description provided for @incomeCertFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Income Certificate'**
+  String get incomeCertFix;
+
+  /// No description provided for @needsCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs correction'**
+  String get needsCorrection;
+
+  /// No description provided for @fixBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix'**
+  String get fixBtn;
+
+  /// No description provided for @documentsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'4 ready · 1 need...'**
+  String get documentsSummary;
+
+  /// No description provided for @paymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get paymentTitle;
+
+  /// No description provided for @notPaidYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid yet'**
+  String get notPaidYet;
+
+  /// No description provided for @motaUnifiedPortal.
+  ///
+  /// In en, this message translates to:
+  /// **'MOTA UNIFIED PORTAL'**
+  String get motaUnifiedPortal;
+
+  /// No description provided for @documentVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'DOCUMENT VERIFICATION'**
+  String get documentVerification;
+
+  /// No description provided for @needsCorrectionBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'NEEDS CORRECTION'**
+  String get needsCorrectionBadge;
+
+  /// No description provided for @incomeCertificateFy.
+  ///
+  /// In en, this message translates to:
+  /// **'Income Certificate\n(FY 2024–25)'**
+  String get incomeCertificateFy;
+
+  /// No description provided for @whatIsWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'WHAT IS WRONG?'**
+  String get whatIsWrong;
+
+  /// No description provided for @nameMismatchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Name does not match the application information.'**
+  String get nameMismatchError;
+
+  /// No description provided for @whatToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'WHAT TO DO'**
+  String get whatToDo;
+
+  /// No description provided for @uploadCorrectedCert.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a corrected income certificate.'**
+  String get uploadCorrectedCert;
+
+  /// No description provided for @uploadAgainBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Again'**
+  String get uploadAgainBtn;
+
+  /// No description provided for @askJagoBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask JAGO'**
+  String get askJagoBtn;
+
+  /// No description provided for @documentUploadMta.
+  ///
+  /// In en, this message translates to:
+  /// **'DOCUMENT UPLOAD • MTA PORTAL'**
+  String get documentUploadMta;
+
+  /// No description provided for @incomeCertificateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Income Certificate'**
+  String get incomeCertificateTitle;
+
+  /// No description provided for @chooseLinkValidCert.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose and link your valid income certificate.'**
+  String get chooseLinkValidCert;
+
+  /// No description provided for @chooseDocSource.
+  ///
+  /// In en, this message translates to:
+  /// **'CHOOSE DOCUMENT SOURCE'**
+  String get chooseDocSource;
+
+  /// No description provided for @digilockerFetchVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch verified digital document'**
+  String get digilockerFetchVerified;
+
+  /// No description provided for @digivaultChooseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a saved verified document'**
+  String get digivaultChooseSaved;
+
+  /// No description provided for @uploadFromPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload from Phone'**
+  String get uploadFromPhone;
+
+  /// No description provided for @uploadPhoneDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF, JPG or PNG file • Option to take photo'**
+  String get uploadPhoneDesc;
+
+  /// No description provided for @selectedBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get selectedBtn;
+
+  /// No description provided for @selectedDocumentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SELECTED DOCUMENT'**
+  String get selectedDocumentLabel;
+
+  /// No description provided for @verifiedBadgeGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'VERIFIED'**
+  String get verifiedBadgeGreen;
+
+  /// No description provided for @annualFamilyIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Family Income'**
+  String get annualFamilyIncome;
+
+  /// No description provided for @fromDigivault.
+  ///
+  /// In en, this message translates to:
+  /// **'From DigiVault'**
+  String get fromDigivault;
+
+  /// No description provided for @changeBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get changeBtn;
+
+  /// No description provided for @continueArrowBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueArrowBtn;
+
+  /// No description provided for @verifiedDocsLinkDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified documents link directly to your scholarship application.'**
+  String get verifiedDocsLinkDesc;
+
+  /// No description provided for @applicationRefLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'APPLICATION REF'**
+  String get applicationRefLabel;
+
+  /// No description provided for @eLockerSyncBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'e-Locker Sync'**
+  String get eLockerSyncBadge;
+
+  /// No description provided for @stateRevenueRegistry.
+  ///
+  /// In en, this message translates to:
+  /// **'State Revenue & Land Registry • Issued 2024'**
+  String get stateRevenueRegistry;
+
+  /// No description provided for @statusCheckingBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking'**
+  String get statusCheckingBadge;
+
+  /// No description provided for @statusUploadedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded'**
+  String get statusUploadedTitle;
+
+  /// No description provided for @statusUploadedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Document securely received'**
+  String get statusUploadedDesc;
+
+  /// No description provided for @statusCheckingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking'**
+  String get statusCheckingTitle;
+
+  /// No description provided for @statusCheckingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated seal & validity validation'**
+  String get statusCheckingDesc;
+
+  /// No description provided for @statusVerifiedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get statusVerifiedTitle;
+
+  /// No description provided for @statusVerifiedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for final dossier submission'**
+  String get statusVerifiedDesc;
+
+  /// No description provided for @documentBeingChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your document is being checked.'**
+  String get documentBeingChecked;
+
+  /// No description provided for @nationalTribalPortalFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'NATIONAL TRIBAL SCHOLARSHIP PORTAL • DIRECT BENEFIT TRANSFER'**
+  String get nationalTribalPortalFooter;
+
+  /// No description provided for @applicationUnderVerificationMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Application is under verification'**
+  String get applicationUnderVerificationMsg;
+
+  /// No description provided for @newApplicationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Application'**
+  String get newApplicationTitle;
+
+  /// No description provided for @backToApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Applications'**
+  String get backToApplications;
+
+  /// No description provided for @checkScholarshipStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Scholarship Status'**
+  String get checkScholarshipStatus;
+
+  /// No description provided for @verifyingActiveScholarships.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying active scholarships for Academic Year 2024–25.'**
+  String get verifyingActiveScholarships;
+
+  /// No description provided for @underVerificationBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'UNDER VERIFICATION'**
+  String get underVerificationBadge;
+
+  /// No description provided for @academicYearLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Academic Year: AY 2024–25'**
+  String get academicYearLabel;
+
+  /// No description provided for @applicationIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Application ID: #MOTA-2024-88412'**
+  String get applicationIdLabel;
+
+  /// No description provided for @currentStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Status'**
+  String get currentStatusLabel;
+
+  /// No description provided for @underVerificationStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Under Verification'**
+  String get underVerificationStatus;
+
+  /// No description provided for @alreadyHaveAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a scholarship application in progress.'**
+  String get alreadyHaveAppTitle;
+
+  /// No description provided for @alreadyHaveAppDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A student can receive only one scholarship at a time under Ministry guidelines.'**
+  String get alreadyHaveAppDesc;
+
+  /// No description provided for @backBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get backBtn;
+
+  /// No description provided for @askJagoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask JAGO'**
+  String get askJagoTitle;
+
+  /// No description provided for @askJagoDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'TRIBAL VOICE ASSISTANT'**
+  String get askJagoDesc;
+
+  /// No description provided for @bolKeJaaneinBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Bol Ke Jaanein'**
+  String get bolKeJaaneinBtn;
+
+  /// No description provided for @govtOfIndia.
+  ///
+  /// In en, this message translates to:
+  /// **'Government of India'**
+  String get govtOfIndia;
+
+  /// No description provided for @verifyYourIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Your Identity'**
+  String get verifyYourIdentity;
+
+  /// No description provided for @govIndiaVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Government of India Verification'**
+  String get govIndiaVerification;
+
+  /// No description provided for @verifyThroughDigilocker.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify through\nDigiLocker'**
+  String get verifyThroughDigilocker;
+
+  /// No description provided for @verifyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verifyAction;
+
+  /// No description provided for @fetchCertDigilocker.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch your official Scheduled Tribe certificate securely from DigiLocker'**
+  String get fetchCertDigilocker;
+
+  /// No description provided for @stCasteCertificateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ST Caste Certificate'**
+  String get stCasteCertificateTitle;
+
+  /// No description provided for @digivaultStored.
+  ///
+  /// In en, this message translates to:
+  /// **'DigiVault\nStored'**
+  String get digivaultStored;
+
+  /// No description provided for @certificateNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate No.'**
+  String get certificateNo;
+
+  /// No description provided for @issuedAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued Authority'**
+  String get issuedAuthority;
+
+  /// No description provided for @createProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Profile'**
+  String get createProfile;
+
+  /// No description provided for @yourDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Details'**
+  String get yourDetails;
+
+  /// No description provided for @verifyProfileInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify and complete your profile information'**
+  String get verifyProfileInfo;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullName;
+
+  /// No description provided for @dateOfBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of Birth'**
+  String get dateOfBirth;
+
+  /// No description provided for @gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get gender;
+
+  /// No description provided for @emailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Address'**
+  String get emailAddress;
+
+  /// No description provided for @enterEmailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter email address'**
+  String get enterEmailAddress;
+
+  /// No description provided for @stateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get stateTitle;
+
+  /// No description provided for @districtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get districtTitle;
 }
 
 class _AppLocalizationsDelegate
