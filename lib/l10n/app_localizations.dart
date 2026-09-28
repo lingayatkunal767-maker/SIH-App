@@ -1,0 +1,800 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_hi.dart';
+import 'app_localizations_mr.dart';
+import 'app_localizations_ta.dart';
+import 'app_localizations_te.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('hi'),
+    Locale('mr'),
+    Locale('ta'),
+    Locale('te'),
+  ];
+
+  /// No description provided for @mota.
+  ///
+  /// In en, this message translates to:
+  /// **'MINISTRY OF TRIBAL AFFAIRS'**
+  String get mota;
+
+  /// No description provided for @chooseLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Your Language'**
+  String get chooseLanguage;
+
+  /// No description provided for @selectPreferredLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your preferred language'**
+  String get selectPreferredLanguage;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueButton;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStarted;
+
+  /// No description provided for @english.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get english;
+
+  /// No description provided for @hindi.
+  ///
+  /// In en, this message translates to:
+  /// **'हिंदी'**
+  String get hindi;
+
+  /// No description provided for @marathi.
+  ///
+  /// In en, this message translates to:
+  /// **'मराठी'**
+  String get marathi;
+
+  /// No description provided for @tamil.
+  ///
+  /// In en, this message translates to:
+  /// **'தமிழ்'**
+  String get tamil;
+
+  /// No description provided for @telugu.
+  ///
+  /// In en, this message translates to:
+  /// **'తెలుగు'**
+  String get telugu;
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'UNIFIED SCHOLARSHIP'**
+  String get appName;
+
+  /// No description provided for @tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Empowering Tribal Youth with Seamless Access to Education'**
+  String get tagline;
+
+  /// No description provided for @other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get other;
+
+  /// No description provided for @step1Of4.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 4'**
+  String get step1Of4;
+
+  /// No description provided for @areYouSTStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you a Scheduled Tribe (ST) student?'**
+  String get areYouSTStudent;
+
+  /// No description provided for @stStudentDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This application provides scholarship and fellowship services for Scheduled Tribe students.'**
+  String get stStudentDescription;
+
+  /// No description provided for @yesBelongToST.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I belong to the ST category'**
+  String get yesBelongToST;
+
+  /// No description provided for @directsToSTVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Directs to Identity & ST Verification'**
+  String get directsToSTVerification;
+
+  /// No description provided for @eligibilityVerifiedDigilocker.
+  ///
+  /// In en, this message translates to:
+  /// **'Eligibility will be verified with Central/State digital records via DigiLocker in subsequent steps.'**
+  String get eligibilityVerifiedDigilocker;
+
+  /// No description provided for @protectedByNSP.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected by National Scholarship Portal (NSP) Security'**
+  String get protectedByNSP;
+
+  /// No description provided for @welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get welcome;
+
+  /// No description provided for @accessScholarshipServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Access your scholarship services'**
+  String get accessScholarshipServices;
+
+  /// No description provided for @mobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'MOBILE NUMBER'**
+  String get mobileNumber;
+
+  /// No description provided for @enterMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 10-digit mobile number'**
+  String get enterMobileNumber;
+
+  /// No description provided for @sendOtpVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send an OTP for secure verification'**
+  String get sendOtpVerification;
+
+  /// No description provided for @dontHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account? '**
+  String get dontHaveAccount;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get createAccount;
+
+  /// No description provided for @forgotMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot or changed your mobile number?'**
+  String get forgotMobileNumber;
+
+  /// No description provided for @verifyMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Your Mobile Number'**
+  String get verifyMobileNumber;
+
+  /// No description provided for @enterOtpSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit OTP sent to'**
+  String get enterOtpSentTo;
+
+  /// No description provided for @authenticationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'AUTHENTICATION CODE'**
+  String get authenticationCode;
+
+  /// No description provided for @autoDetect.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detect'**
+  String get autoDetect;
+
+  /// No description provided for @otpAutoReadEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP auto-read is enabled via SMS'**
+  String get otpAutoReadEnabled;
+
+  /// No description provided for @verifyAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify & Continue'**
+  String get verifyAndContinue;
+
+  /// No description provided for @didntReceiveOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t receive the OTP?'**
+  String get didntReceiveOtp;
+
+  /// No description provided for @resendCodeIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in'**
+  String get resendCodeIn;
+
+  /// No description provided for @changeMobileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Mobile Number'**
+  String get changeMobileNumber;
+
+  /// No description provided for @sslInfrastructure.
+  ///
+  /// In en, this message translates to:
+  /// **'256-Bit SSL Public Digital Infrastructure'**
+  String get sslInfrastructure;
+
+  /// No description provided for @academicYear.
+  ///
+  /// In en, this message translates to:
+  /// **'ACADEMIC YEAR 2024-25'**
+  String get academicYear;
+
+  /// No description provided for @scholarPortal.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholar Portal'**
+  String get scholarPortal;
+
+  /// No description provided for @dbtActionReq.
+  ///
+  /// In en, this message translates to:
+  /// **'DBT Action Req.'**
+  String get dbtActionReq;
+
+  /// No description provided for @activeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get activeStatus;
+
+  /// No description provided for @inProcessStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'In Process'**
+  String get inProcessStatus;
+
+  /// No description provided for @sanctionedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Sanctioned'**
+  String get sanctionedStatus;
+
+  /// No description provided for @detailsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get detailsLink;
+
+  /// No description provided for @availableScholarships.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Scholarships'**
+  String get availableScholarships;
+
+  /// No description provided for @schemesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'5 Schemes'**
+  String get schemesCount;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get viewAll;
+
+  /// No description provided for @potentiallyEligible.
+  ///
+  /// In en, this message translates to:
+  /// **'Potentially Eligible'**
+  String get potentiallyEligible;
+
+  /// No description provided for @preMatricScholarship.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-Matric Scholarship'**
+  String get preMatricScholarship;
+
+  /// No description provided for @class9and10.
+  ///
+  /// In en, this message translates to:
+  /// **'Class 9 & 10'**
+  String get class9and10;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
+
+  /// No description provided for @underVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Under Verification'**
+  String get underVerification;
+
+  /// No description provided for @postMatricScholarship.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-Matric Scholarship'**
+  String get postMatricScholarship;
+
+  /// No description provided for @class11and12.
+  ///
+  /// In en, this message translates to:
+  /// **'Class 11, 12 & Degree'**
+  String get class11and12;
+
+  /// No description provided for @track.
+  ///
+  /// In en, this message translates to:
+  /// **'Track'**
+  String get track;
+
+  /// No description provided for @applicationHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Health'**
+  String get applicationHealth;
+
+  /// No description provided for @actionItemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'2 Action Items'**
+  String get actionItemsCount;
+
+  /// No description provided for @healthIssueDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting updated FY 24-25 income certificate & Bank NPCI seeding check.'**
+  String get healthIssueDesc;
+
+  /// No description provided for @resolveIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolve Issues'**
+  String get resolveIssues;
+
+  /// No description provided for @quickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get quickActions;
+
+  /// No description provided for @directServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct Services'**
+  String get directServices;
+
+  /// No description provided for @applyForScholarship.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply for Scholarship'**
+  String get applyForScholarship;
+
+  /// No description provided for @startNewApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new application'**
+  String get startNewApplication;
+
+  /// No description provided for @jago.
+  ///
+  /// In en, this message translates to:
+  /// **'JAGO'**
+  String get jago;
+
+  /// No description provided for @jagoDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalized scholarship guidance'**
+  String get jagoDesc;
+
+  /// No description provided for @trackStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Track Status'**
+  String get trackStatus;
+
+  /// No description provided for @checkYourApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your application'**
+  String get checkYourApplication;
+
+  /// No description provided for @notSureWhichScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure which scheme fits?'**
+  String get notSureWhichScheme;
+
+  /// No description provided for @checkEligibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Eligibility'**
+  String get checkEligibility;
+
+  /// No description provided for @latestUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest Updates'**
+  String get latestUpdates;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get markAllRead;
+
+  /// No description provided for @uploadRequiredDoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Required Document'**
+  String get uploadRequiredDoc;
+
+  /// No description provided for @twoHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'2h ago'**
+  String get twoHoursAgo;
+
+  /// No description provided for @uploadDocDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Income certificate pending verification by District Officer.'**
+  String get uploadDocDesc;
+
+  /// No description provided for @applicationVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Verified'**
+  String get applicationVerified;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @appVerifiedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-Matric application verified by Govt. Tribal High School, Nandurbar.'**
+  String get appVerifiedDesc;
+
+  /// No description provided for @dbtPaymentUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'DBT Payment Update'**
+  String get dbtPaymentUpdate;
+
+  /// No description provided for @threeDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'3 days ago'**
+  String get threeDaysAgo;
+
+  /// No description provided for @dbtPaymentDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Aadhaar-seeded bank account validation completed successfully via NPCI.'**
+  String get dbtPaymentDesc;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'Applications'**
+  String get navApplications;
+
+  /// No description provided for @navDigiVault.
+  ///
+  /// In en, this message translates to:
+  /// **'DigiVault'**
+  String get navDigiVault;
+
+  /// No description provided for @navPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get navPayments;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// No description provided for @motaScholar.
+  ///
+  /// In en, this message translates to:
+  /// **'MoTA Scholar'**
+  String get motaScholar;
+
+  /// No description provided for @rupeeSymbol.
+  ///
+  /// In en, this message translates to:
+  /// **'₹'**
+  String get rupeeSymbol;
+
+  /// No description provided for @motaScholarshipDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'MoTA administers five scholarship schemes for Scheduled Tribe (ST) students, Pre-Matric, Post-Matric, Top Class, National Fellowship (NFST), and National Overseas Scholarship (NOS), spread across three disconnected systems: the National Scholarship Portal (NSP), the Scholarship Fellowship Management Portal / SFMP (Canara Bank), and the standalone NOS Portal. A student availing any scheme, or a family with children across schemes, must track applications, verification stages and disbursements separately, with no single view of scholarship status or funds received. Further, under the existing system, a student can avail only one scholarship/fellowship scheme at a time, making it important to have a unified view of the student’s existing scholarship status and eligibility before applying for another scheme.'**
+  String get motaScholarshipDesc;
+
+  /// No description provided for @topClassScholarship.
+  ///
+  /// In en, this message translates to:
+  /// **'Top Class'**
+  String get topClassScholarship;
+
+  /// No description provided for @nfstScholarship.
+  ///
+  /// In en, this message translates to:
+  /// **'National Fellowship (NFST)'**
+  String get nfstScholarship;
+
+  /// No description provided for @nosScholarship.
+  ///
+  /// In en, this message translates to:
+  /// **'National Overseas Scholarship (NOS)'**
+  String get nosScholarship;
+
+  /// No description provided for @higherEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher Education'**
+  String get higherEducation;
+
+  /// No description provided for @researchScholars.
+  ///
+  /// In en, this message translates to:
+  /// **'Research Scholars'**
+  String get researchScholars;
+
+  /// No description provided for @studyAbroad.
+  ///
+  /// In en, this message translates to:
+  /// **'Study Abroad'**
+  String get studyAbroad;
+
+  /// No description provided for @step2Of4.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 of 4'**
+  String get step2Of4;
+
+  /// No description provided for @identitySTVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity & ST Verification'**
+  String get identitySTVerification;
+
+  /// No description provided for @verifyAadhaarSTCert.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your Aadhaar and Scheduled Tribe certificate for seamless scholarship disbursement.'**
+  String get verifyAadhaarSTCert;
+
+  /// No description provided for @aadhaarIdentityVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Aadhaar Identity Verification'**
+  String get aadhaarIdentityVerification;
+
+  /// No description provided for @tapToLinkDigilocker.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to link with DigiLocker'**
+  String get tapToLinkDigilocker;
+
+  /// No description provided for @verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verify;
+
+  /// No description provided for @connectedViaDigilocker.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected via DigiLocker'**
+  String get connectedViaDigilocker;
+
+  /// No description provided for @actionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Action Required'**
+  String get actionRequired;
+
+  /// No description provided for @stCasteCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'ST Caste Certificate'**
+  String get stCasteCertificate;
+
+  /// No description provided for @verifyViaDigilockerStatePortal.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify via DigiLocker / State Portal'**
+  String get verifyViaDigilockerStatePortal;
+
+  /// No description provided for @communityTribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Community / Tribe'**
+  String get communityTribe;
+
+  /// No description provided for @santhalRecognizedST.
+  ///
+  /// In en, this message translates to:
+  /// **'Santhal (Recognized ST)'**
+  String get santhalRecognizedST;
+
+  /// No description provided for @issuingState.
+  ///
+  /// In en, this message translates to:
+  /// **'Issuing State'**
+  String get issuingState;
+
+  /// No description provided for @jharkhandDeptOfTW.
+  ///
+  /// In en, this message translates to:
+  /// **'Jharkhand (Dept. of TW)'**
+  String get jharkhandDeptOfTW;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'hi', 'mr', 'ta', 'te'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'mr':
+      return AppLocalizationsMr();
+    case 'ta':
+      return AppLocalizationsTa();
+    case 'te':
+      return AppLocalizationsTe();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
