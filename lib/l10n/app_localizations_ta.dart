@@ -350,4 +350,100 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get jharkhandDeptOfTW => 'Jharkhand (Dept. of TW)';
+
+  @override
+  String get applicationsTitle => 'Applications';
+
+  @override
+  String get trackManageScholarships => 'Track & manage your scholarships';
+
+  @override
+  String get newApplication => 'New Application';
+
+  @override
+  String get startApplyingForNew =>
+      'Start applying for a new scholarship scheme';
+
+  @override
+  String get myApplications => 'My Applications';
+
+  @override
+  String get activeCount => '2 Active';
+
+  @override
+  String get updatedToday => 'Updated today';
+
+  @override
+  String get postMatricScholar => 'Post-Matric Scholar';
+
+  @override
+  String get ay202425MotaScheme => 'AY 2024–25 • MoTA Scheme';
+
+  @override
+  String get stepSubmitted => 'Submitted';
+
+  @override
+  String get stepVerification => 'Verification';
+
+  @override
+  String get stepSanction => 'Sanction';
+
+  @override
+  String get stepPayment => 'Payment';
+
+  @override
+  String get applicationId => 'Application ID';
+
+  @override
+  String get submittedOn => 'Submitted on';
+
+  @override
+  String get viewApplicationDetails => 'View Application Details';
+
+  @override
+  String get ay202425HigherEd => 'AY 2024–25 • Higher Education';
+
+  @override
+  String get draft => 'Draft';
+
+  @override
+  String get pausedAtStep3 => 'Paused at Step 3 of 4: Course Details';
+
+  @override
+  String get infoSavedSafely => 'Your entered information is saved safely.';
+
+  @override
+  String get continueApplication => 'Continue Application';
+
+  @override
+  String get needHelpWithApplication => 'Need help with your application?';
+
+  @override
+  String get askJagoVoiceHelp => 'Ask JAGO for voice help';
+
+  @override
+  String get tapToSpeakLocalLang => 'Tap to speak in your local language';
+
+  @override
+  String get chooseScholarship => 'Choose Scholarship';
+
+  @override
+  String get selectScholarshipScheme =>
+      'Select a scholarship scheme to continue';
+
+  @override
+  String get forClass9And10 => 'For Class 9 and 10 students';
+
+  @override
+  String get forClass11And12 => 'For Class 11, 12, Degree & Diploma';
+
+  @override
+  String get forPremierInstitutes =>
+      'For premier institutes (IITs, NITs, IIMs)';
+
+  @override
+  String get forMphilPhd => 'For M.Phil and Ph.D. scholars';
+
+  @override
+  String get forPostgradAbroad => 'For postgraduate studies abroad';
 }

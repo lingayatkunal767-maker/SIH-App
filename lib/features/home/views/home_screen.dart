@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/profile/views/profile_screen.dart';
 
+import 'package:sih_app/features/applications/views/applications_screen.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -16,6 +18,19 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     
+    // We handle rendering different screens within the Scaffold for Home, Applications, etc.
+    // However, ApplicationsScreen has its own Scaffold and Appbar/BottomNav in our implementation.
+    // Let's just return the ApplicationsScreen directly if index == 1 to keep its custom UI.
+    if (_selectedIndex == 1) {
+      return ApplicationsScreen(
+        onNavigate: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+      );
+    }
+
     return Scaffold(
       backgroundColor: const Color(0xFFFBF8F4),
       body: SafeArea(

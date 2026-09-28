@@ -757,6 +757,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Jharkhand (Dept. of TW)'**
   String get jharkhandDeptOfTW;
+
+  /// No description provided for @applicationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Applications'**
+  String get applicationsTitle;
+
+  /// No description provided for @trackManageScholarships.
+  ///
+  /// In en, this message translates to:
+  /// **'Track & manage your scholarships'**
+  String get trackManageScholarships;
+
+  /// No description provided for @newApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'New Application'**
+  String get newApplication;
+
+  /// No description provided for @startApplyingForNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Start applying for a new scholarship scheme'**
+  String get startApplyingForNew;
+
+  /// No description provided for @myApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'My Applications'**
+  String get myApplications;
+
+  /// No description provided for @activeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'2 Active'**
+  String get activeCount;
+
+  /// No description provided for @updatedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated today'**
+  String get updatedToday;
+
+  /// No description provided for @postMatricScholar.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-Matric Scholar'**
+  String get postMatricScholar;
+
+  /// No description provided for @ay202425MotaScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'AY 2024–25 • MoTA Scheme'**
+  String get ay202425MotaScheme;
+
+  /// No description provided for @stepSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get stepSubmitted;
+
+  /// No description provided for @stepVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification'**
+  String get stepVerification;
+
+  /// No description provided for @stepSanction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sanction'**
+  String get stepSanction;
+
+  /// No description provided for @stepPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get stepPayment;
+
+  /// No description provided for @applicationId.
+  ///
+  /// In en, this message translates to:
+  /// **'Application ID'**
+  String get applicationId;
+
+  /// No description provided for @submittedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted on'**
+  String get submittedOn;
+
+  /// No description provided for @viewApplicationDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View Application Details'**
+  String get viewApplicationDetails;
+
+  /// No description provided for @ay202425HigherEd.
+  ///
+  /// In en, this message translates to:
+  /// **'AY 2024–25 • Higher Education'**
+  String get ay202425HigherEd;
+
+  /// No description provided for @draft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get draft;
+
+  /// No description provided for @pausedAtStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused at Step 3 of 4: Course Details'**
+  String get pausedAtStep3;
+
+  /// No description provided for @infoSavedSafely.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entered information is saved safely.'**
+  String get infoSavedSafely;
+
+  /// No description provided for @continueApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Application'**
+  String get continueApplication;
+
+  /// No description provided for @needHelpWithApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Need help with your application?'**
+  String get needHelpWithApplication;
+
+  /// No description provided for @askJagoVoiceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask JAGO for voice help'**
+  String get askJagoVoiceHelp;
+
+  /// No description provided for @tapToSpeakLocalLang.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to speak in your local language'**
+  String get tapToSpeakLocalLang;
+
+  /// No description provided for @chooseScholarship.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Scholarship'**
+  String get chooseScholarship;
+
+  /// No description provided for @selectScholarshipScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a scholarship scheme to continue'**
+  String get selectScholarshipScheme;
+
+  /// No description provided for @forClass9And10.
+  ///
+  /// In en, this message translates to:
+  /// **'For Class 9 and 10 students'**
+  String get forClass9And10;
+
+  /// No description provided for @forClass11And12.
+  ///
+  /// In en, this message translates to:
+  /// **'For Class 11, 12, Degree & Diploma'**
+  String get forClass11And12;
+
+  /// No description provided for @forPremierInstitutes.
+  ///
+  /// In en, this message translates to:
+  /// **'For premier institutes (IITs, NITs, IIMs)'**
+  String get forPremierInstitutes;
+
+  /// No description provided for @forMphilPhd.
+  ///
+  /// In en, this message translates to:
+  /// **'For M.Phil and Ph.D. scholars'**
+  String get forMphilPhd;
+
+  /// No description provided for @forPostgradAbroad.
+  ///
+  /// In en, this message translates to:
+  /// **'For postgraduate studies abroad'**
+  String get forPostgradAbroad;
 }
 
 class _AppLocalizationsDelegate
