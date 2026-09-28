@@ -348,68 +348,70 @@ class AppLocalizationsMr extends AppLocalizations {
   String get jharkhandDeptOfTW => 'Jharkhand (Dept. of TW)';
 
   @override
-  String get applicationsTitle => 'Applications';
+  String get applicationsTitle => 'अर्ज';
 
   @override
-  String get trackManageScholarships => 'Track & manage your scholarships';
+  String get trackManageScholarships =>
+      'तुमच्या शिष्यवृत्तीचा मागोवा घ्या आणि व्यवस्थापित करा';
 
   @override
-  String get newApplication => 'New Application';
+  String get newApplication => 'नवीन अर्ज';
 
   @override
   String get startApplyingForNew =>
-      'Start applying for a new scholarship scheme';
+      'नवीन शिष्यवृत्ती योजनेसाठी अर्ज करणे सुरू करा';
 
   @override
-  String get myApplications => 'My Applications';
+  String get myApplications => 'माझे अर्ज';
 
   @override
-  String get activeCount => '2 Active';
+  String get activeCount => '2 सक्रिय';
 
   @override
-  String get updatedToday => 'Updated today';
+  String get updatedToday => 'आज अद्यतनित';
 
   @override
-  String get postMatricScholar => 'Post-Matric Scholar';
+  String get postMatricScholar => 'पोस्ट-मॅट्रिक अभ्यासक';
 
   @override
-  String get ay202425MotaScheme => 'AY 2024–25 • MoTA Scheme';
+  String get ay202425MotaScheme => 'AY 2024–25 • MoTA योजना';
 
   @override
-  String get stepSubmitted => 'Submitted';
+  String get stepSubmitted => 'सादर केले';
 
   @override
-  String get stepVerification => 'Verification';
+  String get stepVerification => 'पडताळणी';
 
   @override
-  String get stepSanction => 'Sanction';
+  String get stepSanction => 'मंजुरी';
 
   @override
-  String get stepPayment => 'Payment';
+  String get stepPayment => 'पैसे भरणे';
 
   @override
-  String get applicationId => 'Application ID';
+  String get applicationId => 'अर्ज आयडी';
 
   @override
-  String get submittedOn => 'Submitted on';
+  String get submittedOn => 'रोजी सादर केले';
 
   @override
-  String get viewApplicationDetails => 'View Application Details';
+  String get viewApplicationDetails => 'अर्जाचे तपशील पहा';
 
   @override
-  String get ay202425HigherEd => 'AY 2024–25 • Higher Education';
+  String get ay202425HigherEd => 'AY 2024–25 • उच्च शिक्षण';
 
   @override
-  String get draft => 'Draft';
+  String get draft => 'मसुदा';
 
   @override
-  String get pausedAtStep3 => 'Paused at Step 3 of 4: Course Details';
+  String get pausedAtStep3 => 'चरण 3 पैकी 4 वर थांबवले: अभ्यासक्रमाचा तपशील';
 
   @override
-  String get infoSavedSafely => 'Your entered information is saved safely.';
+  String get infoSavedSafely =>
+      'तुम्ही प्रविष्ट केलेली माहिती सुरक्षितपणे जतन केली आहे.';
 
   @override
-  String get continueApplication => 'Continue Application';
+  String get continueApplication => 'अर्ज चालू ठेवा';
 
   @override
   String get needHelpWithApplication => 'Need help with your application?';
@@ -421,25 +423,24 @@ class AppLocalizationsMr extends AppLocalizations {
   String get tapToSpeakLocalLang => 'Tap to speak in your local language';
 
   @override
-  String get chooseScholarship => 'Choose Scholarship';
+  String get chooseScholarship => 'शिष्यवृत्ती निवडा';
 
   @override
   String get selectScholarshipScheme =>
-      'Select a scholarship scheme to continue';
+      'पुढे चालू ठेवण्यासाठी शिष्यवृत्ती योजना निवडा';
 
   @override
-  String get forClass9And10 => 'For Class 9 and 10 students';
+  String get forClass9And10 => 'इयत्ता 9 वी आणि 10 वी च्या विद्यार्थ्यांसाठी';
 
   @override
-  String get forClass11And12 => 'For Class 11, 12, Degree & Diploma';
+  String get forClass11And12 => 'इयत्ता 11, 12, पदवी आणि पदविका साठी';
 
   @override
-  String get forPremierInstitutes =>
-      'For premier institutes (IITs, NITs, IIMs)';
+  String get forPremierInstitutes => 'प्रमुख संस्थांसाठी (IITs, NITs, IIMs)';
 
   @override
-  String get forMphilPhd => 'For M.Phil and Ph.D. scholars';
+  String get forMphilPhd => 'M.Phil आणि Ph.D. अभ्यासकांसाठी';
 
   @override
-  String get forPostgradAbroad => 'For postgraduate studies abroad';
+  String get forPostgradAbroad => 'परदेशातील पदव्युत्तर शिक्षणासाठी';
 }

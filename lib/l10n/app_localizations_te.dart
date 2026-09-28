@@ -350,68 +350,70 @@ class AppLocalizationsTe extends AppLocalizations {
   String get jharkhandDeptOfTW => 'Jharkhand (Dept. of TW)';
 
   @override
-  String get applicationsTitle => 'Applications';
+  String get applicationsTitle => 'దరఖాస్తులు';
 
   @override
-  String get trackManageScholarships => 'Track & manage your scholarships';
+  String get trackManageScholarships =>
+      'మీ స్కాలర్‌షిప్‌లను ట్రాక్ చేయండి మరియు నిర్వహించండి';
 
   @override
-  String get newApplication => 'New Application';
+  String get newApplication => 'కొత్త దరఖాస్తు';
 
   @override
   String get startApplyingForNew =>
-      'Start applying for a new scholarship scheme';
+      'కొత్త స్కాలర్‌షిప్ పథకం కోసం దరఖాస్తు చేయడం ప్రారంభించండి';
 
   @override
-  String get myApplications => 'My Applications';
+  String get myApplications => 'నా దరఖాస్తులు';
 
   @override
-  String get activeCount => '2 Active';
+  String get activeCount => '2 యాక్టివ్';
 
   @override
-  String get updatedToday => 'Updated today';
+  String get updatedToday => 'ఈరోజు నవీకరించబడింది';
 
   @override
-  String get postMatricScholar => 'Post-Matric Scholar';
+  String get postMatricScholar => 'పోస్ట్-మెట్రిక్ స్కాలర్';
 
   @override
-  String get ay202425MotaScheme => 'AY 2024–25 • MoTA Scheme';
+  String get ay202425MotaScheme => 'AY 2024–25 • MoTA పథకం';
 
   @override
-  String get stepSubmitted => 'Submitted';
+  String get stepSubmitted => 'సమర్పించబడింది';
 
   @override
-  String get stepVerification => 'Verification';
+  String get stepVerification => 'ధృవీకరణ';
 
   @override
-  String get stepSanction => 'Sanction';
+  String get stepSanction => 'మంజూరు';
 
   @override
-  String get stepPayment => 'Payment';
+  String get stepPayment => 'చెల్లింపు';
 
   @override
-  String get applicationId => 'Application ID';
+  String get applicationId => 'దరఖాస్తు ID';
 
   @override
-  String get submittedOn => 'Submitted on';
+  String get submittedOn => 'సమర్పించిన తేదీ';
 
   @override
-  String get viewApplicationDetails => 'View Application Details';
+  String get viewApplicationDetails => 'దరఖాస్తు వివరాలను వీక్షించండి';
 
   @override
-  String get ay202425HigherEd => 'AY 2024–25 • Higher Education';
+  String get ay202425HigherEd => 'AY 2024–25 • ఉన్నత విద్య';
 
   @override
-  String get draft => 'Draft';
+  String get draft => 'డ్రాఫ్ట్';
 
   @override
-  String get pausedAtStep3 => 'Paused at Step 3 of 4: Course Details';
+  String get pausedAtStep3 => 'దశ 3లో పాజ్ చేయబడింది: కోర్సు వివరాలు';
 
   @override
-  String get infoSavedSafely => 'Your entered information is saved safely.';
+  String get infoSavedSafely =>
+      'మీరు నమోదు చేసిన సమాచారం సురక్షితంగా సేవ్ చేయబడింది.';
 
   @override
-  String get continueApplication => 'Continue Application';
+  String get continueApplication => 'దరఖాస్తు కొనసాగించండి';
 
   @override
   String get needHelpWithApplication => 'Need help with your application?';
@@ -423,25 +425,25 @@ class AppLocalizationsTe extends AppLocalizations {
   String get tapToSpeakLocalLang => 'Tap to speak in your local language';
 
   @override
-  String get chooseScholarship => 'Choose Scholarship';
+  String get chooseScholarship => 'స్కాలర్‌షిప్‌ని ఎంచుకోండి';
 
   @override
   String get selectScholarshipScheme =>
-      'Select a scholarship scheme to continue';
+      'కొనసాగించడానికి స్కాలర్‌షిప్ పథకాన్ని ఎంచుకోండి';
 
   @override
-  String get forClass9And10 => 'For Class 9 and 10 students';
+  String get forClass9And10 => '9 మరియు 10 వ తరగతి విద్యార్థుల కోసం';
 
   @override
-  String get forClass11And12 => 'For Class 11, 12, Degree & Diploma';
+  String get forClass11And12 => '11, 12, డిగ్రీ మరియు డిప్లొమా కోసం';
 
   @override
   String get forPremierInstitutes =>
-      'For premier institutes (IITs, NITs, IIMs)';
+      'ప్రీమియర్ ఇన్‌స్టిట్యూట్‌ల కోసం (IITs, NITs, IIMs)';
 
   @override
-  String get forMphilPhd => 'For M.Phil and Ph.D. scholars';
+  String get forMphilPhd => 'M.Phil మరియు Ph.D. పండితుల కోసం';
 
   @override
-  String get forPostgradAbroad => 'For postgraduate studies abroad';
+  String get forPostgradAbroad => 'విదేశాలలో పోస్ట్ గ్రాడ్యుయేట్ అధ్యయనాల కోసం';
 }

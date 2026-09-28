@@ -352,68 +352,70 @@ class AppLocalizationsTa extends AppLocalizations {
   String get jharkhandDeptOfTW => 'Jharkhand (Dept. of TW)';
 
   @override
-  String get applicationsTitle => 'Applications';
+  String get applicationsTitle => 'விண்ணப்பங்கள்';
 
   @override
-  String get trackManageScholarships => 'Track & manage your scholarships';
+  String get trackManageScholarships =>
+      'உங்கள் உதவித்தொகைகளைக் கண்காணிக்கவும் மற்றும் நிர்வகிக்கவும்';
 
   @override
-  String get newApplication => 'New Application';
+  String get newApplication => 'புதிய விண்ணப்பம்';
 
   @override
   String get startApplyingForNew =>
-      'Start applying for a new scholarship scheme';
+      'புதிய உதவித்தொகை திட்டத்திற்கு விண்ணப்பிக்க தொடங்கவும்';
 
   @override
-  String get myApplications => 'My Applications';
+  String get myApplications => 'என் விண்ணப்பங்கள்';
 
   @override
-  String get activeCount => '2 Active';
+  String get activeCount => '2 செயலில் உள்ளது';
 
   @override
-  String get updatedToday => 'Updated today';
+  String get updatedToday => 'இன்று புதுப்பிக்கப்பட்டது';
 
   @override
-  String get postMatricScholar => 'Post-Matric Scholar';
+  String get postMatricScholar => 'போஸ்ட்-மெட்ரிக் அறிஞர்';
 
   @override
-  String get ay202425MotaScheme => 'AY 2024–25 • MoTA Scheme';
+  String get ay202425MotaScheme => 'AY 2024–25 • MoTA திட்டம்';
 
   @override
-  String get stepSubmitted => 'Submitted';
+  String get stepSubmitted => 'சமர்ப்பிக்கப்பட்டது';
 
   @override
-  String get stepVerification => 'Verification';
+  String get stepVerification => 'சரிபார்ப்பு';
 
   @override
-  String get stepSanction => 'Sanction';
+  String get stepSanction => 'ஒப்புதல்';
 
   @override
-  String get stepPayment => 'Payment';
+  String get stepPayment => 'பணம் செலுத்துதல்';
 
   @override
-  String get applicationId => 'Application ID';
+  String get applicationId => 'விண்ணப்ப ஐடி';
 
   @override
-  String get submittedOn => 'Submitted on';
+  String get submittedOn => 'சமர்ப்பிக்கப்பட்ட தேதி';
 
   @override
-  String get viewApplicationDetails => 'View Application Details';
+  String get viewApplicationDetails => 'விண்ணப்ப விவரங்களைக் காண்க';
 
   @override
-  String get ay202425HigherEd => 'AY 2024–25 • Higher Education';
+  String get ay202425HigherEd => 'AY 2024–25 • உயர்கல்வி';
 
   @override
-  String get draft => 'Draft';
+  String get draft => 'வரைவு';
 
   @override
-  String get pausedAtStep3 => 'Paused at Step 3 of 4: Course Details';
+  String get pausedAtStep3 => 'படி 3 இல் இடைநிறுத்தப்பட்டது: பாட விவரங்கள்';
 
   @override
-  String get infoSavedSafely => 'Your entered information is saved safely.';
+  String get infoSavedSafely =>
+      'நீங்கள் உள்ளிட்ட தகவல் பாதுகாப்பாக சேமிக்கப்பட்டுள்ளது.';
 
   @override
-  String get continueApplication => 'Continue Application';
+  String get continueApplication => 'விண்ணப்பத்தை தொடரவும்';
 
   @override
   String get needHelpWithApplication => 'Need help with your application?';
@@ -425,25 +427,25 @@ class AppLocalizationsTa extends AppLocalizations {
   String get tapToSpeakLocalLang => 'Tap to speak in your local language';
 
   @override
-  String get chooseScholarship => 'Choose Scholarship';
+  String get chooseScholarship => 'உதவித்தொகையைத் தேர்ந்தெடுக்கவும்';
 
   @override
   String get selectScholarshipScheme =>
-      'Select a scholarship scheme to continue';
+      'தொடர ஒரு உதவித்தொகை திட்டத்தை தேர்வு செய்யவும்';
 
   @override
-  String get forClass9And10 => 'For Class 9 and 10 students';
+  String get forClass9And10 => '9 மற்றும் 10 ஆம் வகுப்பு மாணவர்களுக்கு';
 
   @override
-  String get forClass11And12 => 'For Class 11, 12, Degree & Diploma';
+  String get forClass11And12 => 'வகுப்பு 11, 12, பட்டம் மற்றும் டிப்ளமோ';
 
   @override
   String get forPremierInstitutes =>
-      'For premier institutes (IITs, NITs, IIMs)';
+      'பிரீமியர் கல்வி நிறுவனங்களுக்கு (IITs, NITs, IIMs)';
 
   @override
-  String get forMphilPhd => 'For M.Phil and Ph.D. scholars';
+  String get forMphilPhd => 'M.Phil மற்றும் Ph.D. மாணவர்களுக்கு';
 
   @override
-  String get forPostgradAbroad => 'For postgraduate studies abroad';
+  String get forPostgradAbroad => 'வெளிநாட்டில் முதுகலை படிப்புக்கு';
 }

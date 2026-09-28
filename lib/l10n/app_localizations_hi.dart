@@ -347,68 +347,70 @@ class AppLocalizationsHi extends AppLocalizations {
   String get jharkhandDeptOfTW => 'Jharkhand (Dept. of TW)';
 
   @override
-  String get applicationsTitle => 'Applications';
+  String get applicationsTitle => 'आवेदन';
 
   @override
-  String get trackManageScholarships => 'Track & manage your scholarships';
+  String get trackManageScholarships =>
+      'अपनी छात्रवृत्ति ट्रैक और प्रबंधित करें';
 
   @override
-  String get newApplication => 'New Application';
+  String get newApplication => 'नया आवेदन';
 
   @override
   String get startApplyingForNew =>
-      'Start applying for a new scholarship scheme';
+      'नई छात्रवृत्ति योजना के लिए आवेदन करना शुरू करें';
 
   @override
-  String get myApplications => 'My Applications';
+  String get myApplications => 'मेरे आवेदन';
 
   @override
-  String get activeCount => '2 Active';
+  String get activeCount => '2 सक्रिय';
 
   @override
-  String get updatedToday => 'Updated today';
+  String get updatedToday => 'आज अपडेट किया गया';
 
   @override
-  String get postMatricScholar => 'Post-Matric Scholar';
+  String get postMatricScholar => 'पोस्ट-मैट्रिक स्कॉलर';
 
   @override
-  String get ay202425MotaScheme => 'AY 2024–25 • MoTA Scheme';
+  String get ay202425MotaScheme => 'AY 2024–25 • MoTA योजना';
 
   @override
-  String get stepSubmitted => 'Submitted';
+  String get stepSubmitted => 'जमा किया गया';
 
   @override
-  String get stepVerification => 'Verification';
+  String get stepVerification => 'सत्यापन';
 
   @override
-  String get stepSanction => 'Sanction';
+  String get stepSanction => 'मंजूरी';
 
   @override
-  String get stepPayment => 'Payment';
+  String get stepPayment => 'भुगतान';
 
   @override
-  String get applicationId => 'Application ID';
+  String get applicationId => 'आवेदन आईडी';
 
   @override
-  String get submittedOn => 'Submitted on';
+  String get submittedOn => 'जमा करने की तिथि';
 
   @override
-  String get viewApplicationDetails => 'View Application Details';
+  String get viewApplicationDetails => 'आवेदन विवरण देखें';
 
   @override
-  String get ay202425HigherEd => 'AY 2024–25 • Higher Education';
+  String get ay202425HigherEd => 'AY 2024–25 • उच्च शिक्षा';
 
   @override
-  String get draft => 'Draft';
+  String get draft => 'ड्राफ्ट';
 
   @override
-  String get pausedAtStep3 => 'Paused at Step 3 of 4: Course Details';
+  String get pausedAtStep3 => 'चरण 3/4 पर रुका: पाठ्यक्रम विवरण';
 
   @override
-  String get infoSavedSafely => 'Your entered information is saved safely.';
+  String get infoSavedSafely =>
+      'आपकी दर्ज की गई जानकारी सुरक्षित रूप से सहेजी गई है।';
 
   @override
-  String get continueApplication => 'Continue Application';
+  String get continueApplication => 'आवेदन जारी रखें';
 
   @override
   String get needHelpWithApplication => 'Need help with your application?';
@@ -420,25 +422,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tapToSpeakLocalLang => 'Tap to speak in your local language';
 
   @override
-  String get chooseScholarship => 'Choose Scholarship';
+  String get chooseScholarship => 'छात्रवृत्ति चुनें';
 
   @override
   String get selectScholarshipScheme =>
-      'Select a scholarship scheme to continue';
+      'जारी रखने के लिए एक छात्रवृत्ति योजना चुनें';
 
   @override
-  String get forClass9And10 => 'For Class 9 and 10 students';
+  String get forClass9And10 => 'कक्षा 9 और 10 के छात्रों के लिए';
 
   @override
-  String get forClass11And12 => 'For Class 11, 12, Degree & Diploma';
+  String get forClass11And12 => 'कक्षा 11, 12, डिग्री और डिप्लोमा के लिए';
 
   @override
   String get forPremierInstitutes =>
-      'For premier institutes (IITs, NITs, IIMs)';
+      'प्रमुख संस्थानों (IITs, NITs, IIMs) के लिए';
 
   @override
-  String get forMphilPhd => 'For M.Phil and Ph.D. scholars';
+  String get forMphilPhd => 'M.Phil और Ph.D. विद्वानों के लिए';
 
   @override
-  String get forPostgradAbroad => 'For postgraduate studies abroad';
+  String get forPostgradAbroad => 'विदेश में स्नातकोत्तर अध्ययन के लिए';
 }
