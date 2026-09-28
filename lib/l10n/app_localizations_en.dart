@@ -442,4 +442,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forPostgradAbroad => 'For postgraduate studies abroad';
+
+  @override
+  String get keyEligibility => 'Key Eligibility';
+
+  @override
+  String get education => 'Education';
+
+  @override
+  String get postMatricHigherEd => 'Post-Matric / Higher Education';
+
+  @override
+  String get familyIncome => 'Family Income';
+
+  @override
+  String get withinRequiredLimit => 'Within required limit';
+
+  @override
+  String get stStatus => 'ST Status';
+
+  @override
+  String get statusVerified => 'Verified';
+
+  @override
+  String get institution => 'Institution';
+
+  @override
+  String get eligible => 'Eligible';
+
+  @override
+  String get applicationDeadline => 'Application Deadline';
+
+  @override
+  String get october31 => '31 October 2024';
+
+  @override
+  String get startApplication => 'Start Application';
+
+  @override
+  String get appliedScholarshipsTitle => 'Applied Scholarships';
+
+  @override
+  String get confirmedCount => '6 Confirmed';
+
+  @override
+  String get yourInformation => 'Your Information';
+
+  @override
+  String get prefilledFromPassport =>
+      'Pre-filled from your official Scholar Digital Passport';
+
+  @override
+  String get verifiedCredentialsLedger => 'Verified Credentials Ledger';
+
+  @override
+  String get activeSync => 'ACTIVE SYNC';
+
+  @override
+  String get nameLabel => 'NAME';
+
+  @override
+  String get educationLabel => 'EDUCATION';
+
+  @override
+  String get institutionLabel => 'INSTITUTION';
+
+  @override
+  String get familyIncomeLabel => 'FAMILY INCOME';
+
+  @override
+  String get withinLimit => '(Within Limit)';
+
+  @override
+  String get domicileLabel => 'DOMICILE';
+
+  @override
+  String get stStatusLabel => 'ST STATUS';
+
+  @override
+  String get scheduledTribe => '(Scheduled Tribe)';
+
+  @override
+  String get verifiedBadge => 'Verified';
 }

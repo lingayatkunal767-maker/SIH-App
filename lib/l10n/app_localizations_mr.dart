@@ -443,4 +443,86 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get forPostgradAbroad => 'परदेशातील पदव्युत्तर शिक्षणासाठी';
+
+  @override
+  String get keyEligibility => 'मुख्य पात्रता';
+
+  @override
+  String get education => 'शिक्षण';
+
+  @override
+  String get postMatricHigherEd => 'पोस्ट-मॅट्रिक / उच्च शिक्षण';
+
+  @override
+  String get familyIncome => 'कौटुंबिक उत्पन्न';
+
+  @override
+  String get withinRequiredLimit => 'आवश्यक मर्यादेत';
+
+  @override
+  String get stStatus => 'ST स्थिती';
+
+  @override
+  String get statusVerified => 'पडताळणी झाली';
+
+  @override
+  String get institution => 'संस्था';
+
+  @override
+  String get eligible => 'पात्र';
+
+  @override
+  String get applicationDeadline => 'अर्जाची अंतिम मुदत';
+
+  @override
+  String get october31 => '31 ऑक्टोबर 2024';
+
+  @override
+  String get startApplication => 'अर्ज सुरू करा';
+
+  @override
+  String get appliedScholarshipsTitle => 'लागू शिष्यवृत्ती';
+
+  @override
+  String get confirmedCount => '6 पुष्टी';
+
+  @override
+  String get yourInformation => 'तुमची माहिती';
+
+  @override
+  String get prefilledFromPassport =>
+      'तुमच्या अधिकृत स्कॉलर डिजिटल पासपोर्टवरून पूर्व-भरलेले';
+
+  @override
+  String get verifiedCredentialsLedger => 'पडताळणीकृत क्रेडेंशियल्स लेजर';
+
+  @override
+  String get activeSync => 'सक्रिय सिंक';
+
+  @override
+  String get nameLabel => 'नाव';
+
+  @override
+  String get educationLabel => 'शिक्षण';
+
+  @override
+  String get institutionLabel => 'संस्था';
+
+  @override
+  String get familyIncomeLabel => 'कौटुंबिक उत्पन्न';
+
+  @override
+  String get withinLimit => '(मर्यादेत)';
+
+  @override
+  String get domicileLabel => 'अधिवास';
+
+  @override
+  String get stStatusLabel => 'ST स्थिती';
+
+  @override
+  String get scheduledTribe => '(अनुसूचित जमाती)';
+
+  @override
+  String get verifiedBadge => 'पडताळणी झाली';
 }

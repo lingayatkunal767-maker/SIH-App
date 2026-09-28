@@ -943,6 +943,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For postgraduate studies abroad'**
   String get forPostgradAbroad;
+
+  /// No description provided for @keyEligibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Key Eligibility'**
+  String get keyEligibility;
+
+  /// No description provided for @education.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get education;
+
+  /// No description provided for @postMatricHigherEd.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-Matric / Higher Education'**
+  String get postMatricHigherEd;
+
+  /// No description provided for @familyIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Income'**
+  String get familyIncome;
+
+  /// No description provided for @withinRequiredLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Within required limit'**
+  String get withinRequiredLimit;
+
+  /// No description provided for @stStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'ST Status'**
+  String get stStatus;
+
+  /// No description provided for @statusVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get statusVerified;
+
+  /// No description provided for @institution.
+  ///
+  /// In en, this message translates to:
+  /// **'Institution'**
+  String get institution;
+
+  /// No description provided for @eligible.
+  ///
+  /// In en, this message translates to:
+  /// **'Eligible'**
+  String get eligible;
+
+  /// No description provided for @applicationDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Deadline'**
+  String get applicationDeadline;
+
+  /// No description provided for @october31.
+  ///
+  /// In en, this message translates to:
+  /// **'31 October 2024'**
+  String get october31;
+
+  /// No description provided for @startApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Application'**
+  String get startApplication;
+
+  /// No description provided for @appliedScholarshipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied Scholarships'**
+  String get appliedScholarshipsTitle;
+
+  /// No description provided for @confirmedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'6 Confirmed'**
+  String get confirmedCount;
+
+  /// No description provided for @yourInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Information'**
+  String get yourInformation;
+
+  /// No description provided for @prefilledFromPassport.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-filled from your official Scholar Digital Passport'**
+  String get prefilledFromPassport;
+
+  /// No description provided for @verifiedCredentialsLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Credentials Ledger'**
+  String get verifiedCredentialsLedger;
+
+  /// No description provided for @activeSync.
+  ///
+  /// In en, this message translates to:
+  /// **'ACTIVE SYNC'**
+  String get activeSync;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'NAME'**
+  String get nameLabel;
+
+  /// No description provided for @educationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'EDUCATION'**
+  String get educationLabel;
+
+  /// No description provided for @institutionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'INSTITUTION'**
+  String get institutionLabel;
+
+  /// No description provided for @familyIncomeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'FAMILY INCOME'**
+  String get familyIncomeLabel;
+
+  /// No description provided for @withinLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'(Within Limit)'**
+  String get withinLimit;
+
+  /// No description provided for @domicileLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'DOMICILE'**
+  String get domicileLabel;
+
+  /// No description provided for @stStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ST STATUS'**
+  String get stStatusLabel;
+
+  /// No description provided for @scheduledTribe.
+  ///
+  /// In en, this message translates to:
+  /// **'(Scheduled Tribe)'**
+  String get scheduledTribe;
+
+  /// No description provided for @verifiedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get verifiedBadge;
 }
 
 class _AppLocalizationsDelegate

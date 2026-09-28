@@ -446,4 +446,86 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get forPostgradAbroad => 'విదేశాలలో పోస్ట్ గ్రాడ్యుయేట్ అధ్యయనాల కోసం';
+
+  @override
+  String get keyEligibility => 'ముఖ్య అర్హత';
+
+  @override
+  String get education => 'విద్య';
+
+  @override
+  String get postMatricHigherEd => 'పోస్ట్-మెట్రిక్ / ఉన్నత విద్య';
+
+  @override
+  String get familyIncome => 'కుటుంబ ఆదాయం';
+
+  @override
+  String get withinRequiredLimit => 'అవసరమైన పరిమితిలో';
+
+  @override
+  String get stStatus => 'ST స్థితి';
+
+  @override
+  String get statusVerified => 'ధృవీకరించబడింది';
+
+  @override
+  String get institution => 'సంస్థ';
+
+  @override
+  String get eligible => 'అర్హత ఉంది';
+
+  @override
+  String get applicationDeadline => 'దరఖాస్తు గడువు';
+
+  @override
+  String get october31 => '31 అక్టోబర్ 2024';
+
+  @override
+  String get startApplication => 'దరఖాస్తు ప్రారంభించండి';
+
+  @override
+  String get appliedScholarshipsTitle => 'దరఖాస్తు చేసిన స్కాలర్‌షిప్‌లు';
+
+  @override
+  String get confirmedCount => '6 ధృవీకరించబడింది';
+
+  @override
+  String get yourInformation => 'మీ సమాచారం';
+
+  @override
+  String get prefilledFromPassport =>
+      'మీ అధికారిక స్కాలర్ డిజిటల్ పాస్‌పోర్ట్ నుండి ముందుగా నింపబడింది';
+
+  @override
+  String get verifiedCredentialsLedger => 'ధృవీకరించబడిన ఆధారాల లెడ్జర్';
+
+  @override
+  String get activeSync => 'యాక్టివ్ సింక్';
+
+  @override
+  String get nameLabel => 'పేరు';
+
+  @override
+  String get educationLabel => 'విద్య';
+
+  @override
+  String get institutionLabel => 'సంస్థ';
+
+  @override
+  String get familyIncomeLabel => 'కుటుంబ ఆదాయం';
+
+  @override
+  String get withinLimit => '(పరిమితిలో)';
+
+  @override
+  String get domicileLabel => 'నివాసం';
+
+  @override
+  String get stStatusLabel => 'ST స్థితి';
+
+  @override
+  String get scheduledTribe => '(షెడ్యూల్డ్ తెగ)';
+
+  @override
+  String get verifiedBadge => 'ధృవీకరించబడింది';
 }

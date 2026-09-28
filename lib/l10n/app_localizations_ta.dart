@@ -448,4 +448,86 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get forPostgradAbroad => 'வெளிநாட்டில் முதுகலை படிப்புக்கு';
+
+  @override
+  String get keyEligibility => 'முக்கிய தகுதி';
+
+  @override
+  String get education => 'கல்வி';
+
+  @override
+  String get postMatricHigherEd => 'போஸ்ட்-மெட்ரிக் / உயர்கல்வி';
+
+  @override
+  String get familyIncome => 'குடும்ப வருமானம்';
+
+  @override
+  String get withinRequiredLimit => 'தேவையான வரம்பிற்குள்';
+
+  @override
+  String get stStatus => 'ST நிலை';
+
+  @override
+  String get statusVerified => 'சரிபார்க்கப்பட்டது';
+
+  @override
+  String get institution => 'நிறுவனம்';
+
+  @override
+  String get eligible => 'தகுதியுடையது';
+
+  @override
+  String get applicationDeadline => 'விண்ணப்ப கடைசி தேதி';
+
+  @override
+  String get october31 => '31 அக்டோபர் 2024';
+
+  @override
+  String get startApplication => 'விண்ணப்பத்தை தொடங்கவும்';
+
+  @override
+  String get appliedScholarshipsTitle => 'விண்ணப்பித்த உதவித்தொகைகள்';
+
+  @override
+  String get confirmedCount => '6 உறுதிப்படுத்தப்பட்டது';
+
+  @override
+  String get yourInformation => 'உங்கள் தகவல்';
+
+  @override
+  String get prefilledFromPassport =>
+      'உங்கள் அதிகாரப்பூர்வ ஸ்காலர் டிஜிட்டல் பாஸ்போர்ட்டிலிருந்து முன்பே நிரப்பப்பட்டது';
+
+  @override
+  String get verifiedCredentialsLedger => 'சரிபார்க்கப்பட்ட சான்றுகள் லெட்ஜர்';
+
+  @override
+  String get activeSync => 'செயலில் ஒத்திசைவு';
+
+  @override
+  String get nameLabel => 'பெயர்';
+
+  @override
+  String get educationLabel => 'கல்வி';
+
+  @override
+  String get institutionLabel => 'நிறுவனம்';
+
+  @override
+  String get familyIncomeLabel => 'குடும்ப வருமானம்';
+
+  @override
+  String get withinLimit => '(வரம்பிற்குள்)';
+
+  @override
+  String get domicileLabel => 'இருப்பிடம்';
+
+  @override
+  String get stStatusLabel => 'ST நிலை';
+
+  @override
+  String get scheduledTribe => '(பட்டியலிடப்பட்ட பழங்குடியினர்)';
+
+  @override
+  String get verifiedBadge => 'சரிபார்க்கப்பட்டது';
 }
