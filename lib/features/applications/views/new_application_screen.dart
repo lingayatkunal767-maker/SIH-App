@@ -143,7 +143,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                         onPressed: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (context) => const CreateProfileScreen()),
+                            MaterialPageRoute(builder: (context) => const ScholarshipDetailsScreen()),
                           );
                         },
                         style: ElevatedButton.styleFrom(

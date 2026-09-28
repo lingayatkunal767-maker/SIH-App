@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
-import 'package:sih_app/features/applications/views/applied_scholarships_screen.dart';
+import 'package:sih_app/features/applications/views/scholar_information_screen.dart';
 
 class ScholarshipDetailsScreen extends StatelessWidget {
   const ScholarshipDetailsScreen({super.key});
@@ -166,7 +166,7 @@ class ScholarshipDetailsScreen extends StatelessWidget {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const AppliedScholarshipsScreen(),
+                              builder: (context) => const ScholarInformationScreen(),
                             ),
                           );
                         },

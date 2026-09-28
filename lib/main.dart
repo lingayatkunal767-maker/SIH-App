@@ -6,6 +6,8 @@ import 'package:sih_app/l10n/app_localizations.dart';
 import 'core/providers/locale_provider.dart';
 import 'features/auth/views/splash_screen.dart';
 
+final _navigatorKey = GlobalKey<NavigatorState>();
+
 void main() {
   runApp(
     MultiProvider(
@@ -22,9 +24,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<LocaleProvider>(context);
+    // Watch locale but rebuild only the Localizations wrapper, not the Navigator
+    final locale = context.select<LocaleProvider, Locale?>(
+      (p) => p.locale,
+    );
 
     return MaterialApp(
+      navigatorKey: _navigatorKey,
       title: 'Unified Scholarship',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
@@ -32,7 +38,7 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
         fontFamily: 'Roboto',
       ),
-      locale: provider.locale,
+      locale: locale,
       supportedLocales: L10n.all,
       localizationsDelegates: const [
         AppLocalizations.delegate,
