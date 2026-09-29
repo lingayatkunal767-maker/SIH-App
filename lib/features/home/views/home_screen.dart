@@ -10,6 +10,7 @@ import 'package:sih_app/features/documents/views/document_provisioning_screen.da
 import 'package:sih_app/features/documents/views/digivault_screen.dart';
 import 'package:sih_app/features/profile/views/notifications_screen.dart';
 import 'package:sih_app/features/payments/views/payments_screen.dart';
+import 'package:sih_app/features/jago/views/jago_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final int initialIndex;
@@ -842,7 +843,9 @@ class _HomeScreenState extends State<HomeScreen> {
           title: l10n?.jago ?? 'JAGO',
           subtitle: l10n?.jagoDesc ?? 'Personalized scholarship guidance',
           trailing: const Icon(Icons.graphic_eq, size: 20, color: _brown),
-          onTap: () {},
+          onTap: () {
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const JagoScreen()));
+          },
         ),
         const SizedBox(height: 10),
         _buildActionTile(

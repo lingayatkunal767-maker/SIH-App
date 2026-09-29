@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sih_app/features/payments/views/dbt_status_screen.dart';
+import 'package:sih_app/features/payments/views/pay_to_college_screen.dart';
+import 'package:sih_app/features/payments/views/payment_history_screen.dart';
 
 class PaymentsScreen extends StatelessWidget {
   final Function(int) onNavigate;
@@ -316,6 +318,12 @@ class PaymentsScreen extends StatelessWidget {
                   icon: Icons.currency_rupee_outlined,
                   title: 'Pay the Scholarship',
                   subtitle: 'Once you receive the scholarship amount, pay directly to your college',
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const PayToCollegeScreen()),
+                    );
+                  },
                   trailing: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
@@ -338,6 +346,12 @@ class PaymentsScreen extends StatelessWidget {
                   icon: Icons.receipt_long_outlined,
                   title: 'Payment History',
                   subtitle: 'View your past scholarship payments, receipts',
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const PaymentHistoryScreen()),
+                    );
+                  },
                 ),
                 const SizedBox(height: 24),
 

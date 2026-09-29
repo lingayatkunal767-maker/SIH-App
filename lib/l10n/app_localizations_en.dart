@@ -508,13 +508,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get institutionLabel => 'INSTITUTION';
 
   @override
-  String get familyIncomeLabel => 'FAMILY INCOME';
+  String get familyIncomeLabel => 'Family Income';
 
   @override
   String get withinLimit => '(Within Limit)';
 
   @override
-  String get domicileLabel => 'DOMICILE';
+  String get domicileLabel => 'Domicile';
 
   @override
   String get stStatusLabel => 'ST STATUS';
@@ -547,10 +547,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verifiedFromDigiVault => 'Verified • From DigiVault';
 
   @override
-  String get incomeCertificate => 'Income Certificate (FY 23-24)';
+  String get incomeCertificate => 'Income Certificate';
 
   @override
-  String get recentMarksheet => 'Recent Marksheet (Class 12 / Degree)';
+  String get recentMarksheet => 'Recent Marksheet';
 
   @override
   String get requiredNotYetLinked => 'Required • Not yet linked';
@@ -609,7 +609,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get educationAndInstitution => 'Education & Institution';
 
   @override
-  String get govtTribalSchool => 'Govt. Tribal Higher Secondary';
+  String get govtTribalSchool => 'Govt. Tribal Higher Secondary School';
 
   @override
   String get documentsLabel => 'Documents';
@@ -1003,4 +1003,478 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get districtTitle => 'District';
+
+  @override
+  String get documentProvisioning => 'Document Provisioning';
+
+  @override
+  String get nationalTribalScholarshipPortal =>
+      'NATIONAL TRIBAL SCHOLARSHIP PORTAL';
+
+  @override
+  String get addDocuments => 'Add Documents';
+
+  @override
+  String get collectAndStoreDocs =>
+      'Collect and store your scholarship documents in one place.';
+
+  @override
+  String get selectDocument => 'Select Document';
+
+  @override
+  String get targetDocument => 'TARGET DOCUMENT';
+
+  @override
+  String get selectTrustedMethod =>
+      'Select a trusted method to import this credential:';
+
+  @override
+  String get digilockerPreferred => 'DigiLocker';
+
+  @override
+  String get preferred => 'Preferred';
+
+  @override
+  String get fetchOfficialRecord => 'Fetch official record';
+
+  @override
+  String get uploadPhoneFile => 'Phone file or photo';
+
+  @override
+  String get uploadedDocuments => 'Uploaded Documents';
+
+  @override
+  String get allVerified => 'ALL VERIFIED';
+
+  @override
+  String get readyLabel => 'Ready';
+
+  @override
+  String get storeInDigiVault => 'Store in DigiVault';
+
+  @override
+  String get nextButton => 'Next';
+
+  @override
+  String get docDeclaration => 'Declaration';
+
+  @override
+  String get docBonafide => 'Bonafide Certificate';
+
+  @override
+  String get docDomicileAndNationality => 'Domicile and Nationality';
+
+  @override
+  String get docRationCard => 'Ration Card';
+
+  @override
+  String get motaStScholarship => 'MOTA ST SCHOLARSHIP';
+
+  @override
+  String get motaRegisteredScholar => 'MOTA REGISTERED SCHOLAR';
+
+  @override
+  String get profileInformation => 'Profile Information';
+
+  @override
+  String get verifiedViaDigiLocker => 'Verified via DigiLocker & State Portal';
+
+  @override
+  String get certified100 => '100% Certified';
+
+  @override
+  String get familyScholarship => 'Family Scholarship';
+
+  @override
+  String get familyScholarshipDesc => 'View scholarships in your family';
+
+  @override
+  String get trustVerification => 'Trust & Verification';
+
+  @override
+  String get trustVerificationDesc => 'View verification status';
+
+  @override
+  String get notificationsSettings => 'Notifications';
+
+  @override
+  String get notificationsSettingsDesc => 'Scholarship alerts and updates';
+
+  @override
+  String get settingsLabel => 'Settings';
+
+  @override
+  String get settingsDesc => 'App preferences';
+
+  @override
+  String get ministryOfTribalAffairs =>
+      'MINISTRY OF TRIBAL AFFAIRS • GOVT OF INDIA';
+
+  @override
+  String get class12Text => 'Class 12 (Higher Secondary)';
+
+  @override
+  String get backToProfile => 'Back to Profile';
+
+  @override
+  String get rationIdLabel => 'RATION ID: MH-NDB-4921';
+
+  @override
+  String get householdEntitlementLedger => 'HOUSEHOLD ENTITLEMENT LEDGER';
+
+  @override
+  String get fy2024_25 => 'FY 2024-25';
+
+  @override
+  String get totalDisbursed => 'TOTAL DISBURSED';
+
+  @override
+  String get directToLinkedAccounts => 'Direct to linked accounts';
+
+  @override
+  String get pendingActions => 'PENDING ACTIONS';
+
+  @override
+  String get verificationUnderway => 'Verification underway';
+
+  @override
+  String get familyScholarshipsTitle => 'Family Scholarships';
+
+  @override
+  String get familyScholarshipsDesc =>
+      'Scholarships linked to your family ration record';
+
+  @override
+  String get members4 => '4 MEMBERS';
+
+  @override
+  String get sisterLabel => 'SISTER';
+
+  @override
+  String get selfLabel => 'SELF';
+
+  @override
+  String get brotherLabel => 'BROTHER';
+
+  @override
+  String get receivingLabel => 'RECEIVING';
+
+  @override
+  String get inProcessLabel => 'IN PROCESS';
+
+  @override
+  String get nationalOverseas => 'National Overseas / Higher Education';
+
+  @override
+  String get class10School => 'Class 10 • Govt. Tribal High School';
+
+  @override
+  String get class12School => 'Class 12 • Govt. Tribal Higher Secondary';
+
+  @override
+  String get undergrad1stYear => 'Undergraduate 1st Year • Tribal University';
+
+  @override
+  String get annualSanction => 'ANNUAL SANCTION';
+
+  @override
+  String get currentStage => 'CURRENT STAGE';
+
+  @override
+  String get verificationWithDistrictOfficer =>
+      'Verification with District Officer';
+
+  @override
+  String get dataSyncedWithNationalPortal =>
+      'Data synced with National Tribal Scholarship Portal and State Civil Supplies Database.';
+
+  @override
+  String get ministryOfTribalAffairsSubtitle => 'MINISTRY OF TRIBAL AFFAIRS';
+
+  @override
+  String get officialStudentRecord => 'OFFICIAL STUDENT RECORD';
+
+  @override
+  String get verificationStatusTitle => 'Verification Status';
+
+  @override
+  String get verificationStatusDesc =>
+      'Official verification status of your scholarship profile credentials.';
+
+  @override
+  String get identityLabel => 'Identity';
+
+  @override
+  String get stCertificateLabel => 'ST Certificate';
+
+  @override
+  String get bankDbtLabel => 'Bank / DBT';
+
+  @override
+  String get verifiedCredentialsAuthenticated =>
+      'Verified credentials are authenticated through national and state registries via DigiLocker.';
+
+  @override
+  String get studentAlertsLabel => 'STUDENT ALERTS';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get recentUpdatesLabel => 'RECENT UPDATES';
+
+  @override
+  String get notificationsDesc =>
+      'Important alerts and status updates for your scholarship applications.';
+
+  @override
+  String get docNeedsCorrection => 'Document needs correction';
+
+  @override
+  String get docNeedsCorrectionDesc =>
+      'Your Income Certificate needs attention.';
+
+  @override
+  String get fixIssue => 'Fix Issue';
+
+  @override
+  String get time2hAgo => '2h ago';
+
+  @override
+  String get scholarshipApplication => 'Scholarship application';
+
+  @override
+  String get scholarshipAppDesc => 'Your application status has changed.';
+
+  @override
+  String get applicationDetails => 'Application Details';
+
+  @override
+  String get timeYesterday => 'Yesterday';
+
+  @override
+  String get dbtVerificationRequire => 'DBT verification require';
+
+  @override
+  String get dbtVerificationDesc =>
+      'Complete DBT verification to receive payments.';
+
+  @override
+  String get dbtReadiness => 'DBT Readiness';
+
+  @override
+  String get time2DaysAgo => '2 days ago';
+
+  @override
+  String get scholarshipDeadline => 'Scholarship deadline';
+
+  @override
+  String get scholarshipDeadlineDesc =>
+      'Your scholarship application deadline is approaching.';
+
+  @override
+  String get scholarshipDetails => 'Scholarship Details';
+
+  @override
+  String get time3DaysAgo => '3 days ago';
+
+  @override
+  String get alertsTriggeredByPortal =>
+      'Alerts are automatically triggered by the National Tribal Scholarship Portal.';
+
+  @override
+  String get preferencesSupportLabel => 'PREFERENCES & SUPPORT';
+
+  @override
+  String get settingsDescLong =>
+      'Manage your app language, notifications, and support.';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get regionalDisplayPref => 'Regional display preference';
+
+  @override
+  String get privacyLabel => 'Privacy';
+
+  @override
+  String get dataPermissions => 'Data & Permissions';
+
+  @override
+  String get helpSupportLabel => 'Help & Support';
+
+  @override
+  String get askJagoFaqs => 'Ask JAGO & FAQs';
+
+  @override
+  String get aboutLabel => 'About';
+
+  @override
+  String get unifiedPortal => 'Unified Scholarship Portal';
+
+  @override
+  String get sessionLabel => 'SESSION';
+
+  @override
+  String get logOutLabel => 'Log Out';
+
+  @override
+  String get signOutSession => 'Sign out of scholarship session';
+
+  @override
+  String get securedPortal => 'SECURED NATIONAL TRIBAL SCHOLARSHIP PORTAL';
+
+  @override
+  String get motaGovIndia => 'Ministry of Tribal Affairs • Government of India';
+
+  @override
+  String get v240Mota => 'v2.4.0 (MoTA)';
+
+  @override
+  String get step2Of4ScholarVerification =>
+      'STEP 2 OF 4 • SCHOLAR VERIFICATION';
+
+  @override
+  String get yourInformationTitle => 'Your Information';
+
+  @override
+  String get completeYourInfoToContinue =>
+      'Complete your information to continue';
+
+  @override
+  String get scholarProfileDetails => 'Scholar Profile Details';
+
+  @override
+  String get preFilledOfficialScholarInfo =>
+      'Pre-filled official scholar information from Digital Passport & DigiVault';
+
+  @override
+  String get scholarNameLabel => 'Scholar Name';
+
+  @override
+  String get dobLabel => 'Date of Birth';
+
+  @override
+  String get genderLabel => 'Gender';
+
+  @override
+  String get stTribeCommunityLabel => 'ST Tribe Community';
+
+  @override
+  String get stateDomicileLabel => 'State Domicile';
+
+  @override
+  String get priorQualificationLabel => 'Prior Qualification';
+
+  @override
+  String get qualifyingInstitutionLabel => 'Qualifying Institution';
+
+  @override
+  String get annualFamilyIncomeLabel => 'Annual Family Income';
+
+  @override
+  String get requiredInformationLabel => 'Required Information';
+
+  @override
+  String get fillRemainingDetails =>
+      'Please fill in the remaining details for scholarship processing and DBT bank transfer';
+
+  @override
+  String get mobileNumberLabel => 'Mobile Number';
+
+  @override
+  String get emailAddressLabel => 'Email Address';
+
+  @override
+  String get currentAddressLabel => 'Current Address';
+
+  @override
+  String get courseYearOfStudyLabel => 'Course / Year of Study';
+
+  @override
+  String get bankDbtDetailsLabel =>
+      'Bank & DBT Details (For Direct Benefit Transfer)';
+
+  @override
+  String get ensureAadhaarSeeded =>
+      'Ensure this bank account is Aadhaar-seeded for smooth DBT disbursal.';
+
+  @override
+  String get bankAccountNumberLabel => 'Bank Account Number';
+
+  @override
+  String get confirmBankAccountNumberLabel => 'Confirm Bank Account Number';
+
+  @override
+  String get ifscCodeLabel => 'IFSC Code';
+
+  @override
+  String get bankNameLabel => 'Bank Name';
+
+  @override
+  String get accountHolderNameLabel => 'Account Holder Name';
+
+  @override
+  String get mustMatchStudentName =>
+      'Must match student name exactly as verified above';
+
+  @override
+  String get saveAndContinueLabel => 'Save & Continue';
+
+  @override
+  String get infoVerifiedUnderNationalTribal =>
+      'Information verified under National Tribal Digital Framework • Bank details protected by NPCI DBT protocols';
+
+  @override
+  String get autoDetectedLabel => 'AUTO-DETECTED';
+
+  @override
+  String get motaDirectMandate => 'Ministry of Tribal Affairs Direct Mandate';
+
+  @override
+  String get dbtLinked => 'DBT Linked';
+
+  @override
+  String get applicationIdShort => 'APPLICATION #MOTA-24-08172';
+
+  @override
+  String get onTrack => 'On track';
+
+  @override
+  String get attestedByNodal =>
+      'Attested by District Nodal Officer · awaiting sanction';
+
+  @override
+  String get stepApplied => 'Applied';
+
+  @override
+  String get stepSchoolVerified => 'School\nverified';
+
+  @override
+  String get stepDistrictAttested => 'District\nattested';
+
+  @override
+  String get stepPaid => 'Paid';
+
+  @override
+  String get doc => 'doc';
+
+  @override
+  String get incomeCertIssue => 'Income certificate\nneeds correction';
+
+  @override
+  String get fixDocument => 'Fix document';
+
+  @override
+  String get expectedAmount => 'EXPECTED AMOUNT';
+
+  @override
+  String get sanctionInProgress => 'Sanction in progress';
+
+  @override
+  String get viewBreakdown => 'View breakdown';
+
+  @override
+  String get seeMatchingTribalSchemes => 'See matching tribal schemes';
 }

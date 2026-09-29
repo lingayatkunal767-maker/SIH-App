@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sih_app/features/payments/views/payment_details_screen.dart';
 
 class DbtStatusScreen extends StatelessWidget {
   const DbtStatusScreen({super.key});
@@ -428,21 +429,31 @@ class DbtStatusScreen extends StatelessWidget {
                 const SizedBox(height: 32),
 
                 // View Details Link
-                const Center(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'View Payment Details',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          color: _brown,
+                Center(
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const PaymentDetailsScreen(),
                         ),
-                      ),
-                      SizedBox(width: 6),
-                      Icon(Icons.arrow_forward, size: 16, color: _brown),
-                    ],
+                      );
+                    },
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'View Payment Details',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: _brown,
+                          ),
+                        ),
+                        SizedBox(width: 6),
+                        Icon(Icons.arrow_forward, size: 16, color: _brown),
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 32),

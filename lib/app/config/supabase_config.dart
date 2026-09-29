@@ -1,0 +1,2 @@
+// supabase_config.dart
+

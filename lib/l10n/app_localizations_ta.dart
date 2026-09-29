@@ -176,7 +176,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get underVerification => 'சரிபார்ப்பில் உள்ளது';
 
   @override
-  String get postMatricScholarship => 'மெட்ரிக் பின் உதவித்தொகை';
+  String get postMatricScholarship => 'மெட்ரிக் பிந்தைய உதவித்தொகை';
 
   @override
   String get class11and12 => 'வகுப்பு 11, 12 & பட்டம்';
@@ -520,7 +520,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get withinLimit => '(வரம்பிற்குள்)';
 
   @override
-  String get domicileLabel => 'இருப்பிடம்';
+  String get domicileLabel => 'குடியிருப்பு';
 
   @override
   String get stStatusLabel => 'ST நிலை';
@@ -554,11 +554,10 @@ class AppLocalizationsTa extends AppLocalizations {
       'சரிபார்க்கப்பட்டது • டிஜிவால்ட்டில் இருந்து';
 
   @override
-  String get incomeCertificate => 'வருமானச் சான்றிதழ் (FY 23-24)';
+  String get incomeCertificate => 'வருமான சான்றிதழ்';
 
   @override
-  String get recentMarksheet =>
-      'சமீபத்திய மதிப்பெண் சான்றிதழ் (வகுப்பு 12 / பட்டம்)';
+  String get recentMarksheet => 'சமீபத்திய மதிப்பெண் சான்றிதழ்';
 
   @override
   String get requiredNotYetLinked => 'தேவை • இன்னும் இணைக்கப்படவில்லை';
@@ -1014,4 +1013,485 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get districtTitle => 'மாவட்டம்';
+
+  @override
+  String get documentProvisioning => 'ஆவண ஏற்பாடு';
+
+  @override
+  String get nationalTribalScholarshipPortal =>
+      'தேசிய பழங்குடியினர் உதவித்தொகை தளம்';
+
+  @override
+  String get addDocuments => 'ஆவணங்களைச் சேர்க்கவும்';
+
+  @override
+  String get collectAndStoreDocs =>
+      'உங்கள் உதவித்தொகை ஆவணங்களை ஒரே இடத்தில் சேகரித்து சேமிக்கவும்.';
+
+  @override
+  String get selectDocument => 'ஆவணத்தைத் தேர்ந்தெடுக்கவும்';
+
+  @override
+  String get targetDocument => 'இலக்கு ஆவணம்';
+
+  @override
+  String get selectTrustedMethod =>
+      'இந்தச் சான்றிதழை இறக்குமதி செய்ய நம்பகமான முறையைத் தேர்ந்தெடுக்கவும்:';
+
+  @override
+  String get digilockerPreferred => 'டிஜிலாக்கர்';
+
+  @override
+  String get preferred => 'விருப்பமான';
+
+  @override
+  String get fetchOfficialRecord => 'அதிகாரப்பூர்வ பதிவைப் பெறுக';
+
+  @override
+  String get uploadPhoneFile => 'போன் கோப்பு அல்லது புகைப்படம்';
+
+  @override
+  String get uploadedDocuments => 'பதிவேற்றப்பட்ட ஆவணங்கள்';
+
+  @override
+  String get allVerified => 'அனைத்தும் சரிபார்க்கப்பட்டன';
+
+  @override
+  String get readyLabel => 'தயார்';
+
+  @override
+  String get storeInDigiVault => 'டிஜிவால்ட்டில் சேமிக்கவும்';
+
+  @override
+  String get nextButton => 'அடுத்து';
+
+  @override
+  String get docDeclaration => 'பிரகடனம்';
+
+  @override
+  String get docBonafide => 'உண்மையான சான்றிதழ்';
+
+  @override
+  String get docDomicileAndNationality => 'குடியிருப்பு மற்றும் தேசியம்';
+
+  @override
+  String get docRationCard => 'ரேஷன் கார்டு';
+
+  @override
+  String get motaStScholarship => 'மோடா எஸ்டி உதவித்தொகை';
+
+  @override
+  String get motaRegisteredScholar => 'மோடா பதிவு செய்யப்பட்ட அறிஞர்';
+
+  @override
+  String get profileInformation => 'சுயவிவரத் தகவல்';
+
+  @override
+  String get verifiedViaDigiLocker =>
+      'டிஜிலாக்கர் & மாநில போர்ட்டல் மூலம் சரிபார்க்கப்பட்டது';
+
+  @override
+  String get certified100 => '100% சான்றளிக்கப்பட்டது';
+
+  @override
+  String get familyScholarship => 'குடும்ப உதவித்தொகை';
+
+  @override
+  String get familyScholarshipDesc =>
+      'உங்கள் குடும்பத்தில் உதவித்தொகைகளைக் காண்க';
+
+  @override
+  String get trustVerification => 'நம்பிக்கை மற்றும் சரிபார்ப்பு';
+
+  @override
+  String get trustVerificationDesc => 'சரிபார்ப்பு நிலையைக் காண்க';
+
+  @override
+  String get notificationsSettings => 'அறிவிப்புகள்';
+
+  @override
+  String get notificationsSettingsDesc =>
+      'உதவித்தொகை எச்சரிக்கைகள் மற்றும் புதுப்பிப்புகள்';
+
+  @override
+  String get settingsLabel => 'அமைப்புகள்';
+
+  @override
+  String get settingsDesc => 'பயன்பாட்டு விருப்பத்தேர்வுகள்';
+
+  @override
+  String get ministryOfTribalAffairs =>
+      'பழங்குடியினர் விவகார அமைச்சகம் • இந்திய அரசு';
+
+  @override
+  String get class12Text => 'வகுப்பு 12 (மேல்நிலை)';
+
+  @override
+  String get backToProfile => 'சுயவிவரத்திற்குத் திரும்பு';
+
+  @override
+  String get rationIdLabel => 'ரேஷன் ஐடி: MH-NDB-4921';
+
+  @override
+  String get householdEntitlementLedger => 'வீட்டு உரிமைப் பேரேடு';
+
+  @override
+  String get fy2024_25 => 'FY 2024-25';
+
+  @override
+  String get totalDisbursed => 'மொத்தம் வழங்கப்பட்டது';
+
+  @override
+  String get directToLinkedAccounts => 'இணைக்கப்பட்ட கணக்குகளுக்கு நேரடி';
+
+  @override
+  String get pendingActions => 'நிலுவையிலுள்ள செயல்கள்';
+
+  @override
+  String get verificationUnderway => 'சரிபார்ப்பு நடந்து வருகிறது';
+
+  @override
+  String get familyScholarshipsTitle => 'குடும்ப உதவித்தொகைகள்';
+
+  @override
+  String get familyScholarshipsDesc =>
+      'உங்கள் குடும்ப ரேஷன் பதிவுடன் இணைக்கப்பட்ட உதவித்தொகைகள்';
+
+  @override
+  String get members4 => '4 உறுப்பினர்கள்';
+
+  @override
+  String get sisterLabel => 'சகோதரி';
+
+  @override
+  String get selfLabel => 'சுய';
+
+  @override
+  String get brotherLabel => 'சகோதரர்';
+
+  @override
+  String get receivingLabel => 'பெறப்படுகிறது';
+
+  @override
+  String get inProcessLabel => 'செயல்பாட்டில்';
+
+  @override
+  String get nationalOverseas => 'தேசிய வெளிநாடு / உயர்கல்வி';
+
+  @override
+  String get class10School =>
+      'வகுப்பு 10 • அரசு பழங்குடியினர் உயர்நிலைப் பள்ளி';
+
+  @override
+  String get class12School => 'வகுப்பு 12 • அரசு பழங்குடியினர் மேல்நிலை';
+
+  @override
+  String get undergrad1stYear =>
+      'இளங்கலை 1ஆம் ஆண்டு • பழங்குடியினர் பல்கலைக்கழகம்';
+
+  @override
+  String get annualSanction => 'ஆண்டு ஒப்புதல்';
+
+  @override
+  String get currentStage => 'தற்போதைய நிலை';
+
+  @override
+  String get verificationWithDistrictOfficer =>
+      'மாவட்ட அதிகாரியுடன் சரிபார்ப்பு';
+
+  @override
+  String get dataSyncedWithNationalPortal =>
+      'தேசிய பழங்குடியினர் உதவித்தொகை போர்ட்டல் மற்றும் மாநில சிவில் சப்ளைஸ் தரவுத்தளத்துடன் தரவு ஒத்திசைக்கப்பட்டது.';
+
+  @override
+  String get ministryOfTribalAffairsSubtitle =>
+      'பழங்குடியினர் விவகார அமைச்சகம்';
+
+  @override
+  String get officialStudentRecord => 'அதிகாரப்பூர்வ மாணவர் பதிவு';
+
+  @override
+  String get verificationStatusTitle => 'சரிபார்ப்பு நிலை';
+
+  @override
+  String get verificationStatusDesc =>
+      'உங்கள் உதவித்தொகை சுயவிவர நற்சான்றிதழ்களின் அதிகாரப்பூர்வ சரிபார்ப்பு நிலை.';
+
+  @override
+  String get identityLabel => 'அடையாளம்';
+
+  @override
+  String get stCertificateLabel => 'எஸ்டி சான்றிதழ்';
+
+  @override
+  String get bankDbtLabel => 'வங்கி / டிபிடி';
+
+  @override
+  String get verifiedCredentialsAuthenticated =>
+      'சரிபார்க்கப்பட்ட நற்சான்றிதழ்கள் டிஜிலாக்கர் மூலம் தேசிய மற்றும் மாநில பதிவேடுகள் மூலம் அங்கீகரிக்கப்படுகின்றன.';
+
+  @override
+  String get studentAlertsLabel => 'மாணவர் எச்சரிக்கைகள்';
+
+  @override
+  String get notificationsTitle => 'அறிவிப்புகள்';
+
+  @override
+  String get recentUpdatesLabel => 'சமீபத்திய புதுப்பிப்புகள்';
+
+  @override
+  String get notificationsDesc =>
+      'உங்கள் உதவித்தொகை விண்ணப்பங்களுக்கான முக்கியமான எச்சரிக்கைகள் மற்றும் நிலை புதுப்பிப்புகள்.';
+
+  @override
+  String get docNeedsCorrection => 'ஆவணத்தில் திருத்தம் தேவை';
+
+  @override
+  String get docNeedsCorrectionDesc =>
+      'உங்கள் வருமானச் சான்றிதழில் கவனம் தேவை.';
+
+  @override
+  String get fixIssue => 'சிக்கலை சரிசெய்யவும்';
+
+  @override
+  String get time2hAgo => '2 மணிநேரத்திற்கு முன்';
+
+  @override
+  String get scholarshipApplication => 'உதவித்தொகை விண்ணப்பம்';
+
+  @override
+  String get scholarshipAppDesc => 'உங்கள் விண்ணப்ப நிலை மாறிவிட்டது.';
+
+  @override
+  String get applicationDetails => 'விண்ணப்ப விவரங்கள்';
+
+  @override
+  String get timeYesterday => 'நேற்று';
+
+  @override
+  String get dbtVerificationRequire => 'டிபிடி சரிபார்ப்பு தேவை';
+
+  @override
+  String get dbtVerificationDesc =>
+      'கட்டணங்களைப் பெற டிபிடி சரிபார்ப்பை முடிக்கவும்.';
+
+  @override
+  String get dbtReadiness => 'டிபிடி தயார்நிலை';
+
+  @override
+  String get time2DaysAgo => '2 நாட்களுக்கு முன்';
+
+  @override
+  String get scholarshipDeadline => 'உதவித்தொகை காலக்கெடு';
+
+  @override
+  String get scholarshipDeadlineDesc =>
+      'உங்கள் உதவித்தொகை விண்ணப்ப காலக்கெடு நெருங்குகிறது.';
+
+  @override
+  String get scholarshipDetails => 'உதவித்தொகை விவரங்கள்';
+
+  @override
+  String get time3DaysAgo => '3 நாட்களுக்கு முன்';
+
+  @override
+  String get alertsTriggeredByPortal =>
+      'தேசிய பழங்குடியினர் உதவித்தொகை போர்ட்டல் மூலம் எச்சரிக்கைகள் தானாகவே தூண்டப்படுகின்றன.';
+
+  @override
+  String get preferencesSupportLabel => 'விருப்பத்தேர்வுகள் & ஆதரவு';
+
+  @override
+  String get settingsDescLong =>
+      'உங்கள் பயன்பாட்டு மொழி, அறிவிப்புகள் மற்றும் ஆதரவை நிர்வகிக்கவும்.';
+
+  @override
+  String get languageLabel => 'மொழி';
+
+  @override
+  String get regionalDisplayPref => 'பிராந்திய காட்சி விருப்பம்';
+
+  @override
+  String get privacyLabel => 'தனியுரிமை';
+
+  @override
+  String get dataPermissions => 'தரவு & அனுமதிகள்';
+
+  @override
+  String get helpSupportLabel => 'உதவி & ஆதரவு';
+
+  @override
+  String get askJagoFaqs =>
+      'ஜாகோவிடம் கேளுங்கள் & அடிக்கடி கேட்கப்படும் கேள்விகள்';
+
+  @override
+  String get aboutLabel => 'பற்றி';
+
+  @override
+  String get unifiedPortal => 'ஒருங்கிணைந்த உதவித்தொகை போர்டல்';
+
+  @override
+  String get sessionLabel => 'அமர்வு';
+
+  @override
+  String get logOutLabel => 'வெளியேறு';
+
+  @override
+  String get signOutSession => 'உதவித்தொகை அமர்விலிருந்து வெளியேறவும்';
+
+  @override
+  String get securedPortal =>
+      'பாதுகாக்கப்பட்ட தேசிய பழங்குடியினர் உதவித்தொகை போர்டல்';
+
+  @override
+  String get motaGovIndia => 'பழங்குடியினர் விவகார அமைச்சகம் • இந்திய அரசு';
+
+  @override
+  String get v240Mota => 'v2.4.0 (MoTA)';
+
+  @override
+  String get step2Of4ScholarVerification => 'படி 2 இன் 4 • அறிஞர் சரிபார்ப்பு';
+
+  @override
+  String get yourInformationTitle => 'உங்கள் தகவல்';
+
+  @override
+  String get completeYourInfoToContinue => 'தொடர உங்கள் தகவலை முடிக்கவும்';
+
+  @override
+  String get scholarProfileDetails => 'அறிஞர் சுயவிவர விவரங்கள்';
+
+  @override
+  String get preFilledOfficialScholarInfo =>
+      'டிஜிட்டல் பாஸ்போர்ட் மற்றும் டிஜிவால்ட்டிலிருந்து முன்பே நிரப்பப்பட்ட அதிகாரப்பூர்வ அறிஞர் தகவல்';
+
+  @override
+  String get scholarNameLabel => 'அறிஞர் பெயர்';
+
+  @override
+  String get dobLabel => 'பிறந்த தேதி';
+
+  @override
+  String get genderLabel => 'பாலினம்';
+
+  @override
+  String get stTribeCommunityLabel => 'எஸ்டி பழங்குடி சமூகம்';
+
+  @override
+  String get stateDomicileLabel => 'மாநில இருப்பிடம்';
+
+  @override
+  String get priorQualificationLabel => 'முந்தைய தகுதி';
+
+  @override
+  String get qualifyingInstitutionLabel => 'தகுதி பெறும் நிறுவனம்';
+
+  @override
+  String get annualFamilyIncomeLabel => 'ஆண்டு குடும்ப வருமானம்';
+
+  @override
+  String get requiredInformationLabel => 'தேவையான தகவல்';
+
+  @override
+  String get fillRemainingDetails =>
+      'உதவித்தொகை செயலாக்கம் மற்றும் டிபிடி வங்கி பரிமாற்றத்திற்கு மீதமுள்ள விவரங்களை நிரப்பவும்';
+
+  @override
+  String get mobileNumberLabel => 'மொபைல் எண்';
+
+  @override
+  String get emailAddressLabel => 'மின்னஞ்சல் முகவரி';
+
+  @override
+  String get currentAddressLabel => 'தற்போதைய முகவரி';
+
+  @override
+  String get courseYearOfStudyLabel => 'படிப்பு / படிக்கும் ஆண்டு';
+
+  @override
+  String get bankDbtDetailsLabel =>
+      'வங்கி & டிபிடி விவரங்கள் (நேரடி பலன் பரிமாற்றத்திற்கு)';
+
+  @override
+  String get ensureAadhaarSeeded =>
+      'சுமூகமான டிபிடி விநியோகத்திற்கு இந்த வங்கி கணக்கு ஆதார் இணைக்கப்பட்டுள்ளதா என்பதை உறுதிப்படுத்தவும்.';
+
+  @override
+  String get bankAccountNumberLabel => 'வங்கி கணக்கு எண்';
+
+  @override
+  String get confirmBankAccountNumberLabel =>
+      'வங்கி கணக்கு எண்ணை உறுதிப்படுத்தவும்';
+
+  @override
+  String get ifscCodeLabel => 'ஐஎஃப்எஸ்சி குறியீடு';
+
+  @override
+  String get bankNameLabel => 'வங்கியின் பெயர்';
+
+  @override
+  String get accountHolderNameLabel => 'கணக்கு வைத்திருப்பவரின் பெயர்';
+
+  @override
+  String get mustMatchStudentName =>
+      'மேலே சரிபார்க்கப்பட்டபடி மாணவர் பெயருடன் சரியாக பொருந்த வேண்டும்';
+
+  @override
+  String get saveAndContinueLabel => 'சேமித்து தொடரவும்';
+
+  @override
+  String get infoVerifiedUnderNationalTribal =>
+      'தேசிய பழங்குடியினர் டிஜிட்டல் கட்டமைப்பின் கீழ் சரிபார்க்கப்பட்ட தகவல் • எல்பிசிஐ டிபிடி நெறிமுறைகளால் பாதுகாக்கப்பட்ட வங்கி விவரங்கள்';
+
+  @override
+  String get autoDetectedLabel => 'தானாக கண்டறியப்பட்டது';
+
+  @override
+  String get motaDirectMandate => 'பழங்குடியினர் விவகார அமைச்சகம் நேரடி ஆணை';
+
+  @override
+  String get dbtLinked => 'டிபிடி இணைக்கப்பட்டது';
+
+  @override
+  String get applicationIdShort => 'விண்ணப்பம் #MOTA-24-08172';
+
+  @override
+  String get onTrack => 'சரியான பாதையில்';
+
+  @override
+  String get attestedByNodal =>
+      'மாவட்ட நோடல் அதிகாரியால் சான்றளிக்கப்பட்டது · அனுமதி காத்திருக்கிறது';
+
+  @override
+  String get stepApplied => 'விண்ணப்பித்தார்';
+
+  @override
+  String get stepSchoolVerified => 'பள்ளி\nசரிபார்க்கப்பட்டது';
+
+  @override
+  String get stepDistrictAttested => 'மாவட்டம்\nசான்றளிப்பு';
+
+  @override
+  String get stepPaid => 'செலுத்தப்பட்டது';
+
+  @override
+  String get doc => 'ஆவணம்';
+
+  @override
+  String get incomeCertIssue => 'வருமான சான்றிதழ்\nதிருத்தம் தேவை';
+
+  @override
+  String get fixDocument => 'சரிசெய்க';
+
+  @override
+  String get expectedAmount => 'எதிர்பார்க்கப்படும் தொகை';
+
+  @override
+  String get sanctionInProgress => 'அனுமதி நடவடிக்கையில்';
+
+  @override
+  String get viewBreakdown => 'விவரங்கள் காண்க';
+
+  @override
+  String get seeMatchingTribalSchemes => 'பொருத்தமான பழங்குடி திட்டங்கள் காண்க';
 }

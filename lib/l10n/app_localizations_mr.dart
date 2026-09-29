@@ -548,10 +548,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get verifiedFromDigiVault => 'सत्यापित • डिजीवॉल्ट मधून';
 
   @override
-  String get incomeCertificate => 'उत्पन्न प्रमाणपत्र (FY 23-24)';
+  String get incomeCertificate => 'उत्पन्न प्रमाणपत्र';
 
   @override
-  String get recentMarksheet => 'अलीकडील मार्कशीट (इयत्ता १२वी / पदवी)';
+  String get recentMarksheet => 'अलीकडील मार्कशीट';
 
   @override
   String get requiredNotYetLinked => 'आवश्यक • अद्याप लिंक केलेले नाही';
@@ -608,7 +608,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get educationAndInstitution => 'शिक्षण आणि संस्था';
 
   @override
-  String get govtTribalSchool => 'शासकीय आदिवासी उच्च माध्यमिक';
+  String get govtTribalSchool => 'शासकीय आदिवासी उच्च माध्यमिक विद्यालय';
 
   @override
   String get documentsLabel => 'कागदपत्रे';
@@ -1000,4 +1000,477 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get districtTitle => 'जिल्हा';
+
+  @override
+  String get documentProvisioning => 'दस्तऐवज तरतूद';
+
+  @override
+  String get nationalTribalScholarshipPortal =>
+      'राष्ट्रीय आदिवासी शिष्यवृत्ती पोर्टल';
+
+  @override
+  String get addDocuments => 'दस्तऐवज जोडा';
+
+  @override
+  String get collectAndStoreDocs =>
+      'तुमचे शिष्यवृत्ती दस्तऐवज एकाच ठिकाणी गोळा करा आणि साठवा.';
+
+  @override
+  String get selectDocument => 'दस्तऐवज निवडा';
+
+  @override
+  String get targetDocument => 'लक्ष्य दस्तऐवज';
+
+  @override
+  String get selectTrustedMethod =>
+      'हे प्रमाणपत्र आयात करण्यासाठी एक विश्वसनीय पद्धत निवडा:';
+
+  @override
+  String get digilockerPreferred => 'डिजिलॉकर';
+
+  @override
+  String get preferred => 'प्राधान्य';
+
+  @override
+  String get fetchOfficialRecord => 'अधिकृत रेकॉर्ड मिळवा';
+
+  @override
+  String get uploadPhoneFile => 'फोन फाइल किंवा फोटो';
+
+  @override
+  String get uploadedDocuments => 'अपलोड केलेले दस्तऐवज';
+
+  @override
+  String get allVerified => 'सर्व सत्यापित';
+
+  @override
+  String get readyLabel => 'तयार';
+
+  @override
+  String get storeInDigiVault => 'डिजीव्हॉल्टमध्ये जतन करा';
+
+  @override
+  String get nextButton => 'पुढे';
+
+  @override
+  String get docDeclaration => 'घोषणापत्र';
+
+  @override
+  String get docBonafide => 'बोनाफाईड प्रमाणपत्र';
+
+  @override
+  String get docDomicileAndNationality => 'अधिवास आणि राष्ट्रीयत्व';
+
+  @override
+  String get docRationCard => 'रेशन कार्ड';
+
+  @override
+  String get motaStScholarship => 'मोटा एसटी शिष्यवृत्ती';
+
+  @override
+  String get motaRegisteredScholar => 'मोटा नोंदणीकृत अभ्यासक';
+
+  @override
+  String get profileInformation => 'प्रोफाइल माहिती';
+
+  @override
+  String get verifiedViaDigiLocker =>
+      'डिजिलॉकर आणि राज्य पोर्टलद्वारे सत्यापित';
+
+  @override
+  String get certified100 => '100% प्रमाणित';
+
+  @override
+  String get familyScholarship => 'कौटुंबिक शिष्यवृत्ती';
+
+  @override
+  String get familyScholarshipDesc => 'तुमच्या कुटुंबातील शिष्यवृत्ती पहा';
+
+  @override
+  String get trustVerification => 'विश्वास आणि सत्यापन';
+
+  @override
+  String get trustVerificationDesc => 'सत्यापन स्थिती पहा';
+
+  @override
+  String get notificationsSettings => 'अधिसूचना';
+
+  @override
+  String get notificationsSettingsDesc => 'शिष्यवृत्ती अलर्ट आणि अद्यतने';
+
+  @override
+  String get settingsLabel => 'सेटिंग्ज';
+
+  @override
+  String get settingsDesc => 'अॅप प्राधान्ये';
+
+  @override
+  String get ministryOfTribalAffairs => 'आदिवासी कार्य मंत्रालय • भारत सरकार';
+
+  @override
+  String get class12Text => 'इयत्ता 12 (उच्च माध्यमिक)';
+
+  @override
+  String get backToProfile => 'प्रोफाइलवर परत जा';
+
+  @override
+  String get rationIdLabel => 'रेशन आयडी: MH-NDB-4921';
+
+  @override
+  String get householdEntitlementLedger => 'कौटुंबिक पात्रता लेजर';
+
+  @override
+  String get fy2024_25 => 'FY 2024-25';
+
+  @override
+  String get totalDisbursed => 'एकूण वितरित';
+
+  @override
+  String get directToLinkedAccounts => 'लिंक केलेल्या खात्यांवर थेट';
+
+  @override
+  String get pendingActions => 'प्रलंबित कृती';
+
+  @override
+  String get verificationUnderway => 'सत्यापन सुरू आहे';
+
+  @override
+  String get familyScholarshipsTitle => 'कौटुंबिक शिष्यवृत्ती';
+
+  @override
+  String get familyScholarshipsDesc =>
+      'तुमच्या कुटुंबाच्या रेशन रेकॉर्डशी लिंक केलेल्या शिष्यवृत्ती';
+
+  @override
+  String get members4 => '4 सदस्य';
+
+  @override
+  String get sisterLabel => 'बहीण';
+
+  @override
+  String get selfLabel => 'स्वतः';
+
+  @override
+  String get brotherLabel => 'भाऊ';
+
+  @override
+  String get receivingLabel => 'मिळत आहे';
+
+  @override
+  String get inProcessLabel => 'प्रक्रियेत';
+
+  @override
+  String get nationalOverseas => 'राष्ट्रीय परदेशी / उच्च शिक्षण';
+
+  @override
+  String get class10School => 'इयत्ता 10 • शासकीय आदिवासी उच्च विद्यालय';
+
+  @override
+  String get class12School => 'इयत्ता 12 • शासकीय आदिवासी उच्च माध्यमिक';
+
+  @override
+  String get undergrad1stYear => 'पदवी प्रथम वर्ष • आदिवासी विद्यापीठ';
+
+  @override
+  String get annualSanction => 'वार्षिक मंजुरी';
+
+  @override
+  String get currentStage => 'वर्तमान टप्पा';
+
+  @override
+  String get verificationWithDistrictOfficer => 'जिल्हा अधिकाऱ्यासोबत सत्यापन';
+
+  @override
+  String get dataSyncedWithNationalPortal =>
+      'राष्ट्रीय आदिवासी शिष्यवृत्ती पोर्टल आणि राज्य नागरी पुरवठा डेटाबेससह डेटा सिंक केला आहे.';
+
+  @override
+  String get ministryOfTribalAffairsSubtitle => 'आदिवासी कार्य मंत्रालय';
+
+  @override
+  String get officialStudentRecord => 'अधिकृत विद्यार्थी रेकॉर्ड';
+
+  @override
+  String get verificationStatusTitle => 'सत्यापन स्थिती';
+
+  @override
+  String get verificationStatusDesc =>
+      'तुमच्या शिष्यवृत्ती प्रोफाइल क्रेडेंशियल्सची अधिकृत सत्यापन स्थिती.';
+
+  @override
+  String get identityLabel => 'ओळख';
+
+  @override
+  String get stCertificateLabel => 'एसटी प्रमाणपत्र';
+
+  @override
+  String get bankDbtLabel => 'बँक / डीबीटी';
+
+  @override
+  String get verifiedCredentialsAuthenticated =>
+      'सत्यापित क्रेडेंशियल्स डिजिलॉकरद्वारे राष्ट्रीय आणि राज्य नोंदणीद्वारे प्रमाणित केले जातात.';
+
+  @override
+  String get studentAlertsLabel => 'विद्यार्थी अलर्ट';
+
+  @override
+  String get notificationsTitle => 'अधिसूचना';
+
+  @override
+  String get recentUpdatesLabel => 'अलीकडील अद्यतने';
+
+  @override
+  String get notificationsDesc =>
+      'तुमच्या शिष्यवृत्ती अर्जांसाठी महत्त्वाचे अलर्ट आणि स्थिती अद्यतने.';
+
+  @override
+  String get docNeedsCorrection => 'दस्तऐवजात सुधारणा आवश्यक आहे';
+
+  @override
+  String get docNeedsCorrectionDesc =>
+      'तुमच्या उत्पन्न प्रमाणपत्राकडे लक्ष देण्याची गरज आहे.';
+
+  @override
+  String get fixIssue => 'समस्या सोडवा';
+
+  @override
+  String get time2hAgo => '2 तासांपूर्वी';
+
+  @override
+  String get scholarshipApplication => 'शिष्यवृत्ती अर्ज';
+
+  @override
+  String get scholarshipAppDesc => 'तुमच्या अर्जाची स्थिती बदलली आहे.';
+
+  @override
+  String get applicationDetails => 'अर्जाचे तपशील';
+
+  @override
+  String get timeYesterday => 'काल';
+
+  @override
+  String get dbtVerificationRequire => 'डीबीटी सत्यापन आवश्यक आहे';
+
+  @override
+  String get dbtVerificationDesc =>
+      'पेमेंट प्राप्त करण्यासाठी डीबीटी सत्यापन पूर्ण करा.';
+
+  @override
+  String get dbtReadiness => 'डीबीटी सज्जता';
+
+  @override
+  String get time2DaysAgo => '2 दिवसांपूर्वी';
+
+  @override
+  String get scholarshipDeadline => 'शिष्यवृत्तीची अंतिम मुदत';
+
+  @override
+  String get scholarshipDeadlineDesc =>
+      'तुमच्या शिष्यवृत्ती अर्जाची अंतिम मुदत जवळ येत आहे.';
+
+  @override
+  String get scholarshipDetails => 'शिष्यवृत्ती तपशील';
+
+  @override
+  String get time3DaysAgo => '3 दिवसांपूर्वी';
+
+  @override
+  String get alertsTriggeredByPortal =>
+      'राष्ट्रीय आदिवासी शिष्यवृत्ती पोर्टलद्वारे अलर्ट स्वयंचलितपणे ट्रिगर केले जातात.';
+
+  @override
+  String get preferencesSupportLabel => 'प्राधान्ये आणि समर्थन';
+
+  @override
+  String get settingsDescLong =>
+      'तुमची अ‍ॅप भाषा, सूचना आणि समर्थन व्यवस्थापित करा.';
+
+  @override
+  String get languageLabel => 'भाषा';
+
+  @override
+  String get regionalDisplayPref => 'प्रादेशिक प्रदर्शन प्राधान्य';
+
+  @override
+  String get privacyLabel => 'गोपनीयता';
+
+  @override
+  String get dataPermissions => 'डेटा आणि परवानग्या';
+
+  @override
+  String get helpSupportLabel => 'मदत आणि समर्थन';
+
+  @override
+  String get askJagoFaqs => 'जागोला विचारा आणि वारंवार विचारले जाणारे प्रश्न';
+
+  @override
+  String get aboutLabel => 'विषयी';
+
+  @override
+  String get unifiedPortal => 'युनिफाइड स्कॉलरशिप पोर्टल';
+
+  @override
+  String get sessionLabel => 'सत्र';
+
+  @override
+  String get logOutLabel => 'लॉग आउट';
+
+  @override
+  String get signOutSession => 'शिष्यवृत्ती सत्रातून साइन आउट करा';
+
+  @override
+  String get securedPortal => 'सुरक्षित राष्ट्रीय आदिवासी शिष्यवृत्ती पोर्टल';
+
+  @override
+  String get motaGovIndia => 'आदिवासी कार्य मंत्रालय • भारत सरकार';
+
+  @override
+  String get v240Mota => 'v2.4.0 (MoTA)';
+
+  @override
+  String get step2Of4ScholarVerification =>
+      'पायरी 2 पैकी 4 • विद्यार्थी पडताळणी';
+
+  @override
+  String get yourInformationTitle => 'तुमची माहिती';
+
+  @override
+  String get completeYourInfoToContinue =>
+      'सुरू ठेवण्यासाठी तुमची माहिती पूर्ण करा';
+
+  @override
+  String get scholarProfileDetails => 'विद्यार्थी प्रोफाइल तपशील';
+
+  @override
+  String get preFilledOfficialScholarInfo =>
+      'डिजिटल पासपोर्ट आणि डिजीवॉल्ट मधील पूर्व-भरलेली अधिकृत विद्यार्थी माहिती';
+
+  @override
+  String get scholarNameLabel => 'विद्यार्थ्याचे नाव';
+
+  @override
+  String get dobLabel => 'जन्मतारीख';
+
+  @override
+  String get genderLabel => 'लिंग';
+
+  @override
+  String get stTribeCommunityLabel => 'एसटी जमात समुदाय';
+
+  @override
+  String get stateDomicileLabel => 'राज्य अधिवास';
+
+  @override
+  String get priorQualificationLabel => 'पूर्व पात्रता';
+
+  @override
+  String get qualifyingInstitutionLabel => 'पात्रता संस्था';
+
+  @override
+  String get annualFamilyIncomeLabel => 'वार्षिक कौटुंबिक उत्पन्न';
+
+  @override
+  String get requiredInformationLabel => 'आवश्यक माहिती';
+
+  @override
+  String get fillRemainingDetails =>
+      'शिष्यवृत्ती प्रक्रिया आणि डीबीटी बँक हस्तांतरणासाठी कृपया उर्वरित तपशील भरा';
+
+  @override
+  String get mobileNumberLabel => 'मोबाईल नंबर';
+
+  @override
+  String get emailAddressLabel => 'ईमेल पत्ता';
+
+  @override
+  String get currentAddressLabel => 'सध्याचा पत्ता';
+
+  @override
+  String get courseYearOfStudyLabel => 'अभ्यासक्रम / अभ्यासाचे वर्ष';
+
+  @override
+  String get bankDbtDetailsLabel =>
+      'बँक आणि डीबीटी तपशील (थेट लाभ हस्तांतरणासाठी)';
+
+  @override
+  String get ensureAadhaarSeeded =>
+      'सुरळीत डीबीटी वितरणासाठी हे बँक खाते आधार-सीडेड असल्याची खात्री करा.';
+
+  @override
+  String get bankAccountNumberLabel => 'बँक खाते क्रमांक';
+
+  @override
+  String get confirmBankAccountNumberLabel => 'बँक खाते क्रमांकाची पुष्टी करा';
+
+  @override
+  String get ifscCodeLabel => 'आयएफएससी कोड';
+
+  @override
+  String get bankNameLabel => 'बँकेचे नाव';
+
+  @override
+  String get accountHolderNameLabel => 'खातेदाराचे नाव';
+
+  @override
+  String get mustMatchStudentName =>
+      'वर पडताळल्याप्रमाणे विद्यार्थ्याच्या नावाशी तंतोतंत जुळले पाहिजे';
+
+  @override
+  String get saveAndContinueLabel => 'जतन करा आणि सुरू ठेवा';
+
+  @override
+  String get infoVerifiedUnderNationalTribal =>
+      'राष्ट्रीय आदिवासी डिजिटल फ्रेमवर्क अंतर्गत पडताळलेली माहिती • एनपीसीआय डीबीटी प्रोटोकॉलद्वारे संरक्षित बँक तपशील';
+
+  @override
+  String get autoDetectedLabel => 'स्वयंचलितपणे शोधले';
+
+  @override
+  String get motaDirectMandate => 'आदिवासी कार्य मंत्रालय थेट आदेश';
+
+  @override
+  String get dbtLinked => 'डीबीटी लिंक्ड';
+
+  @override
+  String get applicationIdShort => 'अर्ज #MOTA-24-08172';
+
+  @override
+  String get onTrack => 'ट्रॅकवर';
+
+  @override
+  String get attestedByNodal =>
+      'जिल्हा नोडल अधिकार्‍याद्वारे साक्षांकित · मंजुरीची प्रतीक्षा';
+
+  @override
+  String get stepApplied => 'अर्ज केला';
+
+  @override
+  String get stepSchoolVerified => 'शाळा\nपडताळणी';
+
+  @override
+  String get stepDistrictAttested => 'जिल्हा\nसाक्षांकन';
+
+  @override
+  String get stepPaid => 'पैसे दिले';
+
+  @override
+  String get doc => 'कागद';
+
+  @override
+  String get incomeCertIssue => 'उत्पन्न प्रमाणपत्र\nसुधारणा आवश्यक';
+
+  @override
+  String get fixDocument => 'दुरुस्त करा';
+
+  @override
+  String get expectedAmount => 'अपेक्षित रक्कम';
+
+  @override
+  String get sanctionInProgress => 'मंजुरी प्रक्रियेत';
+
+  @override
+  String get viewBreakdown => 'तपशील पाहा';
+
+  @override
+  String get seeMatchingTribalSchemes => 'योग्य जनजातीय योजना पाहा';
 }
