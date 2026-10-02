@@ -11,6 +11,7 @@ import 'package:sih_app/features/documents/views/digivault_screen.dart';
 import 'package:sih_app/features/profile/views/notifications_screen.dart';
 import 'package:sih_app/features/payments/views/payments_screen.dart';
 import 'package:sih_app/features/jago/views/jago_screen.dart';
+import 'package:sih_app/features/eligibility/views/eligibility_radar_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final int initialIndex;
@@ -23,17 +24,18 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late int _selectedIndex;
 
-  static const Color _brown = Color(0xFF5D3F2E);
-  static const Color _lightBrown = Color(0xFF6D4C41);
-  static const Color _bgColor = Color(0xFFFBF8F4);
+  static const Color _primaryRed = Color(0xFF7A3E48);
+  static const Color _bgColor = Color(0xFFFFF5F6);
   static const Color _cardBg = Colors.white;
-  static const Color _softPeach = Color(0xFFF5EBE4);
-  static const Color _borderColor = Color(0xFFEDE0D6);
-  static const Color _textDark = Color(0xFF1E1E1E);
-  static const Color _textMid = Color(0xFF555555);
+  static const Color _softPink = Color(0xFFFBE9EB);
+  static const Color _borderColor = Color(0xFFE5D5D8);
+  static const Color _textDark = Color(0xFF36151C);
+  static const Color _textMid = Color(0xFF7A5C61);
   static const Color _textLight = Color(0xFF9E9E9E);
   static const Color _green = Color(0xFF2E7D32);
   static const Color _greenBg = Color(0xFFE8F5E9);
+  
+  Offset _jagoPosition = const Offset(280, 600);
 
   @override
   void initState() {
@@ -56,19 +58,73 @@ class _HomeScreenState extends State<HomeScreen> {
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.dark,
       ),
-      child: Scaffold(
-        backgroundColor: _bgColor,
-        body: SafeArea(
-          child: _buildBody(l10n),
+      child: Stack(
+        children: [
+          Scaffold(
+            backgroundColor: _bgColor,
+            body: SafeArea(
+              child: _buildBody(l10n),
+            ),
+            bottomNavigationBar: _buildBottomNav(l10n),
+          ),
+          if (_selectedIndex == 0)
+            Positioned(
+              left: _jagoPosition.dx,
+              top: _jagoPosition.dy,
+              child: Draggable(
+                feedback: Material(
+                  color: Colors.transparent,
+                  child: _buildJagoFab(),
+                ),
+                childWhenDragging: const SizedBox.shrink(),
+                onDragEnd: (details) {
+                  setState(() {
+                    _jagoPosition = details.offset;
+                  });
+                },
+                child: _buildJagoFab(),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildJagoFab() {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(context, MaterialPageRoute(builder: (_) => const JagoScreen()));
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          color: _primaryRed,
+          borderRadius: BorderRadius.circular(28),
+          boxShadow: [
+            BoxShadow(
+              color: _primaryRed.withOpacity(0.3),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
-        bottomNavigationBar: _buildBottomNav(l10n),
+        child: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.mic, color: Colors.white, size: 20),
+            SizedBox(width: 8),
+            Text('JAGO', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13, letterSpacing: 0.5)),
+            SizedBox(width: 6),
+            Icon(Icons.graphic_eq, color: Colors.white, size: 18),
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildBody(AppLocalizations? l10n) {
     if (_selectedIndex == 4) return const ProfileScreen();
-    if (_selectedIndex == 2) return _buildDigiVaultTab(l10n);
+    if (_selectedIndex == 2) return const DigivaultScreen();
     if (_selectedIndex == 3) {
       return PaymentsScreen(
         onNavigate: (index) => setState(() => _selectedIndex = index),
@@ -76,8 +132,6 @@ class _HomeScreenState extends State<HomeScreen> {
     }
     return _buildHomeTab(l10n);
   }
-
-  // ─── HOME TAB ────────────────────────────────────────────────────────────
 
   Widget _buildHomeTab(AppLocalizations? l10n) {
     return SingleChildScrollView(
@@ -91,6 +145,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const SizedBox(height: 16),
                 // Header
                 Text(
                   l10n?.academicYear ?? 'ACADEMIC YEAR 2024–25',
@@ -98,7 +153,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.4,
-                    color: _textLight,
+                    color: _textMid,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -108,7 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Text(
                         l10n?.scholarPortal ?? 'Scholar Portal',
                         style: const TextStyle(
-                          fontSize: 22,
+                          fontSize: 24,
                           fontWeight: FontWeight.w900,
                           color: _textDark,
                           fontFamily: 'serif',
@@ -123,24 +178,24 @@ class _HomeScreenState extends State<HomeScreen> {
                   l10n?.motaDirectMandate ?? 'Ministry of Tribal Affairs Direct Mandate',
                   style: const TextStyle(
                     fontSize: 11,
-                    color: _textLight,
+                    color: _textMid,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 16),
 
-                // Active Application Card
-                _buildActiveApplicationCard(l10n),
-                const SizedBox(height: 12),
+                // Top Cards
+                _buildTopCards(l10n),
+                const SizedBox(height: 20),
 
                 // Available Scholarships
                 _buildSectionHeader(
                   l10n?.availableScholarships ?? 'Available Scholarships',
-                  trailing: _buildPill(l10n?.schemesCount ?? '5 Schemes', _softPeach, _brown),
+                  trailing: _buildPill(l10n?.schemesCount ?? '5 Schemes', _softPink, _primaryRed),
                   action: _buildTextAction(l10n?.viewAll ?? 'View All', () {}),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
                 _buildScholarshipCarousel(l10n),
-                const SizedBox(height: 20),
+                const SizedBox(height: 24),
 
                 // Application Health
                 _buildHealthCard(l10n),
@@ -149,9 +204,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 // Quick Actions
                 _buildSectionHeader(
                   l10n?.quickActions ?? 'Quick Actions',
-                  trailing: Text(
+                  action: Text(
                     l10n?.directServices ?? 'Direct Services',
-                    style: const TextStyle(fontSize: 11, color: _textLight),
+                    style: const TextStyle(fontSize: 11, color: _textMid),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -171,16 +226,16 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Text(
                       l10n?.markAllRead ?? 'Mark all read',
                       style: const TextStyle(
-                        fontSize: 12,
+                        fontSize: 11,
                         fontWeight: FontWeight.bold,
-                        color: _brown,
+                        color: _textMid,
                       ),
                     ),
                   ),
                 ),
                 const SizedBox(height: 12),
                 _buildLatestUpdates(l10n),
-                const SizedBox(height: 32),
+                const SizedBox(height: 80), // Padding for FAB
               ],
             ),
           ),
@@ -192,15 +247,15 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildTopBar(AppLocalizations? l10n) {
     return Container(
       color: _bgColor,
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
       child: Row(
         children: [
           // Avatar
           Container(
-            width: 32,
-            height: 32,
+            width: 36,
+            height: 36,
             decoration: const BoxDecoration(
-              color: _brown,
+              color: _primaryRed,
               shape: BoxShape.circle,
             ),
             child: const Center(
@@ -209,12 +264,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
-                  fontSize: 12,
+                  fontSize: 14,
                 ),
               ),
             ),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -222,14 +277,20 @@ class _HomeScreenState extends State<HomeScreen> {
                 const Text(
                   'Rahul Gavit',
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.bold,
                     color: _textDark,
                   ),
                 ),
-                Text(
-                  l10n?.motaScholar ?? 'MoTA Scholar',
-                  style: const TextStyle(fontSize: 11, color: _textLight),
+                Row(
+                  children: [
+                    const Icon(Icons.check_circle, size: 12, color: _green),
+                    const SizedBox(width: 4),
+                    Text(
+                      l10n?.motaScholar ?? 'MoTA Scholar',
+                      style: const TextStyle(fontSize: 11, color: _textMid, fontWeight: FontWeight.w500),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -245,25 +306,18 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: _cardBg,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: _borderColor),
-                  ),
-                  child: const Icon(Icons.notifications_none, size: 20, color: _textDark),
+                const Padding(
+                  padding: EdgeInsets.all(4),
+                  child: Icon(Icons.notifications_none, color: _textDark, size: 24),
                 ),
                 Positioned(
-                  top: 4,
                   right: 4,
+                  top: 4,
                   child: Container(
-                    width: 9,
-                    height: 9,
-                    decoration: BoxDecoration(
+                    padding: const EdgeInsets.all(3),
+                    decoration: const BoxDecoration(
                       color: Colors.red,
                       shape: BoxShape.circle,
-                      border: Border.all(color: _bgColor, width: 1.5),
                     ),
                   ),
                 ),
@@ -277,315 +331,161 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildDbtBadge(AppLocalizations? l10n) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
         color: _greenBg,
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: _green.withOpacity(0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 7,
-            height: 7,
-            decoration: const BoxDecoration(color: _green, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: 5),
+          const Icon(Icons.circle, size: 8, color: _green),
+          const SizedBox(width: 4),
           Text(
             l10n?.dbtLinked ?? 'DBT Linked',
-            style: const TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.bold,
-              color: _green,
-            ),
+            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: _green),
           ),
         ],
       ),
     );
   }
 
-  // ─── ACTIVE APPLICATION CARD ──────────────────────────────────────────────
-
-  Widget _buildActiveApplicationCard(AppLocalizations? l10n) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+  Widget _buildTopCards(AppLocalizations? l10n) {
+    return Row(
       children: [
-        // 1. Post-Matric Scholarship Card
-        GestureDetector(
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const ApplicationDetailsScreen()),
-            );
-          },
+        // Left Card: Check Eligibility
+        Expanded(
+          child: GestureDetector(
+            onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => EligibilityRadarScreen()));
+            },
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: _cardBg,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: _borderColor),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Icons.edit_square, color: _primaryRed, size: 20),
+                  const SizedBox(height: 16),
+                  Text(
+                    l10n?.checkEligibility ?? 'Check Eligibility',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      color: _textDark,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Find matching\nschemes',
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: _textMid,
+                      height: 1.3,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: _primaryRed,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Text(
+                      'Check',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        // Right Card: Expected Grant
+        Expanded(
           child: Container(
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: _cardBg,
+              color: _softPink,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: _borderColor),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.04),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
-            padding: const EdgeInsets.all(14),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      l10n?.applicationIdShort ?? 'APPLICATION #MOTA-24-08172',
-                      style: const TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        color: _textLight,
-                        letterSpacing: 0.5,
+                    const Icon(Icons.currency_rupee, color: _primaryRed, size: 20),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: _cardBg,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: const Text(
+                        'Not Started',
+                        style: TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.bold,
+                          color: _primaryRed,
+                        ),
                       ),
                     ),
-                    _buildPill(l10n?.onTrack ?? 'On track', _greenBg, _green),
                   ],
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n?.postMatricScholarship ?? 'Post-Matric Scholarship',
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
+                const SizedBox(height: 12),
+                const Text(
+                  'EXPECTED GRANT',
+                  style: TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.bold,
+                    color: _textMid,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+                const Text(
+                  '₹0',
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w900,
                     color: _textDark,
                   ),
                 ),
                 const SizedBox(height: 4),
-                Text(
-                  l10n?.attestedByNodal ?? 'Attested by District Nodal Officer · awaiting sanction',
-                  style: const TextStyle(fontSize: 12, color: _textLight),
+                const Text(
+                  'Post-Matric AY 2024–25',
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: _textMid,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 12),
-                _buildProgressStepper(l10n),
+                const Text(
+                  'View details',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.bold,
+                    color: _primaryRed,
+                  ),
+                ),
               ],
             ),
-          ),
-        ),
-        const SizedBox(height: 8),
-
-        // 2 & 3. Action Needed & Expected Amount Cards
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: _buildStatusCardWithShadow(
-                  title: 'ACTION NEEDED',
-                  value: '1',
-                  valueUnit: l10n?.doc ?? 'doc',
-                  valueColor: _brown,
-                  actionText: 'Income certificate needs correction',
-                  actionLink: l10n?.fixDocument ?? 'Fix document',
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const ApplicationDetailsScreen()),
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _buildStatusCardWithShadow(
-                  title: l10n?.expectedAmount ?? 'EXPECTED AMOUNT',
-                  value: '₹48,000',
-                  valueColor: _textDark,
-                  actionText: l10n?.sanctionInProgress ?? 'Sanction in progress',
-                  actionLink: l10n?.viewBreakdown ?? 'View breakdown',
-                  onTap: () {},
-                ),
-              ),
-            ],
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildStatusCardWithShadow({
-    required String title,
-    required String value,
-    String? valueUnit,
-    required Color valueColor,
-    required String actionText,
-    required String actionLink,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: _cardBg,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _borderColor),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.04),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w800,
-                color: _textLight,
-                letterSpacing: 0.5,
-                height: 1.3,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Flexible(
-                  child: Text(
-                    value,
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w900,
-                      color: valueColor,
-                    ),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                if (valueUnit != null) ...[
-                  const SizedBox(width: 4),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 3),
-                    child: Text(
-                      valueUnit,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: _textLight,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              actionText,
-              style: const TextStyle(
-                fontSize: 11,
-                color: _textMid,
-                height: 1.3,
-              ),
-            ),
-            const Spacer(),
-            Text(
-              actionLink,
-              style: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.bold,
-                color: _brown,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildProgressStepper(AppLocalizations? l10n) {
-    final steps = [
-      l10n?.stepApplied ?? 'Applied',
-      l10n?.stepSchoolVerified ?? 'School\nverified',
-      l10n?.stepDistrictAttested ?? 'District\nattested',
-      l10n?.stepSanction ?? 'Sanction',
-      l10n?.stepPaid ?? 'Paid',
-    ];
-    final completedCount = 3;
-
-    return Row(
-      children: List.generate(steps.length, (i) {
-        final isCompleted = i < completedCount;
-        final isCurrent = i == completedCount;
-        final isLast = i == steps.length - 1;
-        return Expanded(
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  children: [
-                    // Circle
-                    Container(
-                      width: 20,
-                      height: 20,
-                      decoration: BoxDecoration(
-                        color: isCompleted
-                            ? _green
-                            : isCurrent
-                                ? _brown
-                                : const Color(0xFFE0E0E0),
-                        shape: BoxShape.circle,
-                        border: isCurrent
-                            ? Border.all(color: _brown, width: 2)
-                            : null,
-                      ),
-                      child: Center(
-                        child: isCompleted
-                            ? const Icon(Icons.check, size: 12, color: Colors.white)
-                            : isCurrent
-                                ? Container(
-                                    width: 6,
-                                    height: 6,
-                                    decoration: const BoxDecoration(
-                                      color: Colors.white,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  )
-                                : Container(
-                                    width: 4,
-                                    height: 4,
-                                    decoration: const BoxDecoration(
-                                      color: Color(0xFFBDBDBD),
-                                      shape: BoxShape.circle,
-                                    ),
-                                  ),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      steps[i],
-                      style: TextStyle(
-                        fontSize: 8,
-                        fontWeight: FontWeight.w600,
-                        color: isCompleted || isCurrent ? _textDark : _textLight,
-                        height: 1.1,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                ),
-              ),
-              if (!isLast)
-                Container(
-                  height: 2,
-                  width: 8,
-                  color: i < completedCount - 1 ? _green : const Color(0xFFE0E0E0),
-                ),
-            ],
-          ),
-        );
-      }),
     );
   }
 
@@ -597,10 +497,10 @@ class _HomeScreenState extends State<HomeScreen> {
         title: l10n?.preMatricScholarship ?? 'Pre-Matric Scholarship',
         subtitle: l10n?.class9and10 ?? 'Class 9 & 10',
         badge: l10n?.potentiallyEligible ?? 'Potentially Eligible',
-        badgeColor: _softPeach,
-        badgeTextColor: _brown,
+        badgeColor: _greenBg,
+        badgeTextColor: _green,
         icon: Icons.school_outlined,
-        actionText: l10n?.apply ?? 'Apply →',
+        actionText: l10n?.apply ?? 'Apply',
         onAction: () {
           Navigator.push(context, MaterialPageRoute(builder: (_) => const NewApplicationScreen()));
         },
@@ -609,10 +509,10 @@ class _HomeScreenState extends State<HomeScreen> {
         title: l10n?.postMatricScholarship ?? 'Post-Matric Scholarship',
         subtitle: l10n?.class11and12 ?? 'Class 11, 12 & Degree',
         badge: l10n?.underVerification ?? 'Under Verification',
-        badgeColor: const Color(0xFFFFF3E0),
-        badgeTextColor: const Color(0xFFE65100),
-        icon: Icons.fact_check_outlined,
-        actionText: l10n?.track ?? 'Track →',
+        badgeColor: _softPink,
+        badgeTextColor: _primaryRed,
+        icon: Icons.description_outlined,
+        actionText: l10n?.track ?? 'Track',
         onAction: () {
           Navigator.push(context, MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()));
         },
@@ -621,10 +521,10 @@ class _HomeScreenState extends State<HomeScreen> {
         title: l10n?.topClassScholarship ?? 'Top Class Scholarship',
         subtitle: l10n?.higherEducation ?? 'Higher Education',
         badge: l10n?.potentiallyEligible ?? 'Potentially Eligible',
-        badgeColor: _softPeach,
-        badgeTextColor: _brown,
+        badgeColor: _greenBg,
+        badgeTextColor: _green,
         icon: Icons.star_border_outlined,
-        actionText: l10n?.apply ?? 'Apply →',
+        actionText: l10n?.apply ?? 'Apply',
         onAction: () {
           Navigator.push(context, MaterialPageRoute(builder: (_) => const NewApplicationScreen()));
         },
@@ -633,10 +533,10 @@ class _HomeScreenState extends State<HomeScreen> {
         title: l10n?.nfstScholarship ?? 'National Fellowship (NFST)',
         subtitle: l10n?.researchScholars ?? 'Research Scholars',
         badge: l10n?.potentiallyEligible ?? 'Potentially Eligible',
-        badgeColor: _softPeach,
-        badgeTextColor: _brown,
+        badgeColor: _greenBg,
+        badgeTextColor: _green,
         icon: Icons.science_outlined,
-        actionText: l10n?.apply ?? 'Apply →',
+        actionText: l10n?.apply ?? 'Apply',
         onAction: () {
           Navigator.push(context, MaterialPageRoute(builder: (_) => const NewApplicationScreen()));
         },
@@ -645,10 +545,10 @@ class _HomeScreenState extends State<HomeScreen> {
         title: l10n?.nosScholarship ?? 'National Overseas Scholarship',
         subtitle: l10n?.studyAbroad ?? 'Study Abroad',
         badge: l10n?.potentiallyEligible ?? 'Potentially Eligible',
-        badgeColor: _softPeach,
-        badgeTextColor: _brown,
+        badgeColor: _greenBg,
+        badgeTextColor: _green,
         icon: Icons.flight_takeoff_outlined,
-        actionText: l10n?.apply ?? 'Apply →',
+        actionText: l10n?.apply ?? 'Apply',
         onAction: () {
           Navigator.push(context, MaterialPageRoute(builder: (_) => const NewApplicationScreen()));
         },
@@ -656,7 +556,7 @@ class _HomeScreenState extends State<HomeScreen> {
     ];
 
     return SizedBox(
-      height: 160,
+      height: 150,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
@@ -674,91 +574,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return GestureDetector(
       onTap: s.onAction,
       child: Container(
-        width: 150,
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: _cardBg,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _borderColor),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: const BoxDecoration(color: _softPeach, shape: BoxShape.circle),
-                  child: Icon(s.icon, size: 14, color: _brown),
-                ),
-                Expanded(
-                  child: Container(
-                    margin: const EdgeInsets.only(left: 4),
-                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: s.badgeColor,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Text(
-                      s.badge,
-                      style: TextStyle(
-                        fontSize: 8,
-                        fontWeight: FontWeight.bold,
-                        color: s.badgeTextColor,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              s.title,
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-                color: _textDark,
-                height: 1.2,
-              ),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              s.subtitle,
-              style: const TextStyle(fontSize: 10, color: _textLight),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            const Spacer(),
-            const Divider(height: 1, color: Color(0xFFEEEEEE)),
-            const SizedBox(height: 8),
-            Text(
-              s.actionText,
-              style: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.bold,
-                color: _brown,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  // ─── APPLICATION HEALTH ───────────────────────────────────────────────────
-
-  Widget _buildHealthCard(AppLocalizations? l10n) {
-    return GestureDetector(
-      onTap: () {
-        Navigator.push(context, MaterialPageRoute(builder: (_) => const ApplicationDetailsScreen()));
-      },
-      child: Container(
+        width: 160,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: _cardBg,
@@ -771,45 +587,61 @@ class _HomeScreenState extends State<HomeScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    const Icon(Icons.verified_outlined, color: _brown, size: 18),
-                    const SizedBox(width: 8),
-                    Text(
-                      l10n?.applicationHealth ?? 'Application Health',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: _textDark,
-                      ),
+                Icon(s.icon, size: 20, color: _textDark),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: s.badgeColor,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    s.badge,
+                    style: TextStyle(
+                      fontSize: 8,
+                      fontWeight: FontWeight.bold,
+                      color: s.badgeTextColor,
                     ),
-                  ],
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
-                _buildPill(l10n?.actionItemsCount ?? '2 Action Items', const Color(0xFFFFF3E0), const Color(0xFFBF360C)),
               ],
             ),
             const SizedBox(height: 12),
             Text(
-              l10n?.healthIssueDesc ?? 'Awaiting updated FY 24-25 income certificate & Bank NPCI seeding check.',
-              style: const TextStyle(fontSize: 13, color: _textMid, height: 1.5),
+              s.title,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.bold,
+                color: _textDark,
+                height: 1.2,
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
-            const SizedBox(height: 14),
-            const Divider(height: 1, color: Color(0xFFEEEEEE)),
-            const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Text(
-                  l10n?.resolveIssues ?? 'Resolve Issues',
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                    color: _brown,
-                  ),
+            const SizedBox(height: 4),
+            Text(
+              s.subtitle,
+              style: const TextStyle(fontSize: 11, color: _textMid),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const Spacer(),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: _primaryRed.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                s.actionText,
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.bold,
+                  color: _primaryRed,
                 ),
-                const SizedBox(width: 4),
-                const Icon(Icons.arrow_forward, size: 14, color: _brown),
-              ],
+              ),
             ),
           ],
         ),
@@ -817,39 +649,86 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ─── QUICK ACTIONS ────────────────────────────────────────────────────────
+  Widget _buildHealthCard(AppLocalizations? l10n) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: _cardBg,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _borderColor),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                l10n?.applicationHealth ?? 'Application Health',
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: _textDark,
+                ),
+              ),
+              _buildPill(l10n?.actionItemsCount ?? '2 Action Items', const Color(0xFFFFF3E0), const Color(0xFFE65100)),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l10n?.healthIssueDesc ?? 'Awaiting updated FY 24–25 income certificate & Bank NPCI seeding check.',
+            style: const TextStyle(
+              fontSize: 11,
+              color: _textMid,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerRight,
+            child: GestureDetector(
+              onTap: () {},
+              child: Text(
+                l10n?.resolveIssues ?? 'Resolve Issues',
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                  color: _primaryRed,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _buildQuickActions(AppLocalizations? l10n) {
     return Column(
       children: [
         _buildActionTile(
-          icon: Icons.task_alt_outlined,
+          icon: Icons.edit_square,
           title: l10n?.checkEligibility ?? 'Check Eligibility',
           subtitle: l10n?.seeMatchingTribalSchemes ?? 'See matching tribal schemes',
-          onTap: () => setState(() => _selectedIndex = 1),
+          onTap: () {},
         ),
-        const SizedBox(height: 10),
         _buildActionTile(
-          icon: Icons.edit_document,
+          icon: Icons.article_outlined,
           title: l10n?.applyForScholarship ?? 'Apply for Scholarship',
           subtitle: l10n?.startNewApplication ?? 'Start a new application',
-          onTap: () {
-            Navigator.push(context, MaterialPageRoute(builder: (_) => const NewApplicationScreen()));
-          },
+          onTap: () {},
         ),
-        const SizedBox(height: 10),
         _buildActionTile(
           icon: Icons.mic_none,
-          title: l10n?.jago ?? 'JAGO',
+          title: 'JAGO',
           subtitle: l10n?.jagoDesc ?? 'Personalized scholarship guidance',
-          trailing: const Icon(Icons.graphic_eq, size: 20, color: _brown),
+          trailing: const Icon(Icons.graphic_eq, color: _primaryRed, size: 20),
           onTap: () {
             Navigator.push(context, MaterialPageRoute(builder: (_) => const JagoScreen()));
           },
         ),
-        const SizedBox(height: 10),
         _buildActionTile(
-          icon: Icons.radar_outlined,
+          icon: Icons.access_time,
           title: l10n?.trackStatus ?? 'Track Status',
           subtitle: l10n?.checkYourApplication ?? 'Check your application',
           onTap: () {
@@ -864,106 +743,104 @@ class _HomeScreenState extends State<HomeScreen> {
     required IconData icon,
     required String title,
     required String subtitle,
-    Widget? trailing,
     required VoidCallback onTap,
+    Widget? trailing,
   }) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: _cardBg,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: _borderColor),
         ),
         child: Row(
           children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: const BoxDecoration(color: _softPeach, shape: BoxShape.circle),
-              child: Icon(icon, size: 18, color: _brown),
-            ),
-            const SizedBox(width: 14),
+            Icon(icon, color: _primaryRed, size: 20),
+            const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title,
-                      style: const TextStyle(
-                          fontSize: 14, fontWeight: FontWeight.bold, color: _textDark)),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      color: _textDark,
+                    ),
+                  ),
                   const SizedBox(height: 2),
-                  Text(subtitle,
-                      style: const TextStyle(fontSize: 12, color: _textLight)),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: _textMid,
+                    ),
+                  ),
                 ],
               ),
             ),
-            trailing ?? const Icon(Icons.arrow_forward, size: 18, color: _textLight),
+            trailing ?? const Icon(Icons.chevron_right, color: _textMid, size: 20),
           ],
         ),
       ),
     );
   }
 
-  // ─── LATEST UPDATES ───────────────────────────────────────────────────────
-
   Widget _buildLatestUpdates(AppLocalizations? l10n) {
-    final updates = [
-      _UpdateData(
-        icon: Icons.attach_file_outlined,
-        iconBg: const Color(0xFFF3E8DF),
-        iconColor: _brown,
-        title: l10n?.uploadRequiredDoc ?? 'Upload Required Document',
-        time: l10n?.twoHoursAgo ?? '2h ago',
-        desc: l10n?.uploadDocDesc ?? 'Income certificate pending verification by District Officer.',
-      ),
-      _UpdateData(
-        icon: Icons.check_circle_outline,
-        iconBg: _greenBg,
-        iconColor: _green,
-        title: l10n?.applicationVerified ?? 'Application Verified',
-        time: l10n?.yesterday ?? 'Yesterday',
-        desc: l10n?.appVerifiedDesc ?? 'Post-Matric application verified by Govt. Tribal High School, Nandurbar.',
-      ),
-      _UpdateData(
-        icon: Icons.account_balance_outlined,
-        iconBg: const Color(0xFFE3F2FD),
-        iconColor: const Color(0xFF1565C0),
-        title: l10n?.dbtPaymentUpdate ?? 'DBT Payment Update',
-        time: l10n?.threeDaysAgo ?? '3 days ago',
-        desc: l10n?.dbtPaymentDesc ?? 'Aadhaar-seeded bank account validation completed successfully via NPCI.',
-      ),
-    ];
+    return Column(
+      children: [
+        _buildUpdateTile(
+          icon: Icons.upload_file,
+          title: l10n?.uploadRequiredDoc ?? 'Upload Required Document',
+          time: l10n?.twoHoursAgo ?? '2h ago',
+          desc: l10n?.uploadDocDesc ?? 'Income certificate pending verification by District Officer.',
+        ),
+        _buildUpdateTile(
+          icon: Icons.check,
+          iconColor: Colors.green,
+          title: l10n?.applicationVerified ?? 'Application Verified',
+          time: l10n?.yesterday ?? 'Yesterday',
+          desc: l10n?.appVerifiedDesc ?? 'Post-Matric application verified by Govt. Tribal High School, Nandurbar.',
+        ),
+        _buildUpdateTile(
+          icon: Icons.account_balance,
+          title: l10n?.dbtPaymentUpdate ?? 'DBT Payment Update',
+          time: l10n?.threeDaysAgo ?? '3 days ago',
+          desc: l10n?.dbtPaymentDesc ?? 'Aadhaar-seeded bank account validation completed successfully via NPCI.',
+        ),
+      ],
+    );
+  }
 
+  Widget _buildUpdateTile({
+    required IconData icon,
+    required String title,
+    required String time,
+    required String desc,
+    Color iconColor = _primaryRed,
+  }) {
     return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: _cardBg,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: _borderColor),
       ),
-      child: Column(
-        children: List.generate(updates.length, (i) {
-          return Column(
-            children: [
-              _buildUpdateItem(updates[i]),
-              if (i < updates.length - 1)
-                const Divider(height: 1, indent: 20, endIndent: 20, color: Color(0xFFF0E5DE)),
-            ],
-          );
-        }),
-      ),
-    );
-  }
-
-  Widget _buildUpdateItem(_UpdateData u) {
-    return Padding(
-      padding: const EdgeInsets.all(14),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            padding: const EdgeInsets.all(9),
-            decoration: BoxDecoration(color: u.iconBg, shape: BoxShape.circle),
-            child: Icon(u.icon, size: 17, color: u.iconColor),
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: iconColor == _primaryRed ? _softPink : Colors.green.shade50,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: iconColor, size: 16),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -973,36 +850,41 @@ class _HomeScreenState extends State<HomeScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Flexible(
-                      child: Text(
-                        u.title,
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.bold,
-                          color: _textDark,
-                        ),
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: _textDark,
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    Text(u.time, style: const TextStyle(fontSize: 11, color: _textLight)),
+                    Text(
+                      time,
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: _textLight,
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  u.desc,
-                  style: const TextStyle(fontSize: 12, color: _textMid, height: 1.4),
+                  desc,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: _textMid,
+                    height: 1.3,
+                  ),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 6),
-          const Icon(Icons.chevron_right, size: 18, color: _textLight),
+          const SizedBox(width: 8),
+          const Icon(Icons.chevron_right, color: _textLight, size: 16),
         ],
       ),
     );
   }
-
-  // ─── HELPERS ──────────────────────────────────────────────────────────────
 
   Widget _buildSectionHeader(String title, {Widget? trailing, Widget? action}) {
     return Row(
@@ -1027,14 +909,13 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-
   Widget _buildPill(String text, Color bg, Color textColor) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
       child: Text(
         text,
-        style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: textColor),
+        style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: textColor),
       ),
     );
   }
@@ -1046,49 +927,13 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Text(text,
               style: const TextStyle(
-                  fontSize: 12, fontWeight: FontWeight.bold, color: _brown)),
+                  fontSize: 11, fontWeight: FontWeight.bold, color: _primaryRed)),
           const SizedBox(width: 2),
-          const Icon(Icons.arrow_forward, size: 13, color: _brown),
+          const Icon(Icons.arrow_forward, size: 13, color: _primaryRed),
         ],
       ),
     );
   }
-
-  // ─── PLACEHOLDER TABS ─────────────────────────────────────────────────────
-
-  Widget _buildDigiVaultTab(AppLocalizations? l10n) {
-    return const DigivaultScreen();
-  }
-
-  Widget _buildPaymentsTab(AppLocalizations? l10n) {
-    return Scaffold(
-      backgroundColor: _bgColor,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: const BoxDecoration(color: _softPeach, shape: BoxShape.circle),
-              child: const Icon(Icons.payments_outlined, size: 40, color: _brown),
-            ),
-            const SizedBox(height: 16),
-            const Text(
-              'Payments',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: _textDark),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'Payment history will appear here',
-              style: TextStyle(fontSize: 14, color: _textLight),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  // ─── BOTTOM NAV ───────────────────────────────────────────────────────────
 
   Widget _buildBottomNav(AppLocalizations? l10n) {
     return Container(
@@ -1101,7 +946,7 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: (index) => setState(() => _selectedIndex = index),
         type: BottomNavigationBarType.fixed,
         backgroundColor: _cardBg,
-        selectedItemColor: _brown,
+        selectedItemColor: _primaryRed,
         unselectedItemColor: _textLight,
         selectedFontSize: 10,
         unselectedFontSize: 10,
@@ -1138,8 +983,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-// ─── DATA MODELS ─────────────────────────────────────────────────────────────
-
 class _ScholarshipData {
   final String title, subtitle, badge, actionText;
   final Color badgeColor, badgeTextColor;
@@ -1155,20 +998,5 @@ class _ScholarshipData {
     required this.icon,
     required this.actionText,
     required this.onAction,
-  });
-}
-
-class _UpdateData {
-  final IconData icon;
-  final Color iconBg, iconColor;
-  final String title, time, desc;
-
-  const _UpdateData({
-    required this.icon,
-    required this.iconBg,
-    required this.iconColor,
-    required this.title,
-    required this.time,
-    required this.desc,
   });
 }
