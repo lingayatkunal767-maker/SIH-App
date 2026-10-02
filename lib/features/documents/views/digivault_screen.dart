@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
-import 'package:sih_app/features/documents/views/add_document_screen.dart';
+import 'package:sih_app/features/documents/views/document_provisioning_screen.dart';
 
 class DigivaultScreen extends StatefulWidget {
   const DigivaultScreen({super.key});
@@ -197,7 +197,7 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                       final result = await Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const AddDocumentScreen(),
+                          builder: (context) => const DocumentProvisioningScreen(),
                         ),
                       );
                       if (result == true) {
