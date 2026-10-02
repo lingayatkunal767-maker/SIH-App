@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:sih_app/l10n/app_localizations.dart';
 import 'language_selection_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -10,13 +9,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  @override
-  void initState() {
-    super.initState();
-    // Removed auto-navigation so the user can see the splash screen and press a button
-  }
-
-  void _onGetStarted() {
+  void _onContinue() {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (context) => const LanguageSelectionScreen()),
     );
@@ -24,18 +17,17 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-
     return Scaffold(
-      // A soft, modern gradient background fitting the theme
       body: Container(
+        width: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFFAFAFA), // Off-white top
-              Color(0xFFF0E5DB), // Warm beige bottom
+              Color(0xFF5E2B35),
+              Color(0xFF481E27),
+              Color(0xFF36151C),
             ],
           ),
         ),
@@ -44,150 +36,183 @@ class _SplashScreenState extends State<SplashScreen> {
             children: [
               Expanded(
                 child: Center(
-                  child: TweenAnimationBuilder(
-                    tween: Tween<double>(begin: 0, end: 1),
-                    duration: const Duration(milliseconds: 1200),
-                    curve: Curves.easeOutCubic,
-                    builder: (context, double value, child) {
-                      return Opacity(
-                        opacity: value,
-                        child: Transform.translate(
-                          offset: Offset(0, 30 * (1 - value)),
-                          child: SingleChildScrollView(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                // Logo Container
-                                Container(
-                                  width: 120,
-                                  height: 120,
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(30),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black.withOpacity(0.05),
-                                        blurRadius: 20,
-                                        offset: const Offset(0, 10),
-                                      ),
-                                    ],
-                                  ),
-                                  child: const Center(
-                                    child: Icon(
-                                      Icons.account_balance, // Building/Institution icon
-                                      size: 60,
-                                      color: Color(0xFF6D4C41), // Brownish color for MoTA
-                                    ),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        // Circular background decorations
+                        Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            // Outer faint circle
+                            Container(
+                              width: 220,
+                              height: 220,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: Colors.white.withOpacity(0.03),
+                                  width: 1,
+                                ),
+                              ),
+                            ),
+                            // Inner faint circle
+                            Container(
+                              width: 170,
+                              height: 170,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: Colors.white.withOpacity(0.06),
+                                  width: 1,
+                                ),
+                              ),
+                            ),
+                            // Logo Container
+                            Container(
+                              width: 120,
+                              height: 120,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFFFF5F6),
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Center(
+                                // Real App Logo
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(16),
+                                  child: Image.asset(
+                                    'assets/images/app_logo.png',
+                                    width: 120,
+                                    height: 120,
+                                    fit: BoxFit.cover,
+                                    color: const Color(0xFF5E2B35), // Tinting the logo with a darker color from palette
+                                    // Removed error builder so no fallback icon is generated
                                   ),
                                 ),
-                                const SizedBox(height: 32),
-                                
-                                // "MoTA" Text
-                                const Text(
-                                  'MoTA',
-                                  style: TextStyle(
-                                    fontSize: 40,
-                                    fontWeight: FontWeight.w900,
-                                    color: Color(0xFF3E2723), // Very dark brown
-                                    letterSpacing: -0.5,
-                                  ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 32),
+                        
+                        // "DHRITI" Text
+                        const Text(
+                          'DHRITI',
+                          style: TextStyle(
+                            fontFamily: 'serif', 
+                            fontSize: 48,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.white,
+                            letterSpacing: 2.5,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        
+                        // "UNIFIED SCHOLARSHIP" with lines
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 30,
+                              height: 1,
+                              color: Colors.white.withOpacity(0.5),
+                            ),
+                            const SizedBox(width: 12),
+                            const Text(
+                              'UNIFIED SCHOLARSHIP',
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 2.0,
+                                color: Colors.white,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Container(
+                              width: 30,
+                              height: 1,
+                              color: Colors.white.withOpacity(0.5),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        
+                        // Tagline
+                        Text(
+                          'Education • Empowerment • Growth',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: Colors.white.withOpacity(0.7),
+                          ),
+                        ),
+                        
+                        // Kept the Continue button you requested earlier
+                        const SizedBox(height: 48),
+                        
+                        // Continue Button
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 40.0),
+                          child: SizedBox(
+                            width: double.infinity,
+                            height: 52,
+                            child: ElevatedButton(
+                              onPressed: _onContinue,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.white,
+                                foregroundColor: const Color(0xFF4F2618),
+                                elevation: 0,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
-                                const SizedBox(height: 8),
-                                
-                                // "Ministry of Tribal Affairs" Text
-                                Text(
-                                  l10n?.mota ?? 'Ministry of Tribal Affairs',
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w500,
-                                    color: Color(0xFF5D4037),
-                                  ),
+                              ),
+                              child: const Text(
+                                'Continue',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  letterSpacing: 1.0,
                                 ),
-                                const SizedBox(height: 32),
-                                
-                                // Divider line
-                                Container(
-                                  width: 60,
-                                  height: 3,
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFF8D6E63),
-                                    borderRadius: BorderRadius.circular(1.5),
-                                  ),
-                                ),
-                                const SizedBox(height: 32),
-                                
-                                // "UNIFIED SCHOLARSHIP" Text
-                                Text(
-                                  (l10n?.appName ?? 'UNIFIED SCHOLARSHIP').toUpperCase(),
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: 4.0,
-                                    color: Color(0xFF795548),
-                                  ),
-                                ),
-                                const SizedBox(height: 16),
-                                
-                                // Added contextual text based on project description
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 40),
-                                  child: Text(
-                                    l10n?.tagline ?? 'Empowering Tribal Youth with Seamless Access to Education',
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w400,
-                                      color: Color(0xFF8D6E63),
-                                      height: 1.5,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                              ),
                             ),
                           ),
                         ),
-                      );
-                    },
+                      ],
+                    ),
                   ),
                 ),
               ),
               
-              // Get Started Button at bottom
+              // Bottom Section
               Padding(
-                padding: const EdgeInsets.all(24.0),
-                child: TweenAnimationBuilder(
-                  tween: Tween<double>(begin: 0, end: 1),
-                  duration: const Duration(milliseconds: 1200),
-                  curve: Curves.easeOutCubic,
-                  builder: (context, double value, child) {
-                    return Opacity(
-                      opacity: value,
-                      child: SizedBox(
-                        width: double.infinity,
-                        height: 56,
-                        child: ElevatedButton(
-                          onPressed: _onGetStarted,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF3E2723), // Dark brown
-                            foregroundColor: Colors.white,
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          child: Text(
-                            l10n?.getStarted ?? 'Get Started',
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
+                padding: const EdgeInsets.only(bottom: 24.0, top: 16.0),
+                child: Column(
+                  children: [
+                    Icon(
+                      Icons.account_balance,
+                      color: Colors.white.withOpacity(0.7),
+                      size: 24,
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Ministry of Tribal Affairs',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
                       ),
-                    );
-                  },
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'GOVERNMENT OF INDIA',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w500,
+                        letterSpacing: 1.0,
+                        color: Colors.white.withOpacity(0.6),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],

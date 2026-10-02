@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'otp_screen.dart';
 import 'eligibility_screen.dart';
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -25,293 +26,353 @@ class _LoginScreenState extends State<LoginScreen> {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFAFAFA),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                // Logo
-                Container(
-                  width: 60,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF3E8DF),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: const Center(
-                    child: Icon(
-                      Icons.account_balance,
-                      size: 32,
-                      color: Color(0xFF5D3F2E),
+      backgroundColor: const Color(0xFFFFF5F6),
+      body: Column(
+        children: [
+          // Header Section
+          Container(
+            width: double.infinity,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xFF5E2B35),
+                  Color(0xFF481E27),
+                  Color(0xFF36151C),
+                ],
+              ),
+              borderRadius: BorderRadius.vertical(bottom: Radius.circular(40)),
+            ),
+            child: SafeArea(
+              bottom: false,
+              child: Column(
+                children: [
+                  const SizedBox(height: 16),
+                  // Top Pill
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.05),
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(color: Colors.white.withOpacity(0.2)),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.account_balance, color: Colors.white.withOpacity(0.9), size: 14),
+                        const SizedBox(width: 8),
+                        Text(
+                          'MOTA · DHRITI PORTAL',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 1.2,
+                            color: Colors.white.withOpacity(0.9),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-                const SizedBox(height: 12),
-                
-                // Ministry Text
-                Text(
-                  l10n?.mota ?? 'MINISTRY OF TRIBAL AFFAIRS',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.2,
-                    color: Color(0xFF212121),
-                  ),
-                ),
-                const SizedBox(height: 32),
-                
-                // Title
-                Text(
-                  l10n?.welcome ?? 'Welcome',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 32,
-                    fontWeight: FontWeight.w800,
-                    color: Color(0xFF212121),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                
-                // Subtitle
-                Text(
-                  l10n?.accessScholarshipServices ?? 'Access your scholarship services',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
-                    color: Color(0xFF616161),
-                  ),
-                ),
-                const SizedBox(height: 32),
-                
-                // Mobile Number Card
-                Container(
-                  padding: const EdgeInsets.all(24),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFE0E0E0), width: 1),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n?.mobileNumber ?? 'MOBILE NUMBER',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 1.2,
-                          color: Color(0xFF212121),
+                  const SizedBox(height: 24),
+                  
+                  // App Logo Box
+                  Container(
+                    width: 72,
+                    height: 72,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF5F6),
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: [
+                        BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10, offset: const Offset(0, 4)),
+                      ],
+                    ),
+                    child: Center(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(16),
+                        child: Image.asset(
+                          'assets/images/app_logo.png',
+                          width: 72,
+                          height: 72,
+                          fit: BoxFit.cover,
+                          color: const Color(0xFF5E2B35),
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      
-                      // Phone Input Field
-                      Container(
-                        height: 56,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFAFAFA),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFFD6C8BC), width: 1),
-                        ),
-                        child: Row(
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  
+                  // Sub Header MOTA DHRITI PORTAL
+                  Text(
+                    'MOTA · DHRITI PORTAL',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.5,
+                      color: Colors.white.withOpacity(0.9),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  
+                  // Welcome Back
+                  const Text(
+                    'Welcome Back',
+                    style: TextStyle(
+                      fontFamily: 'serif',
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  
+                  // Access your scholarship services
+                  Text(
+                    l10n?.accessScholarshipServices ?? 'Access your scholarship services',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.white.withOpacity(0.8),
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+                ],
+              ),
+            ),
+          ),
+          
+          // Bottom Section
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24.0),
+              child: Column(
+                children: [
+                  // Form Card
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 20, offset: const Offset(0, 8)),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Row: MOBILE NUMBER | OTP Login
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 16),
-                              alignment: Alignment.center,
-                              decoration: const BoxDecoration(
-                                border: Border(
-                                  right: BorderSide(color: Color(0xFFD6C8BC), width: 1),
-                                ),
-                              ),
-                              child: const Text(
-                                '+91',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                  color: Color(0xFF212121),
-                                ),
-                              ),
+                            Text(
+                              l10n?.mobileNumber ?? 'MOBILE NUMBER',
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF4A4A4A)),
                             ),
-                            Expanded(
-                              child: TextField(
-                                controller: _mobileController,
-                                keyboardType: TextInputType.phone,
-                                inputFormatters: [
-                                  FilteringTextInputFormatter.digitsOnly,
-                                  LengthLimitingTextInputFormatter(10),
-                                ],
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                  color: Color(0xFF212121),
+                            const Row(
+                              children: [
+                                Icon(Icons.check_circle_outline, size: 14, color: Color(0xFF8C4A57)),
+                                SizedBox(width: 4),
+                                Text(
+                                  'OTP Login',
+                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF8C4A57)),
                                 ),
-                                decoration: InputDecoration(
-                                  hintText: l10n?.enterMobileNumber ?? 'Enter 10-digit mobile number',
-                                  hintStyle: const TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w400,
-                                    color: Color(0xFF9E9E9E),
+                              ],
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        
+                        // Input Field
+                        Container(
+                          height: 52,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFFF5F6),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Row(
+                            children: [
+                              // Flag/Prefix (simulate with icon and text)
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 12),
+                                child: Row(
+                                  children: [
+                                    // Placeholder for flag, using a small box with IN
+                                    Container(
+                                      width: 22,
+                                      height: 16,
+                                      decoration: BoxDecoration(
+                                        color: Colors.grey.shade200,
+                                        borderRadius: BorderRadius.circular(2),
+                                        border: Border.all(color: Colors.grey.shade400, width: 0.5),
+                                      ),
+                                      child: const Center(
+                                        child: Text('IN', style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: Colors.black54)),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    const Text('+91', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF36151C))),
+                                  ],
+                                ),
+                              ),
+                              Container(width: 1, height: 24, color: Colors.grey.shade300),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: TextField(
+                                  controller: _mobileController,
+                                  keyboardType: TextInputType.phone,
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.digitsOnly,
+                                    LengthLimitingTextInputFormatter(10),
+                                  ],
+                                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Color(0xFF36151C)),
+                                  decoration: InputDecoration(
+                                    hintText: 'Enter 10-digit number',
+                                    hintStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w400, color: Color(0xFF9E9E9E)),
+                                    border: InputBorder.none,
                                   ),
-                                  border: InputBorder.none,
-                                  contentPadding: const EdgeInsets.symmetric(horizontal: 16),
                                 ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        
+                        // We'll send an OTP
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Padding(
+                              padding: EdgeInsets.only(top: 2.0),
+                              child: Icon(Icons.shield_outlined, size: 14, color: Color(0xFF757575)),
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                l10n?.sendOtpVerification ?? "We'll send an OTP for secure verification",
+                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Color(0xFF757575)),
                               ),
                             ),
                           ],
                         ),
-                      ),
-                      const SizedBox(height: 16),
-                      
-                      // Verification text
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Icon(
-                            Icons.verified_user_outlined,
-                            size: 16,
-                            color: Color(0xFF757575),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              l10n?.sendOtpVerification ?? 'We will send an OTP for secure verification',
-                              style: const TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w500,
-                                color: Color(0xFF757575),
-                              ),
+                        const SizedBox(height: 20),
+                        
+                        // Get OTP Button
+                        SizedBox(
+                          width: double.infinity,
+                          height: 50,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => OtpScreen(
+                                    mobileNumber: _mobileController.text.isEmpty ? '9876543210' : _mobileController.text,
+                                  ),
+                                ),
+                              );
+                            },
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFF7A3E48),
+                              foregroundColor: Colors.white,
+                              elevation: 0,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                             ),
+                            child: const Text('Get OTP', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                           ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  
+                  const SizedBox(height: 24),
+                  
+                  // OR divider
+                  Row(
+                    children: [
+                      Expanded(child: Divider(color: Colors.grey.shade300)),
+                      const Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 16),
+                        child: Text('OR', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF9E9E9E))),
+                      ),
+                      Expanded(child: Divider(color: Colors.grey.shade300)),
+                    ],
+                  ),
+                  
+                  const SizedBox(height: 24),
+                  
+                  // Create New Account
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const EligibilityScreen(),
+                          ),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFFBE9EB),
+                        foregroundColor: const Color(0xFF7A3E48),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(Icons.person_add_outlined, size: 18),
+                          const SizedBox(width: 8),
+                          Text(l10n?.createAccount ?? 'Create New Account', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                         ],
                       ),
-                      const SizedBox(height: 24),
-                      
-                      // Continue Button
-                      SizedBox(
-                        width: double.infinity,
-                        height: 56,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            // Validate and send OTP
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => OtpScreen(
-                                  mobileNumber: _mobileController.text.isEmpty ? '9876543210' : _mobileController.text,
-                                ),
-                              ),
-                            );
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF6D4C41),
-                            foregroundColor: Colors.white,
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  l10n?.continueButton ?? 'Continue',
-                                  style: const TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              const Icon(Icons.arrow_forward, size: 20),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                
-                const SizedBox(height: 60),
-                
-                // Bottom Links
-                RichText(
-                  textAlign: TextAlign.center,
-                  text: TextSpan(
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF757575),
                     ),
+                  ),
+                  
+                  const SizedBox(height: 24),
+                  
+                  // Forgot Mobile Number
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      TextSpan(text: l10n?.dontHaveAccount ?? "Don't have an account? "),
-                      TextSpan(
-                        text: l10n?.createAccount ?? "Create Account",
-                        style: const TextStyle(
-                          color: Color(0xFF5D3F2E),
-                          fontWeight: FontWeight.bold,
-                        ),
-                        recognizer: TapGestureRecognizer()
-                          ..onTap = () {
-                            // Navigate to registration
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => const EligibilityScreen(),
-                              ),
-                            );
-                          },
+                      const Icon(Icons.help_outline, size: 14, color: Color(0xFF7A3E48)),
+                      const SizedBox(width: 6),
+                      Text(
+                        l10n?.forgotMobileNumber ?? 'Forgot or changed your mobile number?',
+                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF7A3E48)),
                       ),
                     ],
                   ),
-                ),
-                const SizedBox(height: 16),
-                
-                GestureDetector(
-                  onTap: () {
-                    // Navigate to forgot mobile number flow
-                  },
-                  child: Text(
-                    l10n?.forgotMobileNumber ?? 'Forgot or changed your mobile number?',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF757575),
+                  
+                  const SizedBox(height: 16),
+                  
+                  // Protected Pill
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFBE9EB),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.lock_outline, size: 12, color: Color(0xFF7A3E48)),
+                        SizedBox(width: 6),
+                        Text(
+                          'Protected by NSP & DigiLocker Security',
+                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF7A3E48)),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-                const SizedBox(height: 32),
-                
-                // Footer security text
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.lock_outline, size: 14, color: Color(0xFF757575)),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        l10n?.protectedByNSP ?? 'Protected by National Scholarship Portal (NSP) Security',
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500,
-                          color: Color(0xFF757575),
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+                  // Bottom padding
+                  const SizedBox(height: 20),
+                ],
+              ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

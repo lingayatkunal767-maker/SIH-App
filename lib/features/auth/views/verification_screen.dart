@@ -14,25 +14,24 @@ class VerificationScreen extends StatefulWidget {
 
 class _VerificationScreenState extends State<VerificationScreen> {
   bool _isLoading = false;
-  String? _uploadedImagePath;
+  String? _stDocPath;
+  String? _incomeDocPath;
 
   @override
   void initState() {
     super.initState();
-    _checkExistingDoc();
+    _checkExistingDocs();
   }
 
-  Future<void> _checkExistingDoc() async {
+  Future<void> _checkExistingDocs() async {
     final prefs = await SharedPreferences.getInstance();
-    List<String> docs = prefs.getStringList('digivault_docs') ?? [];
-    if (docs.isNotEmpty) {
-      setState(() {
-        _uploadedImagePath = docs.last;
-      });
-    }
+    setState(() {
+      _stDocPath = prefs.getString('st_doc');
+      _incomeDocPath = prefs.getString('income_doc');
+    });
   }
 
-  Future<void> _pickImage(ImageSource source) async {
+  Future<void> _pickDocument(String docType, ImageSource source) async {
     try {
       final ImagePicker picker = ImagePicker();
       final XFile? image = await picker.pickImage(source: source);
@@ -42,17 +41,19 @@ class _VerificationScreenState extends State<VerificationScreen> {
           _isLoading = true;
         });
         
-        // Simulate network/upload delay
-        await Future.delayed(const Duration(seconds: 2));
+        await Future.delayed(const Duration(seconds: 2)); // Simulate network check
         
         final prefs = await SharedPreferences.getInstance();
-        List<String> docs = prefs.getStringList('digivault_docs') ?? [];
-        docs.add(image.path);
-        await prefs.setStringList('digivault_docs', docs);
+        if (docType == 'st') {
+          await prefs.setString('st_doc', image.path);
+          _stDocPath = image.path;
+        } else {
+          await prefs.setString('income_doc', image.path);
+          _incomeDocPath = image.path;
+        }
 
         if (mounted) {
           setState(() {
-            _uploadedImagePath = image.path;
             _isLoading = false;
           });
         }
@@ -69,239 +70,154 @@ class _VerificationScreenState extends State<VerificationScreen> {
     }
   }
 
-  void _removeDoc() async {
-    final prefs = await SharedPreferences.getInstance();
-    List<String> docs = prefs.getStringList('digivault_docs') ?? [];
-    if (docs.isNotEmpty && _uploadedImagePath != null) {
-      docs.removeLast();
-      await prefs.setStringList('digivault_docs', docs);
-    }
-    setState(() {
-      _uploadedImagePath = null;
-    });
-  }
-
-  Widget _buildUnverifiedView(AppLocalizations? l10n) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const Text(
-          'Please select the source of your document. You can upload directly from your device or fetch a verified copy from DigiLocker.',
-          style: TextStyle(fontSize: 14, color: Color(0xFF757575), height: 1.5),
-        ),
-        const SizedBox(height: 32),
-        
-        // Upload from Device Card
-        GestureDetector(
-          onTap: () => _pickImage(ImageSource.gallery),
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 24),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFAFAFA),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE0E0E0), width: 1.5),
-            ),
+  void _showUploadOptions(BuildContext context, String docType) {
+    final l10n = AppLocalizations.of(context);
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: const Color(0xFFFFF5F6),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      builder: (BuildContext context) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 24.0, horizontal: 16.0),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFF7F0),
-                    shape: BoxShape.circle,
+                Text(
+                  l10n?.chooseUploadSource ?? 'Choose Upload Source',
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF36151C)),
+                ),
+                const SizedBox(height: 24),
+                ListTile(
+                  leading: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(color: const Color(0xFFFBE9EB), borderRadius: BorderRadius.circular(8)),
+                    child: const Icon(Icons.security, color: Color(0xFF7A3E48)),
                   ),
-                  child: const Icon(Icons.cloud_upload_outlined, color: Color(0xFF5D3F2E), size: 32),
+                  title: Text(l10n?.fetchFromDigilocker ?? 'Fetch from DigiLocker', style: const TextStyle(fontWeight: FontWeight.w600, color: Color(0xFF36151C))),
+                  onTap: () {
+                    Navigator.pop(context);
+                    _pickDocument(docType, ImageSource.gallery);
+                  },
+                ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Divider(color: Colors.black12),
+                ),
+                ListTile(
+                  leading: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(color: const Color(0xFFFBE9EB), borderRadius: BorderRadius.circular(8)),
+                    child: const Icon(Icons.cloud_upload_outlined, color: Color(0xFF7A3E48)),
+                  ),
+                  title: Text(l10n?.uploadFromMobile ?? 'Upload from Mobile Drive', style: const TextStyle(fontWeight: FontWeight.w600, color: Color(0xFF36151C))),
+                  onTap: () {
+                    Navigator.pop(context);
+                    _pickDocument(docType, ImageSource.gallery);
+                  },
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Upload from Mobile Drive',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF1E1E1E),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'JPG, PNG, or PDF formats supported',
-                  style: TextStyle(fontSize: 12, color: Color(0xFF757575)),
-                ),
               ],
             ),
           ),
-        ),
-        
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 24.0),
-          child: Row(
-            children: [
-              Expanded(child: Divider(color: Color(0xFFE0E0E0))),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.0),
-                child: Text('OR', style: TextStyle(color: Color(0xFF9E9E9E), fontWeight: FontWeight.bold, fontSize: 12)),
-              ),
-              Expanded(child: Divider(color: Color(0xFFE0E0E0))),
-            ],
-          ),
-        ),
-        
-        // Fetch from DigiLocker Card
-        GestureDetector(
-          onTap: () => _pickImage(ImageSource.gallery), // Simulating DigiLocker open
-          child: Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [Color(0xFF5D3F2E), Color(0xFF4A3224)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF5D3F2E).withOpacity(0.3),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.15),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: const Icon(Icons.security, color: Colors.white, size: 28),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n?.verifyThroughDigilocker?.replaceAll('\n', ' ') ?? 'Verify through DigiLocker',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l10n?.fetchCertDigilocker ?? 'Fetch official certificate instantly',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.white.withOpacity(0.8),
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-                const Icon(Icons.arrow_forward_ios, color: Colors.white, size: 16),
-              ],
-            ),
-          ),
-        ),
-      ],
+        );
+      },
     );
   }
 
-  Widget _buildVerifiedView(AppLocalizations? l10n) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: const Color(0xFFE8F5E9),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFC8E6C9)),
-          ),
-          child: Row(
+  Widget _buildDocCard({
+    required AppLocalizations? l10n,
+    required String title,
+    required String desc,
+    required IconData iconData,
+    required String? docPath,
+    required String docType,
+  }) {
+    bool isVerified = docPath != null;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10, offset: const Offset(0, 4))],
+      ),
+      child: Column(
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.check_circle, color: Color(0xFF2E7D32), size: 24),
-              const SizedBox(width: 12),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFBE9EB),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(iconData, color: const Color(0xFF7A3E48), size: 24),
+              ),
+              const SizedBox(width: 16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      l10n?.verifiedBadge ?? 'Verified Successfully',
+                      title,
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1B5E20),
+                        color: Color(0xFF36151C),
                       ),
                     ),
-                    const SizedBox(height: 2),
-                    const Text(
-                      'Your ST Caste Certificate is valid',
+                    const SizedBox(height: 4),
+                    Text(
+                      desc,
                       style: TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF2E7D32),
+                        color: Colors.grey.shade700,
                       ),
                     ),
                   ],
                 ),
               ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 24),
-        
-        // Document Preview
-        const Text(
-          'Uploaded Document',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF1E1E1E),
-          ),
-        ),
-        const SizedBox(height: 12),
-        Container(
-          height: 240,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 10,
-                offset: const Offset(0, 2),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: isVerified ? const Color(0xFFE8F5E9) : const Color(0xFFFBE9EB),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Text(
+                  isVerified ? (l10n?.verified ?? 'VERIFIED') : (l10n?.notVerified ?? 'NOT VERIFIED'),
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: isVerified ? const Color(0xFF2E7D32) : const Color(0xFF7A3E48),
+                  ),
+                ),
               ),
             ],
-            image: _uploadedImagePath != null
-                ? DecorationImage(
-                    image: FileImage(File(_uploadedImagePath!)),
-                    fit: BoxFit.cover,
-                  )
-                : null,
           ),
-          child: _uploadedImagePath == null
-              ? const Center(child: Icon(Icons.broken_image, color: Colors.grey, size: 48))
-              : null,
-        ),
-        const SizedBox(height: 16),
-        Center(
-          child: TextButton.icon(
-            onPressed: _removeDoc,
-            icon: const Icon(Icons.replay, color: Color(0xFF5D3F2E), size: 20),
-            label: const Text(
-              'Change Document',
-              style: TextStyle(
-                color: Color(0xFF5D3F2E),
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            height: 44,
+            child: ElevatedButton.icon(
+              onPressed: () => _showUploadOptions(context, docType),
+              icon: Icon(isVerified ? Icons.check_circle_outline : Icons.how_to_reg, size: 18),
+              label: Text(
+                isVerified ? (l10n?.verified ?? 'Document Verified') : (l10n?.verifyWithDigilocker ?? 'Verify with DigiLocker'),
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: isVerified ? const Color(0xFFE8F5E9) : const Color(0xFFFBE9EB),
+                foregroundColor: isVerified ? const Color(0xFF2E7D32) : const Color(0xFF7A3E48),
+                elevation: 0,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -310,89 +226,270 @@ class _VerificationScreenState extends State<VerificationScreen> {
     final l10n = AppLocalizations.of(context);
     
     return Scaffold(
-      backgroundColor: const Color(0xFFFDFBF7),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFFFDFBF7),
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF1E1E1E)),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
+      backgroundColor: const Color(0xFFFFF5F6),
       body: SafeArea(
         child: _isLoading
           ? const Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  CircularProgressIndicator(color: Color(0xFF5D3F2E)),
+                  CircularProgressIndicator(color: Color(0xFF7A3E48)),
                   SizedBox(height: 16),
-                  Text('Uploading and Verifying...', style: TextStyle(color: Color(0xFF757575), fontWeight: FontWeight.w500)),
+                  Text('Processing Document...', style: TextStyle(color: Color(0xFF757575), fontWeight: FontWeight.w500)),
                 ],
               ),
             )
           : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // App Bar
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+                  child: Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () => Navigator.pop(context),
+                        child: const Icon(Icons.arrow_back, color: Color(0xFF36151C)),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n?.dhritiMota ?? 'DHRITI • MOTA',
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF7A3E48),
+                                letterSpacing: 1.0,
+                              ),
+                            ),
+                            Text(
+                              l10n?.documentVerificationTitle ?? 'Document Verification',
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF36151C),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(Icons.help_outline, color: Color(0xFF36151C), size: 22),
+                      const SizedBox(width: 12),
+                      Container(
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFBE9EB),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Image.asset(
+                          'assets/images/app_logo.png',
+                          width: 20,
+                          height: 20,
+                          color: const Color(0xFF36151C),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
                 Expanded(
                   child: SingleChildScrollView(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+                      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          Text(
-                            l10n?.verifyYourIdentity ?? 'Verify Your Identity',
-                            style: const TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF1E1E1E),
-                              fontFamily: 'serif',
+                          // Center aligned header logo
+                          Container(
+                            width: 64,
+                            height: 64,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFBE9EB),
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Center(
+                              child: Image.asset(
+                                'assets/images/app_logo.png',
+                                width: 48,
+                                height: 48,
+                                color: const Color(0xFF36151C),
+                              ),
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 12),
+                          Text(
+                            l10n?.mota ?? 'MINISTRY OF TRIBAL AFFAIRS',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 1.2,
+                              color: Color(0xFF36151C),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            l10n?.govtOfIndia ?? 'Government of India',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w400,
+                              color: Colors.grey.shade700,
+                            ),
+                          ),
+                          const SizedBox(height: 32),
+
+                          // Title
+                          Text(
+                            l10n?.verifyYourDocuments ?? 'Verify Your Documents',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontFamily: 'serif',
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF36151C),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
                           
-                          if (_uploadedImagePath == null)
-                            _buildUnverifiedView(l10n)
-                          else
-                            _buildVerifiedView(l10n),
+                          // Subtitle
+                          Text(
+                            l10n?.connectDigilockerDesc ?? 'Connect with DigiLocker to securely verify\nyour ST and income certificates.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                              color: Colors.grey.shade800,
+                              height: 1.4,
+                            ),
+                          ),
+                          const SizedBox(height: 32),
+
+                          // ST Certificate Card
+                          _buildDocCard(
+                            l10n: l10n,
+                            title: l10n?.stCertificateTitle ?? 'ST Certificate',
+                            desc: l10n?.stCertificateDesc ?? 'Required for ST\ncategory verification',
+                            iconData: Icons.military_tech_outlined, 
+                            docPath: _stDocPath,
+                            docType: 'st',
+                          ),
+
+                          // Income Certificate Card
+                          _buildDocCard(
+                            l10n: l10n,
+                            title: l10n?.incomeCertificateTitle ?? 'Income Certificate',
+                            desc: l10n?.incomeCertificateDesc ?? 'Required for\nscholarship eligibility',
+                            iconData: Icons.currency_rupee,
+                            docPath: _incomeDocPath,
+                            docType: 'income',
+                          ),
+                          
+                          const SizedBox(height: 16),
+
+                          // Directly Authenticated Note
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFBE9EB),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.verified_user_outlined, color: Color(0xFF7A3E48), size: 16),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Text(
+                                    l10n?.directlyAuthenticatedInfo ?? 'Directly authenticated via Government of India\nDigiLocker API',
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      color: Color(0xFF36151C),
+                                      height: 1.4,
+                                    ),
+                                  ),
+                                ),
+                                ],
+                            ),
+                          ),
+                          const SizedBox(height: 32),
+
+                          // Bottom Actions
+                          Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox(
+                                width: double.infinity,
+                                height: 52,
+                                child: ElevatedButton(
+                                  onPressed: (_stDocPath != null && _incomeDocPath != null)
+                                      ? () {
+                                          Navigator.of(context).pushReplacement(
+                                            MaterialPageRoute(builder: (context) => const CreateProfileScreen()),
+                                          );
+                                        }
+                                      : null,
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: const Color(0xFF7A3E48),
+                                    disabledBackgroundColor: const Color(0xFFD7CCC8),
+                                    foregroundColor: Colors.white,
+                                    disabledForegroundColor: Colors.white,
+                                    elevation: 0,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    l10n?.continueButton ?? 'Continue',
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              Text(
+                                l10n?.reusedDocumentsInfo ?? 'Your verified documents can be reused in DHRITI\nwhere permitted.',
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w500,
+                                  color: Color(0xFF36151C),
+                                  height: 1.4,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.lock_outline, size: 12, color: Color(0xFF36151C)),
+                                  const SizedBox(width: 6),
+                                  Flexible(
+                                    child: Text(
+                                      l10n?.protectedNspProtocol ?? 'PROTECTED BY NATIONAL SCHOLARSHIP PORTAL (NSP)\nPROTOCOL',
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.bold,
+                                        color: Color(0xFF36151C),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 24),
                         ],
                       ),
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(24.0),
-                  child: SizedBox(
-                    height: 56,
-                    child: ElevatedButton(
-                      onPressed: _uploadedImagePath != null
-                          ? () {
-                              Navigator.of(context).pushReplacement(
-                                MaterialPageRoute(builder: (context) => const CreateProfileScreen()),
-                              );
-                            }
-                          : null,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF6D4C41),
-                        disabledBackgroundColor: const Color(0xFFD7CCC8),
-                        foregroundColor: Colors.white,
-                        disabledForegroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Text(
-                        l10n?.continueButton ?? 'Continue',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+
               ],
             ),
       ),

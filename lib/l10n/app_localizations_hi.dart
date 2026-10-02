@@ -1472,4 +1472,146 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get seeMatchingTribalSchemes => 'मिलान आदिवासी योजनाएं देखें';
+
+  @override
+  String get dhritiMota => 'DHRITI • MOTA';
+
+  @override
+  String get documentVerificationTitle => 'Document Verification';
+
+  @override
+  String get verifyYourDocuments => 'Verify Your Documents';
+
+  @override
+  String get connectDigilockerDesc =>
+      'Connect with DigiLocker to securely verify your ST and income certificates.';
+
+  @override
+  String get stCertificateTitle => 'ST Certificate';
+
+  @override
+  String get stCertificateDesc => 'Required for ST category verification';
+
+  @override
+  String get notVerified => 'NOT VERIFIED';
+
+  @override
+  String get verified => 'VERIFIED';
+
+  @override
+  String get verifyWithDigilocker => 'Verify with DigiLocker';
+
+  @override
+  String get incomeCertificateDesc => 'Required for scholarship eligibility';
+
+  @override
+  String get directlyAuthenticatedInfo =>
+      'Directly authenticated via Government of India DigiLocker API';
+
+  @override
+  String get reusedDocumentsInfo =>
+      'Your verified documents can be reused in DHRITI where permitted.';
+
+  @override
+  String get protectedNspProtocol =>
+      'PROTECTED BY NATIONAL SCHOLARSHIP PORTAL (NSP) PROTOCOL';
+
+  @override
+  String get uploadFromMobile => 'Upload from Mobile Drive';
+
+  @override
+  String get fetchFromDigilocker => 'Fetch from DigiLocker';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get chooseUploadSource => 'Choose Upload Source';
+
+  @override
+  String get scholarIdentity => 'Scholar Identity';
+
+  @override
+  String get createYourProfileTitle => 'Create Your Profile';
+
+  @override
+  String get enterBasicDetails => 'Enter your basic details to continue.';
+
+  @override
+  String get eKycPrePopulated => 'e-KYC Pre-Populated';
+
+  @override
+  String get identityVerifiedDesc =>
+      'Identity verified via DigiLocker Tribal Scholar Registry. Verified fields are secured.';
+
+  @override
+  String get asInAadhaar => 'As in Aadhaar / Caste Certificate';
+
+  @override
+  String get autoFilledFromVerification => 'Auto-filled from verification';
+
+  @override
+  String get stScheduledTribe => 'ST (Scheduled Tribe)';
+
+  @override
+  String get verifiedViaOtp => 'Verified via OTP';
+
+  @override
+  String get verifyViaOtp => 'Verify via OTP';
+
+  @override
+  String get forNotifications => 'For notifications';
+
+  @override
+  String get addressTitle => 'Address';
+
+  @override
+  String get saveAndContinue => 'Save & Continue';
+
+  @override
+  String get personalizeExperienceDesc =>
+      'Your profile details help us personalize your DHRITI experience.';
+
+  @override
+  String get enterOtpTitle => 'Enter OTP';
+
+  @override
+  String get enterOtpDesc =>
+      'Please enter the 4-digit OTP sent to your device.';
+
+  @override
+  String get verifyBtn => 'Verify';
+
+  @override
+  String get otpSentSuccess => 'OTP sent successfully!';
+
+  @override
+  String get mobileNumberHint => '+91 00000 00000';
+
+  @override
+  String get emailHint => 'e.g. rahul.gavit@gmail.com';
+
+  @override
+  String get otpVerificationFailed => 'Invalid OTP. Please try again.';
+
+  @override
+  String get otpVerifiedSuccess => 'Verified successfully!';
+
+  @override
+  String get docAadhar => 'Aadhaar Card';
+
+  @override
+  String get doc10thMarksheet => '10th Marksheet';
+
+  @override
+  String get doc12thMarksheet => '12th Marksheet';
+
+  @override
+  String get docCasteValidity => 'Caste Validity';
+
+  @override
+  String get uploadPdfPng => 'Upload (PNG/PDF)';
+
+  @override
+  String get mobileDrivePreferred => 'Mobile Drive';
 }

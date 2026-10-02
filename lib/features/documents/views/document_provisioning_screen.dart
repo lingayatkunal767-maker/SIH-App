@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/home/views/home_screen.dart';
+import 'package:sih_app/features/profile/views/create_profile_screen.dart';
 
 class UploadedDoc {
   final String title;
@@ -42,7 +43,7 @@ class DocumentProvisioningScreen extends StatefulWidget {
 }
 
 class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen> {
-  String _selectedDocumentKey = 'stCasteCertificate';
+  String _selectedDocumentKey = 'docAadhar';
   final List<UploadedDoc> _uploadedDocs = [];
   bool _isLoading = false;
 
@@ -70,20 +71,18 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
     await prefs.setString('saved_documents_list', encoded);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('All documents saved to DigiVault permanently!')),
+        const SnackBar(content: Text('All documents saved to DigiVault permanently!'), backgroundColor: Color(0xFF7A3E48)),
       );
     }
   }
 
   Map<String, String> _getDocumentOptions(AppLocalizations? l10n) {
     return {
-      'stCasteCertificate': l10n?.stCasteCertificate ?? 'ST Caste Certificate',
-      'incomeCertificate': l10n?.incomeCertificate ?? 'Income Certificate',
-      'recentMarksheet': l10n?.recentMarksheet ?? 'Recent Marksheet',
-      'docDeclaration': l10n?.docDeclaration ?? 'Declaration',
-      'docBonafide': l10n?.docBonafide ?? 'Bonafide Certificate',
-      'docDomicileAndNationality': l10n?.docDomicileAndNationality ?? 'Domicile and Nationality',
+      'docAadhar': l10n?.docAadhar ?? 'Aadhaar Card',
       'docRationCard': l10n?.docRationCard ?? 'Ration Card',
+      'doc10thMarksheet': l10n?.doc10thMarksheet ?? '10th Marksheet',
+      'doc12thMarksheet': l10n?.doc12thMarksheet ?? '12th Marksheet',
+      'docCasteValidity': l10n?.docCasteValidity ?? 'Caste Validity',
     };
   }
 
@@ -108,7 +107,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
           setState(() {
             _uploadedDocs.add(UploadedDoc(
               title: docName,
-              source: isDigilocker ? (l10n?.digilockerPreferred ?? 'DigiLocker') : 'Upload · Image',
+              source: isDigilocker ? (l10n?.digilockerPreferred ?? 'DigiLocker') : (l10n?.mobileDrivePreferred ?? 'Mobile Drive'),
               status: l10n?.readyLabel ?? 'Ready',
               path: image.path,
             ));
@@ -116,7 +115,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
           });
           
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('$docName added successfully!')),
+            SnackBar(content: Text('$docName added successfully!'), backgroundColor: const Color(0xFF2E7D32)),
           );
         }
       }
@@ -126,7 +125,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
           _isLoading = false;
         });
         ScaffoldMessenger.of(context).showSnackBar(
-           SnackBar(content: Text('Failed to add document: $e')),
+           SnackBar(content: Text('Failed to add document: $e'), backgroundColor: const Color(0xFFD32F2F)),
         );
       }
     }
@@ -144,7 +143,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
       children: [
         Row(
           children: [
-            const Icon(Icons.security, size: 14, color: Color(0xFF5D3F2E)),
+            const Icon(Icons.security, size: 14, color: Color(0xFF7A3E48)),
             const SizedBox(width: 6),
             Text(
               l10n?.nationalTribalScholarshipPortal ?? 'NATIONAL TRIBAL SCHOLARSHIP PORTAL',
@@ -152,7 +151,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.2,
-                color: Color(0xFF5D3F2E),
+                color: Color(0xFF7A3E48),
               ),
             ),
           ],
@@ -163,16 +162,16 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
           style: const TextStyle(
             fontSize: 28,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF1E1E1E),
+            color: Color(0xFF7A3E48),
             fontFamily: 'serif',
           ),
         ),
         const SizedBox(height: 8),
         Text(
           l10n?.collectAndStoreDocs ?? 'Collect and store your scholarship documents in one place.',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 14,
-            color: Color(0xFF4A4A4A),
+            color: Colors.grey.shade700,
             height: 1.4,
           ),
         ),
@@ -187,13 +186,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        border: Border.all(color: Colors.grey.shade200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -210,7 +203,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1E1E1E),
+                        color: Color(0xFF36151C),
                       ),
                     ),
                     const Text(
@@ -218,7 +211,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: Colors.red,
+                        color: Color(0xFF7A3E48),
                       ),
                     ),
                   ],
@@ -227,16 +220,17 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFDF7F2),
+                    color: const Color(0xFFFBE9EB),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: DropdownButtonHideUnderline(
                     child: DropdownButton<String>(
                       value: _selectedDocumentKey,
                       isExpanded: true,
-                      icon: const Icon(Icons.keyboard_arrow_down, color: Color(0xFF5D3F2E)),
+                      icon: const Icon(Icons.keyboard_arrow_down, color: Color(0xFF7A3E48)),
+                      dropdownColor: const Color(0xFFFFF5F6),
                       style: const TextStyle(
-                        color: Color(0xFF1E1E1E),
+                        color: Color(0xFF36151C),
                         fontSize: 15,
                         fontWeight: FontWeight.w500,
                       ),
@@ -255,7 +249,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
           Container(
             padding: const EdgeInsets.all(16),
             decoration: const BoxDecoration(
-              color: Color(0xFFF4EFEA),
+              color: Color(0xFFFBE9EB),
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(12),
                 bottomRight: Radius.circular(12),
@@ -273,7 +267,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0.8,
-                        color: Color(0xFF5D3F2E),
+                        color: Color(0xFF7A3E48),
                       ),
                     ),
                     Expanded(
@@ -282,7 +276,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE8DFD5),
+                            color: const Color(0xFF7A3E48),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
@@ -290,7 +284,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF5D3F2E),
+                              color: Colors.white,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -305,13 +299,13 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                   l10n?.selectTrustedMethod ?? 'Select a trusted method to import this credential:',
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Color(0xFF4A4A4A),
+                    color: Color(0xFF36151C),
                   ),
                 ),
                 const SizedBox(height: 12),
                 
                 if (_isLoading)
-                  const Center(child: Padding(padding: EdgeInsets.all(16.0), child: CircularProgressIndicator(color: Color(0xFF5D3F2E))))
+                  const Center(child: Padding(padding: EdgeInsets.all(16.0), child: CircularProgressIndicator(color: Color(0xFF7A3E48))))
                 else ...[
                   _buildMethodOption(
                     icon: Icons.security,
@@ -323,7 +317,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                   const SizedBox(height: 8),
                   _buildMethodOption(
                     icon: Icons.upload_file,
-                    title: 'Upload',
+                    title: l10n?.uploadPdfPng ?? 'Upload (PNG/PDF)',
                     subtitle: l10n?.uploadPhoneFile ?? 'Phone file or photo',
                     onTap: () => _pickDocument(false),
                   ),
@@ -350,23 +344,16 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(8),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.02),
-              blurRadius: 4,
-              offset: const Offset(0, 2),
-            ),
-          ],
         ),
         child: Row(
           children: [
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: const Color(0xFFF5EBE4),
+                color: const Color(0xFFFBE9EB),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(icon, size: 20, color: const Color(0xFF5D3F2E)),
+              child: Icon(icon, size: 20, color: const Color(0xFF7A3E48)),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -380,7 +367,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
-                          color: Color(0xFF1E1E1E),
+                          color: Color(0xFF36151C),
                         ),
                       ),
                       if (badge != null) ...[
@@ -388,7 +375,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF5EBE4),
+                            color: const Color(0xFFFBE9EB),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
@@ -396,7 +383,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                             style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF5D3F2E),
+                              color: Color(0xFF7A3E48),
                             ),
                           ),
                         ),
@@ -406,15 +393,15 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF757575),
+                      color: Colors.grey.shade600,
                     ),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.add_circle_outline, color: Color(0xFF757575), size: 20),
+            const Icon(Icons.add_circle_outline, color: Color(0xFF7A3E48), size: 20),
           ],
         ),
       ),
@@ -435,7 +422,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF1E1E1E),
+                color: Color(0xFF36151C),
               ),
             ),
             Text(
@@ -444,7 +431,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0.8,
-                color: Color(0xFF5D3F2E),
+                color: Color(0xFF7A3E48),
               ),
             ),
           ],
@@ -478,13 +465,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.02),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        border: Border.all(color: Colors.grey.shade200),
       ),
       child: Row(
         children: [
@@ -499,7 +480,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF1E1E1E),
+                    color: Color(0xFF36151C),
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -509,7 +490,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF5EBE4),
+                          color: const Color(0xFFFBE9EB),
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
@@ -517,7 +498,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                           style: const TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF5D3F2E),
+                            color: Color(0xFF7A3E48),
                           ),
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -546,7 +527,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
           ),
           IconButton(
             onPressed: onDelete,
-            icon: const Icon(Icons.delete_outline, color: Color(0xFF757575), size: 20),
+            icon: const Icon(Icons.delete_outline, color: Color(0xFF7A3E48), size: 20),
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
           ),
@@ -558,43 +539,78 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFDFBF7);
+    final themeBg = const Color(0xFFFFF5F6);
     
     return Scaffold(
       backgroundColor: themeBg,
-      appBar: AppBar(
-        backgroundColor: themeBg,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF1E1E1E)),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          l10n?.documentProvisioning ?? 'Document Provisioning',
-          style: const TextStyle(
-            color: Color(0xFF1E1E1E),
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.help_outline, color: Color(0xFF757575)),
-            onPressed: () {},
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 16.0),
-            child: CircleAvatar(
-              backgroundColor: const Color(0xFF5D3F2E),
-              radius: 14,
-              child: const Icon(Icons.person, color: Colors.white, size: 16),
-            ),
-          ),
-        ],
-      ),
       body: SafeArea(
         child: Column(
           children: [
+            // App Bar matching create_profile
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+              child: Row(
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      if (Navigator.canPop(context)) {
+                        Navigator.pop(context);
+                      } else {
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(builder: (context) => const CreateProfileScreen()),
+                        );
+                      }
+                    },
+                    child: const Icon(Icons.arrow_back, color: Color(0xFF7A3E48)),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n?.mota ?? 'MINISTRY OF TRIBAL AFFAIRS',
+                          style: const TextStyle(
+                            fontSize: 9,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF7A3E48),
+                          ),
+                        ),
+                        Text(
+                          l10n?.govtOfIndia ?? 'Government of India',
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: Colors.grey.shade700,
+                          ),
+                        ),
+                        Text(
+                          l10n?.scholarIdentity ?? 'Scholar Identity',
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF36151C),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFFBE9EB),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Image.asset(
+                      'assets/images/app_logo.png',
+                      width: 22,
+                      height: 22,
+                      color: const Color(0xFF36151C),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
@@ -629,13 +645,13 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                         style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF6A4A3A),
+                        backgroundColor: const Color(0xFF7A3E48),
                         disabledBackgroundColor: const Color(0xFFD7CCC8),
                         foregroundColor: Colors.white,
                         disabledForegroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                     ),
@@ -652,10 +668,10 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                         );
                       },
                       style: TextButton.styleFrom(
-                        backgroundColor: const Color(0xFFFDF4ED),
-                        foregroundColor: const Color(0xFF5D3F2E),
+                        backgroundColor: const Color(0xFFFBE9EB),
+                        foregroundColor: const Color(0xFF7A3E48),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
                       child: Row(
@@ -663,10 +679,8 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                         children: [
                           Text(
                             l10n?.nextButton ?? 'Next',
-                            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                           ),
-                          const SizedBox(width: 8),
-                          const Icon(Icons.arrow_forward, size: 18),
                         ],
                       ),
                     ),

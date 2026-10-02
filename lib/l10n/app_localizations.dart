@@ -2929,6 +2929,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See matching tribal schemes'**
   String get seeMatchingTribalSchemes;
+
+  /// No description provided for @dhritiMota.
+  ///
+  /// In en, this message translates to:
+  /// **'DHRITI • MOTA'**
+  String get dhritiMota;
+
+  /// No description provided for @documentVerificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Document Verification'**
+  String get documentVerificationTitle;
+
+  /// No description provided for @verifyYourDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Your Documents'**
+  String get verifyYourDocuments;
+
+  /// No description provided for @connectDigilockerDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect with DigiLocker to securely verify your ST and income certificates.'**
+  String get connectDigilockerDesc;
+
+  /// No description provided for @stCertificateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'ST Certificate'**
+  String get stCertificateTitle;
+
+  /// No description provided for @stCertificateDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Required for ST category verification'**
+  String get stCertificateDesc;
+
+  /// No description provided for @notVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'NOT VERIFIED'**
+  String get notVerified;
+
+  /// No description provided for @verified.
+  ///
+  /// In en, this message translates to:
+  /// **'VERIFIED'**
+  String get verified;
+
+  /// No description provided for @verifyWithDigilocker.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify with DigiLocker'**
+  String get verifyWithDigilocker;
+
+  /// No description provided for @incomeCertificateDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Required for scholarship eligibility'**
+  String get incomeCertificateDesc;
+
+  /// No description provided for @directlyAuthenticatedInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Directly authenticated via Government of India DigiLocker API'**
+  String get directlyAuthenticatedInfo;
+
+  /// No description provided for @reusedDocumentsInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your verified documents can be reused in DHRITI where permitted.'**
+  String get reusedDocumentsInfo;
+
+  /// No description provided for @protectedNspProtocol.
+  ///
+  /// In en, this message translates to:
+  /// **'PROTECTED BY NATIONAL SCHOLARSHIP PORTAL (NSP) PROTOCOL'**
+  String get protectedNspProtocol;
+
+  /// No description provided for @uploadFromMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload from Mobile Drive'**
+  String get uploadFromMobile;
+
+  /// No description provided for @fetchFromDigilocker.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch from DigiLocker'**
+  String get fetchFromDigilocker;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @chooseUploadSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Upload Source'**
+  String get chooseUploadSource;
+
+  /// No description provided for @scholarIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholar Identity'**
+  String get scholarIdentity;
+
+  /// No description provided for @createYourProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Your Profile'**
+  String get createYourProfileTitle;
+
+  /// No description provided for @enterBasicDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your basic details to continue.'**
+  String get enterBasicDetails;
+
+  /// No description provided for @eKycPrePopulated.
+  ///
+  /// In en, this message translates to:
+  /// **'e-KYC Pre-Populated'**
+  String get eKycPrePopulated;
+
+  /// No description provided for @identityVerifiedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity verified via DigiLocker Tribal Scholar Registry. Verified fields are secured.'**
+  String get identityVerifiedDesc;
+
+  /// No description provided for @asInAadhaar.
+  ///
+  /// In en, this message translates to:
+  /// **'As in Aadhaar / Caste Certificate'**
+  String get asInAadhaar;
+
+  /// No description provided for @autoFilledFromVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-filled from verification'**
+  String get autoFilledFromVerification;
+
+  /// No description provided for @stScheduledTribe.
+  ///
+  /// In en, this message translates to:
+  /// **'ST (Scheduled Tribe)'**
+  String get stScheduledTribe;
+
+  /// No description provided for @verifiedViaOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified via OTP'**
+  String get verifiedViaOtp;
+
+  /// No description provided for @verifyViaOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify via OTP'**
+  String get verifyViaOtp;
+
+  /// No description provided for @forNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'For notifications'**
+  String get forNotifications;
+
+  /// No description provided for @addressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get addressTitle;
+
+  /// No description provided for @saveAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Continue'**
+  String get saveAndContinue;
+
+  /// No description provided for @personalizeExperienceDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile details help us personalize your DHRITI experience.'**
+  String get personalizeExperienceDesc;
+
+  /// No description provided for @enterOtpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter OTP'**
+  String get enterOtpTitle;
+
+  /// No description provided for @enterOtpDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the 4-digit OTP sent to your device.'**
+  String get enterOtpDesc;
+
+  /// No description provided for @verifyBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verifyBtn;
+
+  /// No description provided for @otpSentSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP sent successfully!'**
+  String get otpSentSuccess;
+
+  /// No description provided for @mobileNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'+91 00000 00000'**
+  String get mobileNumberHint;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. rahul.gavit@gmail.com'**
+  String get emailHint;
+
+  /// No description provided for @otpVerificationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid OTP. Please try again.'**
+  String get otpVerificationFailed;
+
+  /// No description provided for @otpVerifiedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified successfully!'**
+  String get otpVerifiedSuccess;
+
+  /// No description provided for @docAadhar.
+  ///
+  /// In en, this message translates to:
+  /// **'Aadhaar Card'**
+  String get docAadhar;
+
+  /// No description provided for @doc10thMarksheet.
+  ///
+  /// In en, this message translates to:
+  /// **'10th Marksheet'**
+  String get doc10thMarksheet;
+
+  /// No description provided for @doc12thMarksheet.
+  ///
+  /// In en, this message translates to:
+  /// **'12th Marksheet'**
+  String get doc12thMarksheet;
+
+  /// No description provided for @docCasteValidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Caste Validity'**
+  String get docCasteValidity;
+
+  /// No description provided for @uploadPdfPng.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload (PNG/PDF)'**
+  String get uploadPdfPng;
+
+  /// No description provided for @mobileDrivePreferred.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile Drive'**
+  String get mobileDrivePreferred;
 }
 
 class _AppLocalizationsDelegate
