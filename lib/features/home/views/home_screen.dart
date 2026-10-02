@@ -36,6 +36,8 @@ class _HomeScreenState extends State<HomeScreen> {
   static const Color _greenBg = Color(0xFFE8F5E9);
   
   Offset _jagoPosition = const Offset(280, 600);
+  bool _isDraggingJago = false;
+  bool _hasAppliedForScholarship = false;
 
   @override
   void initState() {
@@ -68,18 +70,35 @@ class _HomeScreenState extends State<HomeScreen> {
             bottomNavigationBar: _buildBottomNav(l10n),
           ),
           if (_selectedIndex == 0)
-            Positioned(
+            AnimatedPositioned(
+              duration: _isDraggingJago ? Duration.zero : const Duration(milliseconds: 300),
+              curve: Curves.easeOutBack,
               left: _jagoPosition.dx,
               top: _jagoPosition.dy,
-              child: Draggable(
-                feedback: Material(
-                  color: Colors.transparent,
-                  child: _buildJagoFab(),
-                ),
-                childWhenDragging: const SizedBox.shrink(),
-                onDragEnd: (details) {
+              child: GestureDetector(
+                onPanStart: (_) => setState(() => _isDraggingJago = true),
+                onPanUpdate: (details) {
                   setState(() {
-                    _jagoPosition = details.offset;
+                    _jagoPosition = Offset(
+                      _jagoPosition.dx + details.delta.dx,
+                      _jagoPosition.dy + details.delta.dy,
+                    );
+                  });
+                },
+                onPanEnd: (details) {
+                  final size = MediaQuery.of(context).size;
+                  double targetX = _jagoPosition.dx;
+                  if (_jagoPosition.dx < size.width / 2) {
+                    targetX = 16.0; // Snap left
+                  } else {
+                    targetX = size.width - 110.0; // Snap right
+                  }
+                  
+                  double targetY = _jagoPosition.dy.clamp(kToolbarHeight, size.height - kBottomNavigationBarHeight - 100);
+
+                  setState(() {
+                    _isDraggingJago = false;
+                    _jagoPosition = Offset(targetX, targetY);
                   });
                 },
                 child: _buildJagoFab(),
@@ -95,28 +114,41 @@ class _HomeScreenState extends State<HomeScreen> {
       onTap: () {
         Navigator.push(context, MaterialPageRoute(builder: (_) => const JagoScreen()));
       },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: _primaryRed,
-          borderRadius: BorderRadius.circular(28),
-          boxShadow: [
-            BoxShadow(
-              color: _primaryRed.withOpacity(0.3),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
+      child: AnimatedScale(
+        scale: _isDraggingJago ? 1.05 : 1.0,
+        duration: const Duration(milliseconds: 150),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xFFE58F9D), _primaryRed],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
             ),
-          ],
-        ),
-        child: const Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.mic, color: Colors.white, size: 20),
-            SizedBox(width: 8),
-            Text('JAGO', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13, letterSpacing: 0.5)),
-            SizedBox(width: 6),
-            Icon(Icons.graphic_eq, color: Colors.white, size: 18),
-          ],
+            borderRadius: BorderRadius.circular(30),
+            boxShadow: [
+              BoxShadow(
+                color: _primaryRed.withOpacity(0.4),
+                blurRadius: 12,
+                spreadRadius: 2,
+                offset: const Offset(0, 6),
+              ),
+            ],
+            border: Border.all(
+              color: Colors.white.withOpacity(0.3),
+              width: 1.5,
+            ),
+          ),
+          child: const Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.mic, color: Colors.white, size: 22),
+              SizedBox(width: 8),
+              Text('JAGO', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 14, letterSpacing: 0.8)),
+              SizedBox(width: 6),
+              Icon(Icons.graphic_eq, color: Colors.white, size: 20),
+            ],
+          ),
         ),
       ),
     );
@@ -146,6 +178,10 @@ class _HomeScreenState extends State<HomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 16),
+                if (_hasAppliedForScholarship) ...[
+                  _buildTrackingCard(l10n),
+                  const SizedBox(height: 24),
+                ],
                 // Header
                 Text(
                   l10n?.academicYear ?? 'ACADEMIC YEAR 2024–25',
@@ -556,7 +592,7 @@ class _HomeScreenState extends State<HomeScreen> {
     ];
 
     return SizedBox(
-      height: 150,
+      height: 170,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
@@ -566,6 +602,183 @@ class _HomeScreenState extends State<HomeScreen> {
           final s = scholarships[index];
           return _buildScholarshipCard(s);
         },
+      ),
+    );
+  }
+
+  Widget _buildTrackingCard(AppLocalizations? l10n) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: _bgColor,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _borderColor),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'APPLICATION #MOTA-24-08172',
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 0.5,
+                  color: _textMid,
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: _borderColor),
+                ),
+                child: const Text(
+                  'On track',
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: _textDark,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          const Text(
+            'Post-Matric Scholarship',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              fontFamily: 'serif',
+              color: _textDark,
+            ),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'Attested by District Nodal Officer · awaiting sanction',
+            style: TextStyle(
+              fontSize: 12,
+              color: _textMid,
+            ),
+          ),
+          const SizedBox(height: 20),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildTrackerStep('Applied', 'completed', hasLeftLine: false, hasRightLine: true, isLeftCompleted: false, isRightCompleted: true),
+              _buildTrackerStep('School\nverified', 'completed', hasLeftLine: true, hasRightLine: true, isLeftCompleted: true, isRightCompleted: true),
+              _buildTrackerStep('District\nattested', 'completed', hasLeftLine: true, hasRightLine: true, isLeftCompleted: true, isRightCompleted: true),
+              _buildTrackerStep('Sanction', 'active', hasLeftLine: true, hasRightLine: true, isLeftCompleted: true, isRightCompleted: false),
+              _buildTrackerStep('Paid', 'inactive', hasLeftLine: true, hasRightLine: false, isLeftCompleted: false, isRightCompleted: false),
+            ],
+          ),
+          const SizedBox(height: 16),
+          const Divider(height: 1, color: _borderColor),
+          const SizedBox(height: 12),
+          GestureDetector(
+            onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const ApplicationDetailsScreen()));
+            },
+            child: Text(
+              l10n?.trackStatus ?? 'Track status',
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+                color: _primaryRed,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTrackerStep(
+    String label,
+    String status, {
+    required bool hasLeftLine,
+    required bool hasRightLine,
+    required bool isLeftCompleted,
+    required bool isRightCompleted,
+  }) {
+    final isCompleted = status == 'completed';
+    final isActive = status == 'active';
+
+    Widget innerCircle;
+    Color borderColor;
+
+    if (isCompleted) {
+      borderColor = _green;
+      innerCircle = const Icon(Icons.check, size: 14, color: _green);
+    } else if (isActive) {
+      borderColor = _primaryRed;
+      innerCircle = Container(
+        width: 10,
+        height: 10,
+        decoration: const BoxDecoration(
+          color: _primaryRed,
+          shape: BoxShape.circle,
+        ),
+      );
+    } else {
+      borderColor = _borderColor;
+      innerCircle = Container(
+        width: 8,
+        height: 8,
+        decoration: const BoxDecoration(
+          color: _borderColor,
+          shape: BoxShape.circle,
+        ),
+      );
+    }
+
+    return Expanded(
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Container(
+                  height: 2,
+                  color: hasLeftLine ? (isLeftCompleted ? _green : _borderColor) : Colors.transparent,
+                ),
+              ),
+              Container(
+                width: 24,
+                height: 24,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: borderColor,
+                    width: isActive ? 2.5 : 1.5,
+                  ),
+                  color: Colors.white,
+                ),
+                child: Center(child: innerCircle),
+              ),
+              Expanded(
+                child: Container(
+                  height: 2,
+                  color: hasRightLine ? (isRightCompleted ? _green : _borderColor) : Colors.transparent,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 10,
+              color: isActive ? _primaryRed : (isCompleted ? _textDark : _textMid),
+              fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
+            ),
+          ),
+        ],
       ),
     );
   }

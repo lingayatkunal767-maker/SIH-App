@@ -92,6 +92,25 @@ class _JagoScreenState extends State<JagoScreen> {
         ],
       ),
       actions: [
+        PopupMenuButton<String>(
+          icon: const Icon(Icons.language, color: _primaryRed),
+          onSelected: (String result) {
+            setState(() {
+              _currentLang = result;
+            });
+          },
+          itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+            const PopupMenuItem<String>(
+              value: 'EN',
+              child: Text('English (EN)'),
+            ),
+            const PopupMenuItem<String>(
+              value: 'HI',
+              child: Text('हिंदी (HI)'),
+            ),
+          ],
+        ),
+        const SizedBox(width: 8),
         Padding(
           padding: const EdgeInsets.only(right: 16.0),
           child: Center(
@@ -529,26 +548,7 @@ class _JagoScreenState extends State<JagoScreen> {
       ),
       child: Column(
         children: [
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Icon(Icons.verified_outlined, size: 12, color: _textDark),
-                  SizedBox(width: 4),
-                  Text(
-                    'Official MoTA Guidance Desk',
-                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _textDark),
-                  ),
-                ],
-              ),
-              Text(
-                'Lang: EN / हिंदी / मराठी',
-                style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _textDark),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
+          // Removed Official MoTA Guidance Desk and Lang text
           Row(
             children: [
               Expanded(
