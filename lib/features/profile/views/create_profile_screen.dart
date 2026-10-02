@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
-import 'package:sih_app/features/documents/views/document_provisioning_screen.dart';
+import 'package:sih_app/features/documents/views/digivault_screen.dart';
 import 'package:intl/intl.dart';
 
 class CreateProfileScreen extends StatefulWidget {
@@ -375,7 +375,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
   void _submitForm() {
     if (_formKey.currentState!.validate()) {
       Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (context) => const DocumentProvisioningScreen()), 
+        MaterialPageRoute(builder: (context) => const DigivaultScreen()), 
         (Route<dynamic> route) => false,
       );
     }

@@ -12,14 +12,12 @@ class DigivaultScreen extends StatefulWidget {
 }
 
 class _DigivaultScreenState extends State<DigivaultScreen> {
-  static const Color _brown = Color(0xFF5D3F2E);
-  static const Color _bgColor = Color(0xFFFBF8F4);
+  static const Color _primaryRed = Color(0xFF7A3E48);
+  static const Color _bgColor = Color(0xFFFFF5F6);
   static const Color _cardBg = Colors.white;
-  static const Color _softPeach = Color(0xFFF5EBE4);
-  static const Color _borderColor = Color(0xFFEDE0D6);
-  static const Color _textDark = Color(0xFF1E1E1E);
+  static const Color _softPink = Color(0xFFFBE9EB);
+  static const Color _textDark = Color(0xFF36151C);
   static const Color _textMid = Color(0xFF555555);
-  static const Color _textLight = Color(0xFF9E9E9E);
 
   List<Map<String, dynamic>> _documents = [];
 
@@ -87,249 +85,179 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildTopBar(l10n),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Header
-                    Row(
-                      children: [
-                        const Icon(Icons.create_new_folder_outlined, size: 16, color: _brown),
-                        const SizedBox(width: 8),
-                        const Text(
-                          'DOCUMENT REPOSITORY',
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1.2,
-                            color: _textMid,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      l10n?.navDigiVault ?? 'DigiVault',
-                      style: const TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w900,
-                        color: _textDark,
-                        fontFamily: 'serif',
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    const Text(
-                      'Manage and reuse verified scholarship documents.',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: _textMid,
-                      ),
-                    ),
-                    const SizedBox(height: 32),
-
-                    // My Documents Header
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        const Text(
-                          'My Documents',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: _textDark,
-                          ),
-                        ),
-                        Text(
-                          '${_documents.length} Records',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: _textMid,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-
-                    // List Container
-                    Container(
-                      decoration: BoxDecoration(
-                        color: _cardBg,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: _documents.isEmpty
-                          ? const Padding(
-                              padding: EdgeInsets.all(24.0),
-                              child: Center(
-                                child: Text('No documents in your vault', style: TextStyle(color: _textLight)),
-                              ),
-                            )
-                          : Column(
-                              children: _documents.asMap().entries.map((entry) {
-                                final int index = entry.key;
-                                final doc = entry.value;
-                                return Column(
-                                  children: [
-                                    _buildDocItem(
-                                      index: index,
-                                      icon: IconData(doc['icon'] ?? Icons.insert_drive_file_outlined.codePoint, fontFamily: 'MaterialIcons'),
-                                      iconBg: const Color(0xFFF1E6DF),
-                                      title: doc['title'],
-                                      subtitle: doc['subtitle'],
-                                      badgeText: doc['status'],
-                                      badgeIcon: doc['status'] == 'Verified' ? Icons.check_circle_outline : Icons.find_in_page_outlined,
-                                    ),
-                                    if (index < _documents.length - 1)
-                                      const Divider(height: 1, color: _bgColor, indent: 70, endIndent: 20),
-                                  ],
-                                );
-                              }).toList(),
-                            ),
-                    ),
-                    const SizedBox(height: 24),
-
-                    // Add Document Button
-                    SizedBox(
-                      width: double.infinity,
-                      height: 48,
-                      child: ElevatedButton.icon(
-                        onPressed: () async {
-                          final result = await Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const AddDocumentScreen(),
-                            ),
-                          );
-                          if (result == true) {
-                            _loadDocuments(); // Reload if a document was added
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: _brown,
-                          foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          elevation: 0,
-                        ),
-                        icon: const Icon(Icons.add, size: 18),
-                        label: const Text(
-                          'Add Document',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-
-                    // Info Box
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: _softPeach,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: const Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.only(top: 2),
-                            child: Icon(Icons.verified_outlined, color: _brown, size: 18),
-                          ),
-                          SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              'Verified documents stored securely in your National Scholarship DigiVault.',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: _textMid,
-                                height: 1.4,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 40),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTopBar(AppLocalizations? l10n) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-      decoration: const BoxDecoration(
-        color: _bgColor,
-        border: Border(bottom: BorderSide(color: _borderColor, width: 1)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Header
+                Row(
+                  children: [
+                    const Icon(Icons.create_new_folder_outlined, size: 16, color: _primaryRed),
+                    const SizedBox(width: 8),
+                    const Text(
+                      'DOCUMENT REPOSITORY',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.2,
+                        color: _primaryRed,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
                 Text(
-                  l10n?.navDigiVault ?? 'Digivault',
+                  l10n?.navDigiVault ?? 'DigiVault',
                   style: const TextStyle(
-                    fontSize: 14,
+                    fontSize: 28,
                     fontWeight: FontWeight.bold,
-                    color: _textDark,
+                    color: _primaryRed,
+                    fontFamily: 'serif',
                   ),
                 ),
-                const SizedBox(height: 2),
-                const Text(
-                  'MINISTRY OF TRIBAL AFFAIRS',
+                const SizedBox(height: 8),
+                Text(
+                  'Manage and reuse verified scholarship documents.',
                   style: TextStyle(
-                    fontSize: 9,
-                    fontWeight: FontWeight.w800,
-                    color: _textMid,
-                    letterSpacing: 0.5,
+                    fontSize: 14,
+                    color: Colors.grey.shade700,
                   ),
                 ),
-              ],
-            ),
-          ),
-          // Avatar placeholder
-          Container(
-            width: 32,
-            height: 32,
-            decoration: const BoxDecoration(
-              color: _softPeach,
-              shape: BoxShape.circle,
-            ),
-            child: ClipOval(
-              child: Image.network(
-                'https://ui-avatars.com/api/?name=Rahul+Gavit&background=random',
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => const Center(
-                  child: Text(
-                    'RG',
-                    style: TextStyle(
-                      color: _brown,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 12,
+                const SizedBox(height: 32),
+
+                // My Documents Header
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    const Text(
+                      'My Documents',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: _textDark,
+                      ),
+                    ),
+                    Text(
+                      '${_documents.length} Records',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.grey.shade700,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+
+                // List Container
+                Container(
+                  decoration: BoxDecoration(
+                    color: _cardBg,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: _documents.isEmpty
+                      ? Padding(
+                          padding: const EdgeInsets.all(24.0),
+                          child: Center(
+                            child: Text('No documents in your vault', style: TextStyle(color: Colors.grey.shade600)),
+                          ),
+                        )
+                      : Column(
+                          children: _documents.asMap().entries.map((entry) {
+                            final int index = entry.key;
+                            final doc = entry.value;
+                            return Column(
+                              children: [
+                                _buildDocItem(
+                                  index: index,
+                                  icon: IconData(doc['icon'] ?? Icons.insert_drive_file_outlined.codePoint, fontFamily: 'MaterialIcons'),
+                                  iconBg: _softPink,
+                                  title: doc['title'],
+                                  subtitle: doc['subtitle'],
+                                  badgeText: doc['status'],
+                                  badgeIcon: doc['status'] == 'Verified' ? Icons.check : Icons.access_time,
+                                ),
+                                if (index < _documents.length - 1)
+                                  Divider(height: 1, color: Colors.grey.shade200, indent: 0, endIndent: 0),
+                              ],
+                            );
+                          }).toList(),
+                        ),
+                ),
+                const SizedBox(height: 24),
+
+                // Add Document Button
+                SizedBox(
+                  width: double.infinity,
+                  height: 52,
+                  child: ElevatedButton.icon(
+                    onPressed: () async {
+                      final result = await Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const AddDocumentScreen(),
+                        ),
+                      );
+                      if (result == true) {
+                        _loadDocuments(); // Reload if a document was added
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: _primaryRed,
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      elevation: 0,
+                    ),
+                    icon: const Icon(Icons.add, size: 20),
+                    label: const Text(
+                      'Add Document',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ),
-              ),
+                const SizedBox(height: 16),
+
+                // Info Box
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: _softPink,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(top: 2),
+                        child: Icon(Icons.verified_user_outlined, color: _primaryRed, size: 18),
+                      ),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          'Verified documents stored securely in your National Scholarship DigiVault.',
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: _textDark,
+                            height: 1.4,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 40),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -344,98 +272,108 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
     required IconData badgeIcon,
   }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: iconBg,
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, color: _brown, size: 20),
+            child: Icon(icon, color: _primaryRed, size: 24),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 14,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: _textDark,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 Text(
                   subtitle,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: _textMid,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.grey.shade600,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 6),
+          const SizedBox(width: 8),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
-              color: _softPeach,
+              color: _softPink,
               borderRadius: BorderRadius.circular(16),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  badgeIcon,
-                  size: 12,
-                  color: _brown,
-                ),
-                const SizedBox(width: 4),
+                if (badgeText == 'Verified')
+                  const Icon(
+                    Icons.check,
+                    size: 14,
+                    color: _primaryRed,
+                  ),
+                if (badgeText == 'Verified') const SizedBox(width: 4),
                 Text(
                   badgeText,
                   style: const TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    color: _brown,
+                    color: _primaryRed,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 6),
-          // Delete Button
-          IconButton(
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(),
-            icon: const Icon(Icons.delete_outline, color: Colors.red, size: 20),
-            onPressed: () {
-              // Show confirmation dialog before deleting
-              showDialog(
-                context: context,
-                builder: (context) => AlertDialog(
-                  title: const Text('Delete Document'),
-                  content: Text('Are you sure you want to delete $title from your DigiVault?'),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(context),
-                      child: const Text('Cancel', style: TextStyle(color: _textMid)),
-                    ),
-                    TextButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                        _deleteDocument(index);
-                      },
-                      child: const Text('Delete', style: TextStyle(color: Colors.red)),
-                    ),
+          const SizedBox(width: 4),
+          PopupMenuButton<String>(
+            icon: Icon(Icons.more_vert, color: Colors.grey.shade600, size: 20),
+            onSelected: (value) {
+              if (value == 'view') {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Viewing document...')),
+                );
+              } else if (value == 'delete') {
+                _deleteDocument(index);
+              }
+            },
+            itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+              const PopupMenuItem<String>(
+                value: 'view',
+                child: Row(
+                  children: [
+                    Icon(Icons.visibility_outlined, size: 18),
+                    SizedBox(width: 8),
+                    Text('View Document'),
                   ],
                 ),
-              );
-            },
+              ),
+              const PopupMenuItem<String>(
+                value: 'delete',
+                child: Row(
+                  children: [
+                    Icon(Icons.delete_outline, size: 18, color: Colors.red),
+                    SizedBox(width: 8),
+                    Text('Delete Document', style: TextStyle(color: Colors.red)),
+                  ],
+                ),
+              ),
+            ],
           ),
         ],
       ),
