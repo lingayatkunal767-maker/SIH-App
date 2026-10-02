@@ -58,9 +58,9 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFDFBF7);
-    final primaryBrown = const Color(0xFF5D3F2E);
-    final readOnlyBgColor = const Color(0xFFFDF4ED);
+    final themeBg = const Color(0xFFFFF5F6);
+    final primaryBrown = const Color(0xFF7A3E48);
+    final readOnlyBgColor = const Color(0xFFFBE9EB);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -84,7 +84,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
                           fontFamily: 'serif',
-                          color: Color(0xFF1E1E1E),
+                          color: Color(0xFF36151C),
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -92,7 +92,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
                         l10n?.completeYourInfoToContinue ?? 'Complete your information to continue',
                         style: const TextStyle(
                           fontSize: 14,
-                          color: Color(0xFF757575),
+                          color: Color(0xFF7A5C61),
                         ),
                       ),
                       const SizedBox(height: 32),
@@ -216,14 +216,14 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(Icons.check_circle_outline, color: Color(0xFF8D6E63), size: 14),
+                          const Icon(Icons.check_circle_outline, color: Color(0xFF7A3E48), size: 14),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
                               l10n?.ensureAadhaarSeeded ?? 'Ensure this bank account is Aadhaar-seeded for smooth DBT disbursal.',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF757575),
+                                color: Color(0xFF7A5C61),
                               ),
                             ),
                           ),
@@ -308,14 +308,14 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(Icons.verified_user_outlined, size: 14, color: Color(0xFF8D6E63)),
+                          const Icon(Icons.verified_user_outlined, size: 14, color: Color(0xFF7A3E48)),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
                               l10n?.infoVerifiedUnderNationalTribal ?? 'Information verified under National Tribal Digital Framework • Bank details protected by NPCI DBT protocols',
                               style: const TextStyle(
                                 fontSize: 11,
-                                color: Color(0xFF757575),
+                                color: Color(0xFF7A5C61),
                                 height: 1.4,
                               ),
                             ),
@@ -409,7 +409,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
       subtitle,
       style: const TextStyle(
         fontSize: 13,
-        color: Color(0xFF757575),
+        color: Color(0xFF7A5C61),
         height: 1.3,
       ),
     );
@@ -432,7 +432,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF4A4A4A),
+              color: Color(0xFF36151C),
             ),
           ),
           const SizedBox(height: 6),
@@ -444,7 +444,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
             ),
             child: Row(
               children: [
-                Icon(icon, size: 18, color: const Color(0xFF6D4C41)),
+                Icon(icon, size: 18, color: const Color(0xFF7A3E48)),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -452,7 +452,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF1E1E1E),
+                      color: Color(0xFF36151C),
                     ),
                   ),
                 ),
@@ -488,7 +488,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF4A4A4A),
+                  color: Color(0xFF36151C),
                 ),
               ),
               Text(
@@ -509,12 +509,12 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF1E1E1E),
+              color: Color(0xFF36151C),
             ),
             decoration: InputDecoration(
               filled: true,
-              fillColor: const Color(0xFFFDF4ED),
-              prefixIcon: Icon(icon, size: 18, color: const Color(0xFF6D4C41)),
+              fillColor: const Color(0xFFFBE9EB),
+              prefixIcon: Icon(icon, size: 18, color: const Color(0xFF7A3E48)),
               suffixIcon: trailingText != null
                   ? Padding(
                       padding: const EdgeInsets.only(right: 16.0),
@@ -526,7 +526,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
                             style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF5D3F2E),
+                              color: Color(0xFF7A3E48),
                             ),
                           ),
                         ],
@@ -544,7 +544,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: Color(0xFF6D4C41), width: 1.5),
+                borderSide: const BorderSide(color: Color(0xFF7A3E48), width: 1.5),
               ),
               errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
@@ -565,7 +565,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
               subtext,
               style: const TextStyle(
                 fontSize: 11,
-                color: Color(0xFF757575),
+                color: Color(0xFF7A5C61),
               ),
             ),
           ]
@@ -593,7 +593,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF4A4A4A),
+                  color: Color(0xFF36151C),
                 ),
               ),
               const Text(
@@ -610,11 +610,11 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
           DropdownButtonFormField<String>(
             isExpanded: true,
             value: value,
-            icon: const Icon(Icons.keyboard_arrow_down, size: 20, color: Color(0xFF6D4C41)),
+            icon: const Icon(Icons.keyboard_arrow_down, size: 20, color: Color(0xFF7A3E48)),
             decoration: InputDecoration(
               filled: true,
-              fillColor: const Color(0xFFFDF4ED),
-              prefixIcon: Icon(icon, size: 18, color: const Color(0xFF6D4C41)),
+              fillColor: const Color(0xFFFBE9EB),
+              prefixIcon: Icon(icon, size: 18, color: const Color(0xFF7A3E48)),
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
@@ -626,13 +626,13 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: Color(0xFF6D4C41), width: 1.5),
+                borderSide: const BorderSide(color: Color(0xFF7A3E48), width: 1.5),
               ),
             ),
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF1E1E1E),
+              color: Color(0xFF36151C),
             ),
             selectedItemBuilder: (context) => items
                 .map((item) => Align(
@@ -644,7 +644,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF1E1E1E),
+                          color: Color(0xFF36151C),
                         ),
                       ),
                     ))
@@ -675,7 +675,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE0E0E0))),
+        border: Border(top: BorderSide(color: Color(0xFFE5D5D8))),
       ),
       child: BottomNavigationBar(
         currentIndex: 1, // Applied tab
@@ -686,8 +686,8 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
         },
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF6D4C41),
-        unselectedItemColor: const Color(0xFF9E9E9E),
+        selectedItemColor: const Color(0xFF7A3E48),
+        unselectedItemColor: const Color(0xFF7A5C61),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,

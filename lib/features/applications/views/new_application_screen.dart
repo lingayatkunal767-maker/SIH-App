@@ -16,8 +16,8 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFCF8F5);
-    final primaryBrown = const Color(0xFF6A4A3A);
+    final themeBg = const Color(0xFFFFF5F6);
+    final primaryBrown = const Color(0xFF7A3E48);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -34,7 +34,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                     children: [
                       InkWell(
                         onTap: () => Navigator.of(context).pop(),
-                        child: const Icon(Icons.arrow_back, color: Color(0xFF424242)),
+                        child: const Icon(Icons.arrow_back, color: Color(0xFF36151C)),
                       ),
                       const SizedBox(width: 16),
                       Text(
@@ -42,7 +42,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF212121),
+                          color: Color(0xFF36151C),
                         ),
                       ),
                     ],
@@ -50,9 +50,9 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                   Container(
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEBE0D6),
+                      color: const Color(0xFFFBE9EB),
                       shape: BoxShape.circle,
-                      border: Border.all(color: const Color(0xFFD6C8BC)),
+                      border: Border.all(color: const Color(0xFFE5D5D8)),
                     ),
                     child: Icon(Icons.account_balance, color: primaryBrown, size: 20),
                   ),
@@ -73,7 +73,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                       style: const TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.w900,
-                        color: Color(0xFF212121),
+                        color: Color(0xFF36151C),
                         fontFamily: 'serif', 
                       ),
                     ),
@@ -82,7 +82,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                       l10n?.selectScholarshipScheme ?? 'Select a scholarship scheme to continue',
                       style: const TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF616161),
+                        color: Color(0xFF7A5C61),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -188,7 +188,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
     required bool isEligible,
   }) {
     final bool isSelected = _selectedSchemeIndex == index;
-    final primaryBrown = const Color(0xFF6A4A3A);
+    final primaryBrown = const Color(0xFF7A3E48);
     final l10n = AppLocalizations.of(context);
 
     return GestureDetector(
@@ -243,7 +243,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF212121),
+                      color: Color(0xFF36151C),
                     ),
                   ),
                   if (isEligible) ...[
@@ -251,7 +251,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEBE0D6),
+                        color: const Color(0xFFFBE9EB),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
@@ -270,7 +270,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF757575),
+                      color: Color(0xFF7A5C61),
                     ),
                   ),
                 ],
@@ -284,7 +284,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
               height: 20,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: isSelected ? primaryBrown : const Color(0xFFEBE0D6),
+                color: isSelected ? primaryBrown : const Color(0xFFFBE9EB),
               ),
             ),
           ],
@@ -297,7 +297,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE0E0E0))),
+        border: Border(top: BorderSide(color: Color(0xFFE5D5D8))),
       ),
       child: BottomNavigationBar(
         currentIndex: 1, // Applications tab is index 1
@@ -312,8 +312,8 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
         },
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF6D4C41),
-        unselectedItemColor: const Color(0xFF9E9E9E),
+        selectedItemColor: const Color(0xFF7A3E48),
+        unselectedItemColor: const Color(0xFF7A5C61),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,
