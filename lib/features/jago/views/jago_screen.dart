@@ -10,13 +10,14 @@ class JagoScreen extends StatefulWidget {
 }
 
 class _JagoScreenState extends State<JagoScreen> {
-  static const Color _brown = Color(0xFF5D3F2E);
-  static const Color _darkBrown = Color(0xFF3E2723);
-  static const Color _bgColor = Color(0xFFFBF8F4);
+  static const Color _primaryRed = Color(0xFF7A3E48);
+  static const Color _bgColor = Color(0xFFFFF5F6);
   static const Color _cardBg = Colors.white;
-  static const Color _softPeach = Color(0xFFF5EBE4);
-  static const Color _textDark = Color(0xFF1E1E1E);
-  static const Color _textLight = Color(0xFF757575);
+  static const Color _softPink = Color(0xFFFBE9EB);
+  static const Color _borderColor = Color(0xFFE5D5D8);
+  static const Color _textDark = Color(0xFF36151C);
+  static const Color _textMid = Color(0xFF7A5C61);
+  static const Color _textLight = Color(0xFF9E9E9E);
   static const Color _accentOrange = Color(0xFFE65100);
 
   final TextEditingController _msgController = TextEditingController();
@@ -73,7 +74,7 @@ class _JagoScreenState extends State<JagoScreen> {
           const Text(
             'JAGO',
             style: TextStyle(
-              color: _darkBrown,
+              color: _primaryRed,
               fontSize: 18,
               fontWeight: FontWeight.w900,
               letterSpacing: 1.0,
@@ -82,7 +83,7 @@ class _JagoScreenState extends State<JagoScreen> {
           Text(
             'MINISTRY OF TRIBAL AFFAIRS',
             style: TextStyle(
-              color: _textLight,
+              color: _textMid,
               fontSize: 10,
               fontWeight: FontWeight.bold,
               letterSpacing: 0.5,
@@ -98,7 +99,7 @@ class _JagoScreenState extends State<JagoScreen> {
               width: 32,
               height: 32,
               decoration: const BoxDecoration(
-                color: _brown,
+                color: _primaryRed,
                 shape: BoxShape.circle,
               ),
               child: const Center(
@@ -126,7 +127,7 @@ class _JagoScreenState extends State<JagoScreen> {
           width: 50,
           height: 50,
           decoration: BoxDecoration(
-            color: _brown,
+            color: _primaryRed,
             borderRadius: BorderRadius.circular(16),
           ),
           child: const Center(
@@ -153,7 +154,7 @@ class _JagoScreenState extends State<JagoScreen> {
                       children: [
                         TextSpan(
                           text: '•',
-                          style: TextStyle(color: _brown.withOpacity(0.5)),
+                          style: TextStyle(color: Color(0x7F7A3E48)), // transparent red
                         ),
                       ],
                     ),
@@ -161,32 +162,32 @@ class _JagoScreenState extends State<JagoScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: _softPeach,
+                      color: _softPink,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.translate, size: 14, color: _brown),
+                        const Icon(Icons.translate, size: 14, color: _primaryRed),
                         const SizedBox(width: 4),
                         Text(
-                          '$_currentLang',
+                          _currentLang,
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
-                            color: _brown,
+                            color: _primaryRed,
                           ),
                         ),
-                        const Icon(Icons.keyboard_arrow_down, size: 14, color: _brown),
+                        const Icon(Icons.keyboard_arrow_down, size: 14, color: _primaryRed),
                       ],
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 4),
-              Text(
+              const Text(
                 'How can I help you?',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 15,
                   color: _textDark,
                 ),
@@ -215,12 +216,12 @@ class _JagoScreenState extends State<JagoScreen> {
           decoration: BoxDecoration(
             color: _cardBg,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: const Color(0xFFEDE0D6)),
+            border: Border.all(color: _borderColor),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(a['icon'] as IconData, size: 14, color: _brown),
+              Icon(a['icon'] as IconData, size: 14, color: _primaryRed),
               const SizedBox(width: 6),
               Text(
                 a['label'] as String,
@@ -246,7 +247,7 @@ class _JagoScreenState extends State<JagoScreen> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: const BoxDecoration(
-              color: _brown,
+              color: _primaryRed,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(16),
                 bottomLeft: Radius.circular(16),
@@ -264,15 +265,15 @@ class _JagoScreenState extends State<JagoScreen> {
             ),
           ),
           const SizedBox(height: 6),
-          Row(
+          const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
+              Text(
                 '10:24 AM',
-                style: TextStyle(fontSize: 10, color: _textLight, fontWeight: FontWeight.bold),
+                style: TextStyle(fontSize: 10, color: _textMid, fontWeight: FontWeight.bold),
               ),
-              const SizedBox(width: 4),
-              const Icon(Icons.done_all, size: 12, color: _brown),
+              SizedBox(width: 4),
+              Icon(Icons.done_all, size: 12, color: _primaryRed),
             ],
           ),
         ],
@@ -290,7 +291,7 @@ class _JagoScreenState extends State<JagoScreen> {
               width: 24,
               height: 24,
               decoration: const BoxDecoration(
-                color: _brown,
+                color: _primaryRed,
                 shape: BoxShape.circle,
               ),
               child: const Center(
@@ -300,7 +301,7 @@ class _JagoScreenState extends State<JagoScreen> {
             const SizedBox(width: 8),
             const Text(
               'JAGO • MoTA Assistant',
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: _textLight),
+              style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: _textMid),
             ),
           ],
         ),
@@ -317,9 +318,9 @@ class _JagoScreenState extends State<JagoScreen> {
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.02),
+                color: Color(0x05000000), // very light shadow
                 blurRadius: 10,
-                offset: const Offset(0, 2),
+                offset: Offset(0, 2),
               ),
             ],
           ),
@@ -342,7 +343,7 @@ class _JagoScreenState extends State<JagoScreen> {
                         margin: const EdgeInsets.only(right: 6, bottom: 2, top: 4),
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFF3E0),
+                          color: const Color(0xFFFDE9EC), // slightly lighter rose
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
@@ -350,7 +351,7 @@ class _JagoScreenState extends State<JagoScreen> {
                           style: const TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
-                            color: _brown,
+                            color: _primaryRed,
                             letterSpacing: 0.5,
                           ),
                         ),
@@ -366,7 +367,7 @@ class _JagoScreenState extends State<JagoScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: _softPeach,
+                  color: _softPink,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
@@ -380,12 +381,12 @@ class _JagoScreenState extends State<JagoScreen> {
                           color: _cardBg,
                           borderRadius: BorderRadius.circular(4),
                         ),
-                        child: Row(
+                        child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.check_circle_outline, size: 12, color: _textDark),
-                            const SizedBox(width: 4),
-                            const Text(
+                            Icon(Icons.check_circle_outline, size: 12, color: _textDark),
+                            SizedBox(width: 4),
+                            Text(
                               'Verified via\nDigiVault',
                               style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _textDark),
                             ),
@@ -395,7 +396,7 @@ class _JagoScreenState extends State<JagoScreen> {
                     ),
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 8.0),
-                      child: Divider(height: 1, color: Color(0xFFEDE0D6)),
+                      child: Divider(height: 1, color: _borderColor),
                     ),
                     _buildStatusRow(
                       icon: Icons.warning_amber_rounded,
@@ -406,7 +407,7 @@ class _JagoScreenState extends State<JagoScreen> {
                     ),
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 8.0),
-                      child: Divider(height: 1, color: Color(0xFFEDE0D6)),
+                      child: Divider(height: 1, color: _borderColor),
                     ),
                     _buildStatusRow(
                       icon: Icons.account_balance_outlined,
@@ -443,20 +444,20 @@ class _JagoScreenState extends State<JagoScreen> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE8DCD1), // slightly darker peach for button
+                    color: const Color(0x197A3E48), // _primaryRed with opacity 0.1
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: Row(
+                  child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.upload_file_outlined, size: 16, color: _brown),
-                      const SizedBox(width: 8),
-                      const Text(
+                      Icon(Icons.upload_file_outlined, size: 16, color: _primaryRed),
+                      SizedBox(width: 8),
+                      Text(
                         'Review Income Certificate',
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: _brown),
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: _primaryRed),
                       ),
-                      const SizedBox(width: 4),
-                      const Icon(Icons.arrow_forward, size: 16, color: _brown),
+                      SizedBox(width: 4),
+                      Icon(Icons.arrow_forward, size: 16, color: _primaryRed),
                     ],
                   ),
                 ),
@@ -465,18 +466,18 @@ class _JagoScreenState extends State<JagoScreen> {
           ),
         ),
         const SizedBox(height: 6),
-        Row(
+        const Row(
           children: [
-            const Text(
+            Text(
               '10:25 AM',
-              style: TextStyle(fontSize: 10, color: _textLight, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 10, color: _textMid, fontWeight: FontWeight.bold),
             ),
-            const SizedBox(width: 12),
-            const Icon(Icons.volume_up_outlined, size: 12, color: _brown),
-            const SizedBox(width: 4),
-            const Text(
+            SizedBox(width: 12),
+            Icon(Icons.volume_up_outlined, size: 12, color: _primaryRed),
+            SizedBox(width: 4),
+            Text(
               'Listen',
-              style: TextStyle(fontSize: 10, color: _brown, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 10, color: _primaryRed, fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -528,20 +529,20 @@ class _JagoScreenState extends State<JagoScreen> {
       ),
       child: Column(
         children: [
-          Row(
+          const Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
-                  const Icon(Icons.verified_outlined, size: 12, color: _textDark),
-                  const SizedBox(width: 4),
-                  const Text(
+                  Icon(Icons.verified_outlined, size: 12, color: _textDark),
+                  SizedBox(width: 4),
+                  Text(
                     'Official MoTA Guidance Desk',
                     style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _textDark),
                   ),
                 ],
               ),
-              const Text(
+              Text(
                 'Lang: EN / हिंदी / मराठी',
                 style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _textDark),
               ),
@@ -556,19 +557,19 @@ class _JagoScreenState extends State<JagoScreen> {
                   decoration: BoxDecoration(
                     color: _bgColor,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: const Color(0xFFEDE0D6)),
+                    border: Border.all(color: _borderColor),
                   ),
                   child: Row(
                     children: [
                       const SizedBox(width: 12),
-                      const Icon(Icons.mic_none, color: _brown),
+                      const Icon(Icons.mic_none, color: _primaryRed),
                       const SizedBox(width: 8),
                       Expanded(
                         child: TextField(
                           controller: _msgController,
-                          decoration: InputDecoration(
+                          decoration: const InputDecoration(
                             hintText: 'Ask JAGO...',
-                            hintStyle: TextStyle(color: _textLight, fontSize: 14),
+                            hintStyle: TextStyle(color: _textMid, fontSize: 14),
                             border: InputBorder.none,
                           ),
                         ),
@@ -582,7 +583,7 @@ class _JagoScreenState extends State<JagoScreen> {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: _brown,
+                  color: _primaryRed,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: IconButton(
@@ -600,5 +601,3 @@ class _JagoScreenState extends State<JagoScreen> {
     );
   }
 }
-
-

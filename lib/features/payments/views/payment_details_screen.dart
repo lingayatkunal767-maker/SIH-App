@@ -516,6 +516,7 @@ class PaymentDetailsScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(
+            flex: 3,
             child: Row(
               children: [
                 Icon(icon, color: _textMid, size: 18),
@@ -534,8 +535,12 @@ class PaymentDetailsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          Flexible(
-            child: trailing,
+          Expanded(
+            flex: 4,
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: trailing,
+            ),
           ),
         ],
       ),
