@@ -8,9 +8,9 @@ class DocumentCheckingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFCF8F5);
-    final primaryBrown = const Color(0xFF5D3F2E);
-    final lightBeige = const Color(0xFFEBE0D6); // For the eLocker Sync badge
+    final themeBg = const Color(0xFFFFF5F6);
+    final primaryBrown = const Color(0xFF7A3E48);
+    final lightBeige = const Color(0xFFFBE9EB); // For the eLocker Sync badge
     final lightPink = const Color(0xFFFDECE4); // For checking pill and icon block
 
     return Scaffold(
@@ -28,7 +28,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                     children: [
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
-                        child: const Icon(Icons.arrow_back, color: Color(0xFF212121)),
+                        child: const Icon(Icons.arrow_back, color: Color(0xFF36151C)),
                       ),
                       const SizedBox(width: 16),
                       Text(
@@ -36,7 +36,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF212121),
+                          color: Color(0xFF36151C),
                         ),
                       ),
                     ],
@@ -81,7 +81,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF757575),
+                              color: Color(0xFF7A5C61),
                               letterSpacing: 1.0,
                             ),
                           ),
@@ -90,7 +90,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF212121),
+                              color: Color(0xFF36151C),
                               letterSpacing: 0.5,
                             ),
                           ),
@@ -109,7 +109,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF5D3F2E),
+                        color: Color(0xFF7A3E48),
                       ),
                     ),
                   ),
@@ -156,7 +156,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: const Center(
-                                      child: Icon(Icons.description, color: Color(0xFF5D3F2E), size: 32),
+                                      child: Icon(Icons.description, color: Color(0xFF7A3E48), size: 32),
                                     ),
                                   ),
                                   Positioned(
@@ -173,7 +173,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                                         height: 16,
                                         child: CircularProgressIndicator(
                                           strokeWidth: 2,
-                                          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF5D3F2E)),
+                                          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF7A3E48)),
                                         ),
                                       ),
                                     ),
@@ -190,7 +190,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                                 fontSize: 24,
                                 fontFamily: 'Times New Roman',
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF212121),
+                                color: Color(0xFF36151C),
                               ),
                               textAlign: TextAlign.center,
                             ),
@@ -200,7 +200,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF7A5C61),
                               ),
                               textAlign: TextAlign.center,
                             ),
@@ -263,7 +263,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFF424242),
+                                color: Color(0xFF36151C),
                               ),
                             ),
                           ],
@@ -278,7 +278,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.all(4),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFEBE0D6),
+                              color: const Color(0xFFFBE9EB),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: const Icon(Icons.account_balance, color: Color(0xFF4E342E), size: 12),
@@ -290,7 +290,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF757575),
+                                color: Color(0xFF7A5C61),
                                 letterSpacing: 0.5,
                               ),
                             ),
@@ -356,7 +356,7 @@ class DocumentCheckingScreen extends StatelessWidget {
     bool isPending = false,
     bool isLast = false,
   }) {
-    final primaryBrown = const Color(0xFF5D3F2E);
+    final primaryBrown = const Color(0xFF7A3E48);
     final lightBeige = const Color(0xFFF3E8DF);
     final lineColor = isCompleted ? primaryBrown : lightBeige;
 
@@ -416,7 +416,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
-                  color: isPending ? const Color(0xFF616161) : const Color(0xFF212121),
+                  color: isPending ? const Color(0xFF7A5C61) : const Color(0xFF36151C),
                 ),
               ),
               const SizedBox(height: 4),
@@ -425,7 +425,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
-                  color: isPending ? const Color(0xFF757575) : const Color(0xFF424242),
+                  color: isPending ? const Color(0xFF7A5C61) : const Color(0xFF36151C),
                 ),
               ),
               if (!isLast) const SizedBox(height: 16),
@@ -440,15 +440,15 @@ class DocumentCheckingScreen extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE0E0E0))),
+        border: Border(top: BorderSide(color: Color(0xFFE5D5D8))),
       ),
       child: BottomNavigationBar(
         currentIndex: 1, // Applications tab
         onTap: (index) {},
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF6A4A3A),
-        unselectedItemColor: const Color(0xFF9E9E9E),
+        selectedItemColor: const Color(0xFF7A3E48),
+        unselectedItemColor: const Color(0xFF7A5C61),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,

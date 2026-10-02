@@ -8,8 +8,8 @@ class DigivaultSelectionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeBg = const Color(0xFFFCF8F5);
-    final primaryBrown = const Color(0xFF6A4A3A);
+    final themeBg = const Color(0xFFFFF5F6);
+    final primaryBrown = const Color(0xFF7A3E48);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -18,14 +18,14 @@ class DigivaultSelectionScreen extends StatelessWidget {
         elevation: 0,
         leading: GestureDetector(
           onTap: () => Navigator.pop(context),
-          child: const Icon(Icons.arrow_back, color: Color(0xFF212121)),
+          child: const Icon(Icons.arrow_back, color: Color(0xFF36151C)),
         ),
-        title: Text(
+        title: const Text(
           'DigiVault - Select Document',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF212121),
+            color: Color(0xFF36151C),
           ),
         ),
       ),
@@ -39,7 +39,7 @@ class DigivaultSelectionScreen extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
-                color: Color(0xFF616161),
+                color: Color(0xFF7A5C61),
               ),
             ),
             const SizedBox(height: 16),
@@ -102,7 +102,7 @@ class DigivaultSelectionScreen extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF212121),
+                      color: Color(0xFF36151C),
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -110,7 +110,7 @@ class DigivaultSelectionScreen extends StatelessWidget {
                     subtitle,
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF757575),
+                      color: Color(0xFF7A5C61),
                       fontWeight: FontWeight.w500,
                     ),
                   ),
