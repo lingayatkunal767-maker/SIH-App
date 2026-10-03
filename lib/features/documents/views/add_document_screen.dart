@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
+import 'package:sih_app/features/verification/models/digilocker_models.dart';
+import 'package:sih_app/features/verification/services/digilocker_service.dart';
+import 'package:sih_app/features/verification/widgets/digilocker_auth_sheet.dart';
 
 class AddDocumentScreen extends StatefulWidget {
   const AddDocumentScreen({super.key});
@@ -24,6 +27,22 @@ class _AddDocumentScreenState extends State<AddDocumentScreen> {
   String _selectedDocumentKey = 'docBonafide';
   String _selectedSource = 'digilocker';
   bool _isLoading = false;
+  DigiLockerValidationResult? _selectedDocValidation;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkDocumentValidation('Bonafide Student Certificate');
+  }
+
+  Future<void> _checkDocumentValidation(String docTitle) async {
+    final res = await DigiLockerService().validateDocumentStatus(docTitle);
+    if (mounted) {
+      setState(() {
+        _selectedDocValidation = res;
+      });
+    }
+  }
 
   Map<String, String> _getDocumentOptions(AppLocalizations? l10n) {
     return {
@@ -41,27 +60,32 @@ class _AddDocumentScreenState extends State<AddDocumentScreen> {
     if (_selectedSource == 'upload') {
       await _pickDocument(options);
     } else {
-      // Simulate digilocker fetch
-      setState(() {
-        _isLoading = true;
-      });
-      await Future.delayed(const Duration(seconds: 2));
-      if (mounted) {
-        await _saveDocumentToVault(
-          title: options[_selectedDocumentKey]!,
-          subtitle: 'From DigiLocker',
-        );
-        setState(() {
-          _isLoading = false;
-        });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Successfully fetched from $_selectedSource!'),
-            backgroundColor: Colors.green,
-          ),
-        );
-        Navigator.pop(context, true); // Return true to trigger reload
-      }
+      final docTitle = options[_selectedDocumentKey] ?? 'Verified Document';
+      DigiLockerAuthSheet.show(
+        context,
+        specificCategory: docTitle,
+        onVerificationComplete: (verifiedDocs) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Row(
+                  children: [
+                    const Icon(Icons.check_circle, color: Colors.white, size: 20),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text('Successfully authenticated $docTitle via DigiLocker!'),
+                    ),
+                  ],
+                ),
+                backgroundColor: const Color(0xFF2E7D32),
+                behavior: SnackBarBehavior.floating,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+            );
+            Navigator.pop(context, true); // Return true to trigger reload
+          }
+        },
+      );
     }
   }
 
@@ -87,6 +111,8 @@ class _AddDocumentScreenState extends State<AddDocumentScreen> {
             title: options[_selectedDocumentKey]!,
             subtitle: 'Uploaded: $fileName',
           );
+
+          if (!mounted) return;
 
           setState(() {
             _isLoading = false;
@@ -122,11 +148,17 @@ class _AddDocumentScreenState extends State<AddDocumentScreen> {
     List<dynamic> documents = [];
     
     if (docsJson != null) {
-      documents = jsonDecode(docsJson);
+      try {
+        final List<dynamic> decoded = jsonDecode(docsJson);
+        documents = decoded;
+      } catch (_) {}
     }
 
-    // Add new document
-    documents.add({
+    // Deduplicate: Remove previous entry with same title to prevent multiple copies
+    documents.removeWhere((item) => (item['title'] ?? '').toString().toLowerCase() == title.toLowerCase());
+
+    // Add updated document
+    documents.insert(0, {
       'title': title,
       'subtitle': subtitle,
       'status': 'Verified',
@@ -282,6 +314,8 @@ class _AddDocumentScreenState extends State<AddDocumentScreen> {
                             setState(() {
                               _selectedDocumentKey = newValue;
                             });
+                            final docTitle = options[newValue] ?? newValue;
+                            _checkDocumentValidation(docTitle);
                           }
                         },
                         items: options.entries.map<DropdownMenuItem<String>>((entry) {
@@ -293,7 +327,47 @@ class _AddDocumentScreenState extends State<AddDocumentScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 32),
+
+                  // Validation alert if document already in vault
+                  if (_selectedDocValidation != null && _selectedDocValidation!.isAlreadyFetched) ...[
+                    const SizedBox(height: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEFF6FF),
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: const Color(0xFFBFDBFE)),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Padding(
+                            padding: EdgeInsets.only(top: 2),
+                            child: Icon(Icons.info_outline, size: 16, color: Color(0xFF1D4ED8)),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'Document Already in DigiVault',
+                                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold, color: Color(0xFF1E40AF)),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  'A verified record (${_selectedDocValidation!.certificateNumber}) is already active. Fetching again will replace it with the latest record.',
+                                  style: const TextStyle(fontSize: 10.5, color: Color(0xFF2563EB)),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+
+                  const SizedBox(height: 24),
 
                   // Choose Source Section
                   const Text(
@@ -440,7 +514,7 @@ class _AddDocumentScreenState extends State<AddDocumentScreen> {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isSelected ? _brown : _textLight.withOpacity(0.5),
+                  color: isSelected ? _brown : _textLight.withValues(alpha: 0.5),
                   width: isSelected ? 6 : 2,
                 ),
               ),

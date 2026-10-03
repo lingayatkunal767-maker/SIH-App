@@ -11,6 +11,7 @@ import 'package:sih_app/features/documents/views/digivault_screen.dart';
 import 'package:sih_app/features/profile/views/notifications_screen.dart';
 import 'package:sih_app/features/payments/views/payments_screen.dart';
 import 'package:sih_app/features/jago/views/jago_screen.dart';
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
 
 class HomeScreen extends StatefulWidget {
   final int initialIndex;
@@ -62,6 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: _buildBody(l10n),
         ),
         bottomNavigationBar: _buildBottomNav(l10n),
+        floatingActionButton: _selectedIndex == 0 ? const JagoHomeFab() : null,
       ),
     );
   }

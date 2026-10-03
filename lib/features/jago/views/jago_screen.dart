@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:sih_app/l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
+import 'package:sih_app/core/providers/locale_provider.dart';
 import 'package:sih_app/features/applications/views/application_details_screen.dart';
+import 'package:sih_app/features/jago/utils/jago_localization.dart';
+import 'package:sih_app/features/jago/viewmodels/jago_viewmodel.dart';
+import 'package:sih_app/features/jago/widgets/chat_bubble.dart';
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
+import 'package:sih_app/features/jago/widgets/suggestion_chip.dart';
+import 'package:sih_app/features/jago/widgets/voice_button.dart';
 
 class JagoScreen extends StatefulWidget {
   const JagoScreen({super.key});
@@ -17,49 +24,213 @@ class _JagoScreenState extends State<JagoScreen> {
   static const Color _softPeach = Color(0xFFF5EBE4);
   static const Color _textDark = Color(0xFF1E1E1E);
   static const Color _textLight = Color(0xFF757575);
-  static const Color _accentOrange = Color(0xFFE65100);
 
+  late final JagoViewModel _viewModel;
   final TextEditingController _msgController = TextEditingController();
-  
-  // To keep track of language state if needed
-  String _currentLang = 'EN';
+  final ScrollController _scrollController = ScrollController();
+  final FocusNode _inputFocusNode = FocusNode();
+  String? _lastLocaleCode;
+
+  @override
+  void initState() {
+    super.initState();
+    // Hide floating button while JAGO screen is actively opened
+    GlobalJagoFab.isVisible.value = false;
+
+    _viewModel = JagoViewModel();
+    _viewModel.addListener(_onViewModelUpdate);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    try {
+      final appLocaleCode =
+          context.watch<LocaleProvider>().locale?.languageCode ?? 'en';
+      final upper = appLocaleCode.toUpperCase();
+      if (_lastLocaleCode != upper) {
+        _lastLocaleCode = upper;
+        _viewModel.setLanguage(upper);
+      }
+    } catch (_) {}
+  }
+
+  void _onViewModelUpdate() {
+    setState(() {});
+    _scrollToBottom();
+  }
+
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
 
   @override
   void dispose() {
+    // Show floating button again when exiting JAGO screen
+    GlobalJagoFab.isVisible.value = true;
+
+    _viewModel.removeListener(_onViewModelUpdate);
     _msgController.dispose();
+    _scrollController.dispose();
+    _inputFocusNode.dispose();
     super.dispose();
+  }
+
+  void _handleSend([String? presetText]) {
+    final query = presetText ?? _msgController.text;
+    if (query.trim().isEmpty) return;
+
+    _msgController.clear();
+    _viewModel.sendMessage(
+      query,
+      onReviewIncome: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const ApplicationDetailsScreen(),
+          ),
+        );
+      },
+    );
+  }
+
+  void _handleVoiceInput() async {
+    final lang = _viewModel.currentLanguage;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(JagoStrings.get('listeningPrompt', lang)),
+        duration: const Duration(seconds: 2),
+        backgroundColor: _brown,
+      ),
+    );
+
+    final speechText = await _viewModel.voiceService.listenForQuery();
+    if (speechText != null && speechText.isNotEmpty && mounted) {
+      _handleSend(speechText);
+    }
+  }
+
+  void _showLanguageSelector() {
+    final lang = _viewModel.currentLanguage;
+
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        final languages = [
+          {'code': 'EN', 'name': 'English'},
+          {'code': 'HI', 'name': 'हिंदी (Hindi)'},
+          {'code': 'MR', 'name': 'मराठी (Marathi)'},
+          {'code': 'TE', 'name': 'తెలుగు (Telugu)'},
+          {'code': 'TA', 'name': 'தமிழ் (Tamil)'},
+        ];
+
+        return Container(
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                JagoStrings.get('selectLang', lang),
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: _darkBrown,
+                ),
+              ),
+              const SizedBox(height: 12),
+              ...languages.map((l) {
+                final isSelected = _viewModel.currentLanguage == l['code'];
+                return ListTile(
+                  title: Text(
+                    l['name']!,
+                    style: TextStyle(
+                      fontWeight:
+                          isSelected ? FontWeight.bold : FontWeight.normal,
+                      color: isSelected ? _brown : _textDark,
+                    ),
+                  ),
+                  trailing: isSelected
+                      ? const Icon(Icons.check, color: _brown)
+                      : null,
+                  onTap: () {
+                    final code = l['code']!;
+                    _viewModel.setLanguage(code);
+                    try {
+                      Provider.of<LocaleProvider>(context, listen: false)
+                          .setLocale(Locale(code.toLowerCase()));
+                    } catch (_) {}
+                    Navigator.pop(context);
+                  },
+                );
+              }),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    
+    final lang = _viewModel.currentLanguage;
+
     return Scaffold(
       backgroundColor: _bgColor,
-      appBar: _buildAppBar(),
+      appBar: _buildAppBar(lang),
       body: Column(
         children: [
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+              controller: _scrollController,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               children: [
-                _buildWelcomeHeader(l10n),
+                _buildWelcomeHeader(lang),
                 const SizedBox(height: 16),
-                _buildActionChips(l10n),
+                _buildQuickActionChips(lang),
                 const SizedBox(height: 24),
-                _buildUserMessage(l10n),
-                const SizedBox(height: 24),
-                _buildBotResponse(l10n),
+
+                // Dynamic messages
+                ..._viewModel.messages.map((msg) {
+                  return ChatBubble(
+                    message: msg,
+                    languageCode: lang,
+                    onChipTap: (chip) => _handleSend(chip),
+                    onListenTap: () {
+                      _viewModel.voiceService.speakText(msg.text);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(JagoStrings.get('audioPlaying', lang)),
+                          duration: const Duration(seconds: 2),
+                          backgroundColor: _brown,
+                        ),
+                      );
+                    },
+                  );
+                }),
+
+                // Typing indicator
+                if (_viewModel.isTyping) _buildTypingIndicator(lang),
               ],
             ),
           ),
-          _buildBottomInputArea(l10n),
+          _buildBottomInputArea(lang),
         ],
       ),
     );
   }
 
-  PreferredSizeWidget _buildAppBar() {
+  PreferredSizeWidget _buildAppBar(String lang) {
     return AppBar(
       backgroundColor: _bgColor,
       elevation: 0,
@@ -70,9 +241,9 @@ class _JagoScreenState extends State<JagoScreen> {
       centerTitle: true,
       title: Column(
         children: [
-          const Text(
-            'JAGO',
-            style: TextStyle(
+          Text(
+            JagoStrings.get('title', lang),
+            style: const TextStyle(
               color: _darkBrown,
               fontSize: 18,
               fontWeight: FontWeight.w900,
@@ -80,17 +251,24 @@ class _JagoScreenState extends State<JagoScreen> {
             ),
           ),
           Text(
-            'MINISTRY OF TRIBAL AFFAIRS',
-            style: TextStyle(
+            JagoStrings.get('subtitle', lang),
+            style: const TextStyle(
               color: _textLight,
               fontSize: 10,
               fontWeight: FontWeight.bold,
               letterSpacing: 0.5,
             ),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
           ),
         ],
       ),
       actions: [
+        IconButton(
+          icon: const Icon(Icons.refresh, color: _textDark, size: 20),
+          tooltip: JagoStrings.get('resetConversation', lang),
+          onPressed: () => _viewModel.clearConversation(),
+        ),
         Padding(
           padding: const EdgeInsets.only(right: 16.0),
           child: Center(
@@ -118,7 +296,7 @@ class _JagoScreenState extends State<JagoScreen> {
     );
   }
 
-  Widget _buildWelcomeHeader(AppLocalizations? l10n) {
+  Widget _buildWelcomeHeader(String lang) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -133,63 +311,75 @@ class _JagoScreenState extends State<JagoScreen> {
             child: Icon(Icons.smart_toy, color: Colors.white, size: 28),
           ),
         ),
-        const SizedBox(width: 16),
+        const SizedBox(width: 14),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  RichText(
-                    text: TextSpan(
-                      text: "Hi, I'm JAGO. ",
-                      style: const TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w900,
-                        color: _textDark,
-                        fontFamily: 'serif',
-                      ),
-                      children: [
-                        TextSpan(
-                          text: '•',
-                          style: TextStyle(color: _brown.withOpacity(0.5)),
+                  Expanded(
+                    child: RichText(
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      text: TextSpan(
+                        text: "${JagoStrings.get('welcomeHi', lang)} ",
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w900,
+                          color: _textDark,
                         ),
-                      ],
+                        children: [
+                          TextSpan(
+                            text: '•',
+                            style: TextStyle(
+                                color: _brown.withValues(alpha: 0.5)),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: _softPeach,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.translate, size: 14, color: _brown),
-                        const SizedBox(width: 4),
-                        Text(
-                          '$_currentLang',
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            color: _brown,
+                  const SizedBox(width: 8),
+                  InkWell(
+                    onTap: _showLanguageSelector,
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: _softPeach,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.translate, size: 14, color: _brown),
+                          const SizedBox(width: 4),
+                          Text(
+                            _viewModel.currentLanguage,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: _brown,
+                            ),
                           ),
-                        ),
-                        const Icon(Icons.keyboard_arrow_down, size: 14, color: _brown),
-                      ],
+                          const Icon(Icons.keyboard_arrow_down,
+                              size: 14, color: _brown),
+                        ],
+                      ),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 4),
               Text(
-                'How can I help you?',
+                JagoStrings.get('welcomeQuestion', lang),
                 style: const TextStyle(
-                  fontSize: 15,
+                  fontSize: 13.5,
                   color: _textDark,
                 ),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 2,
               ),
             ],
           ),
@@ -198,356 +388,134 @@ class _JagoScreenState extends State<JagoScreen> {
     );
   }
 
-  Widget _buildActionChips(AppLocalizations? l10n) {
+  Widget _buildQuickActionChips(String lang) {
     final actions = [
-      {'icon': Icons.verified_user_outlined, 'label': l10n?.checkEligibility ?? 'Check Scholarship Eligibility'},
-      {'icon': Icons.assignment_outlined, 'label': l10n?.checkScholarshipStatus ?? 'Check Application Status'},
-      {'icon': Icons.folder_open_outlined, 'label': 'Documents Required'},
-      {'icon': Icons.payments_outlined, 'label': 'Payment / DBT Status'},
+      {
+        'icon': Icons.verified_user_outlined,
+        'label': JagoStrings.get('checkEligibility', lang),
+      },
+      {
+        'icon': Icons.assignment_outlined,
+        'label': JagoStrings.get('checkStatus', lang),
+      },
+      {
+        'icon': Icons.folder_open_outlined,
+        'label': JagoStrings.get('documentsRequired', lang),
+      },
+      {
+        'icon': Icons.payments_outlined,
+        'label': JagoStrings.get('dbtStatus', lang),
+      },
     ];
 
     return Wrap(
       spacing: 8,
       runSpacing: 8,
       children: actions.map((a) {
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: _cardBg,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: const Color(0xFFEDE0D6)),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(a['icon'] as IconData, size: 14, color: _brown),
-              const SizedBox(width: 6),
-              Text(
-                a['label'] as String,
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: _textDark,
-                ),
-              ),
-            ],
-          ),
+        return JagoSuggestionChip(
+          icon: a['icon'] as IconData,
+          label: a['label'] as String,
+          onTap: () => _handleSend(a['label'] as String),
         );
       }).toList(),
     );
   }
 
-  Widget _buildUserMessage(AppLocalizations? l10n) {
-    return Align(
-      alignment: Alignment.centerRight,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.end,
+  Widget _buildTypingIndicator(String lang) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16.0),
+      child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(16),
+            width: 24,
+            height: 24,
             decoration: const BoxDecoration(
               color: _brown,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(16),
-                bottomLeft: Radius.circular(16),
-                bottomRight: Radius.circular(16),
-                topRight: Radius.circular(4),
-              ),
+              shape: BoxShape.circle,
             ),
-            child: const Text(
-              'What is the status of my Post-\nMatric Scholarship application?',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.white,
-                height: 1.4,
-              ),
+            child: const Center(
+              child: Icon(Icons.smart_toy, color: Colors.white, size: 14),
             ),
           ),
-          const SizedBox(height: 6),
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text(
-                '10:24 AM',
-                style: TextStyle(fontSize: 10, color: _textLight, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(width: 4),
-              const Icon(Icons.done_all, size: 12, color: _brown),
-            ],
+          const SizedBox(width: 8),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: _cardBg,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    valueColor: AlwaysStoppedAnimation<Color>(_brown),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  JagoStrings.get('analyzing', lang),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: _textLight,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildBotResponse(AppLocalizations? l10n) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Container(
-              width: 24,
-              height: 24,
-              decoration: const BoxDecoration(
-                color: _brown,
-                shape: BoxShape.circle,
-              ),
-              child: const Center(
-                child: Icon(Icons.smart_toy, color: Colors.white, size: 14),
-              ),
-            ),
-            const SizedBox(width: 8),
-            const Text(
-              'JAGO • MoTA Assistant',
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: _textLight),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: _cardBg,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(4),
-              bottomLeft: Radius.circular(16),
-              bottomRight: Radius.circular(16),
-              topRight: Radius.circular(16),
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.02),
-                blurRadius: 10,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              RichText(
-                text: TextSpan(
-                  style: const TextStyle(fontSize: 14, color: _textDark, height: 1.5),
-                  children: [
-                    const TextSpan(text: 'Your '),
-                    TextSpan(
-                      text: l10n?.postMatricScholarship ?? 'Post-Matric Scholarship',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    const TextSpan(text: ' (AY\n2024–25) is currently\n'),
-                    WidgetSpan(
-                      alignment: PlaceholderAlignment.middle,
-                      child: Container(
-                        margin: const EdgeInsets.only(right: 6, bottom: 2, top: 4),
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFFF3E0),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          l10n?.underVerification ?? 'UNDER VERIFICATION',
-                          style: const TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                            color: _brown,
-                            letterSpacing: 0.5,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const TextSpan(text: 'by the District\nTribal Welfare Officer.'),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-              
-              // Internal Card for status
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: _softPeach,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Column(
-                  children: [
-                    _buildStatusRow(
-                      icon: Icons.badge_outlined,
-                      title: l10n?.stCertificate ?? 'ST\nCertificate',
-                      statusWidget: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: _cardBg,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.check_circle_outline, size: 12, color: _textDark),
-                            const SizedBox(width: 4),
-                            const Text(
-                              'Verified via\nDigiVault',
-                              style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _textDark),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 8.0),
-                      child: Divider(height: 1, color: Color(0xFFEDE0D6)),
-                    ),
-                    _buildStatusRow(
-                      icon: Icons.warning_amber_rounded,
-                      iconColor: _accentOrange,
-                      title: l10n?.incomeCertificate ?? 'Income Certificate',
-                      subtitle: 'Action needed — Update for FY 24-25',
-                      subtitleColor: _accentOrange,
-                    ),
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 8.0),
-                      child: Divider(height: 1, color: Color(0xFFEDE0D6)),
-                    ),
-                    _buildStatusRow(
-                      icon: Icons.account_balance_outlined,
-                      title: 'DBT Status',
-                      statusWidget: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: _cardBg,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.check_circle_outline, size: 12, color: _textDark),
-                            const SizedBox(width: 4),
-                            Text(
-                              l10n?.aadhaarSeeded ?? 'Aadhaar Seeded',
-                              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _textDark),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 12),
-              
-              // Review Button
-              GestureDetector(
-                onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const ApplicationDetailsScreen()));
-                },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE8DCD1), // slightly darker peach for button
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.upload_file_outlined, size: 16, color: _brown),
-                      const SizedBox(width: 8),
-                      const Text(
-                        'Review Income Certificate',
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: _brown),
-                      ),
-                      const SizedBox(width: 4),
-                      const Icon(Icons.arrow_forward, size: 16, color: _brown),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 6),
-        Row(
-          children: [
-            const Text(
-              '10:25 AM',
-              style: TextStyle(fontSize: 10, color: _textLight, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(width: 12),
-            const Icon(Icons.volume_up_outlined, size: 12, color: _brown),
-            const SizedBox(width: 4),
-            const Text(
-              'Listen',
-              style: TextStyle(fontSize: 10, color: _brown, fontWeight: FontWeight.bold),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  Widget _buildStatusRow({
-    required IconData icon,
-    Color? iconColor,
-    required String title,
-    String? subtitle,
-    Color? subtitleColor,
-    Widget? statusWidget,
-  }) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Icon(icon, size: 18, color: iconColor ?? _textDark),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: _textDark),
-              ),
-              if (subtitle != null) ...[
-                const SizedBox(height: 2),
-                Text(
-                  subtitle,
-                  style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: subtitleColor ?? _textLight),
-                ),
-              ]
-            ],
-          ),
-        ),
-        if (statusWidget != null) statusWidget,
-      ],
-    );
-  }
-
-  Widget _buildBottomInputArea(AppLocalizations? l10n) {
+  Widget _buildBottomInputArea(String lang) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
       decoration: const BoxDecoration(
         color: _cardBg,
+        boxShadow: [
+          BoxShadow(
+            color: Color(0x0A000000),
+            offset: Offset(0, -2),
+            blurRadius: 10,
+          ),
+        ],
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  const Icon(Icons.verified_outlined, size: 12, color: _textDark),
-                  const SizedBox(width: 4),
-                  const Text(
-                    'Official MoTA Guidance Desk',
-                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _textDark),
+              const Icon(Icons.verified_outlined, size: 12, color: _textDark),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Text(
+                  JagoStrings.get('guidanceDesk', lang),
+                  style: const TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: _textDark,
                   ),
-                ],
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                ),
               ),
-              const Text(
-                'Lang: EN / हिंदी / मराठी',
-                style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: _textDark),
+              const SizedBox(width: 8),
+              Text(
+                'Lang: ${_viewModel.currentLanguage}',
+                style: const TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
+                  color: _textDark,
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Row(
             children: [
               Expanded(
@@ -560,15 +528,20 @@ class _JagoScreenState extends State<JagoScreen> {
                   ),
                   child: Row(
                     children: [
-                      const SizedBox(width: 12),
-                      const Icon(Icons.mic_none, color: _brown),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 6),
+                      JagoVoiceButton(
+                        isListening: _viewModel.voiceService.isListening,
+                        onTap: _handleVoiceInput,
+                      ),
                       Expanded(
                         child: TextField(
                           controller: _msgController,
+                          focusNode: _inputFocusNode,
+                          onSubmitted: (_) => _handleSend(),
                           decoration: InputDecoration(
-                            hintText: 'Ask JAGO...',
-                            hintStyle: TextStyle(color: _textLight, fontSize: 14),
+                            hintText: JagoStrings.get('inputHint', lang),
+                            hintStyle: const TextStyle(
+                                color: _textLight, fontSize: 13),
                             border: InputBorder.none,
                           ),
                         ),
@@ -577,7 +550,7 @@ class _JagoScreenState extends State<JagoScreen> {
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               Container(
                 width: 48,
                 height: 48,
@@ -586,11 +559,9 @@ class _JagoScreenState extends State<JagoScreen> {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: IconButton(
-                  icon: const Icon(Icons.send_rounded, color: Colors.white, size: 20),
-                  onPressed: () {
-                    // Send message action
-                    _msgController.clear();
-                  },
+                  icon: const Icon(Icons.send_rounded,
+                      color: Colors.white, size: 20),
+                  onPressed: () => _handleSend(),
                 ),
               ),
             ],
@@ -600,5 +571,3 @@ class _JagoScreenState extends State<JagoScreen> {
     );
   }
 }
-
-

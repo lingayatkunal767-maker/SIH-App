@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'language_selection_screen.dart';
 
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -9,6 +11,18 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  @override
+  void initState() {
+    super.initState();
+    GlobalJagoFab.isVisible.value = false;
+  }
+
+  @override
+  void dispose() {
+    GlobalJagoFab.isVisible.value = true;
+    super.dispose();
+  }
+
   void _onContinue() {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (context) => const LanguageSelectionScreen()),

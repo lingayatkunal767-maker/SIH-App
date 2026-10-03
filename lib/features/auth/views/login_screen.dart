@@ -63,7 +63,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Icon(Icons.account_balance, color: Colors.white.withOpacity(0.9), size: 14),
                         const SizedBox(width: 8),
                         Text(
-                          'MOTA · DHRITI PORTAL',
+                          l10n?.dhritiMota ?? 'MOTA · DHRITI PORTAL',
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
@@ -104,7 +104,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   
                   // Sub Header MOTA DHRITI PORTAL
                   Text(
-                    'MOTA · DHRITI PORTAL',
+                    l10n?.dhritiMota ?? 'MOTA · DHRITI PORTAL',
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
@@ -168,13 +168,13 @@ class _LoginScreenState extends State<LoginScreen> {
                               l10n?.mobileNumber ?? 'MOBILE NUMBER',
                               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF4A4A4A)),
                             ),
-                            const Row(
+                            Row(
                               children: [
-                                Icon(Icons.check_circle_outline, size: 14, color: Color(0xFF8C4A57)),
-                                SizedBox(width: 4),
+                                const Icon(Icons.check_circle_outline, size: 14, color: Color(0xFF8C4A57)),
+                                const SizedBox(width: 4),
                                 Text(
-                                  'OTP Login',
-                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF8C4A57)),
+                                  l10n?.otpLoginPill ?? 'OTP Login',
+                                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF8C4A57)),
                                 ),
                               ],
                             ),
@@ -226,7 +226,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ],
                                   style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Color(0xFF36151C)),
                                   decoration: InputDecoration(
-                                    hintText: 'Enter 10-digit number',
+                                    hintText: l10n?.enterTenDigitHint ?? 'Enter 10-digit number',
                                     hintStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w400, color: Color(0xFF9E9E9E)),
                                     border: InputBorder.none,
                                   ),
@@ -277,7 +277,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               elevation: 0,
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                             ),
-                            child: const Text('Get OTP', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                            child: Text(l10n?.getOtpButton ?? 'Get OTP', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
                           ),
                         ),
                       ],
@@ -354,14 +354,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       color: const Color(0xFFFBE9EB),
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.lock_outline, size: 12, color: Color(0xFF7A3E48)),
-                        SizedBox(width: 6),
+                        const Icon(Icons.lock_outline, size: 12, color: Color(0xFF7A3E48)),
+                        const SizedBox(width: 6),
                         Text(
-                          'Protected by NSP & DigiLocker Security',
-                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF7A3E48)),
+                          l10n?.protectedNspDigiLocker ?? 'Protected by NSP & DigiLocker Security',
+                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF7A3E48)),
                         ),
                       ],
                     ),

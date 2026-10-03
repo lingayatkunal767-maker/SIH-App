@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -6,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/home/views/home_screen.dart';
 import 'package:sih_app/features/profile/views/create_profile_screen.dart';
+import 'package:sih_app/features/verification/widgets/digilocker_auth_sheet.dart';
 
 class UploadedDoc {
   final String title;
@@ -87,6 +87,36 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
   }
 
   Future<void> _pickDocument(bool isDigilocker) async {
+    final l10n = AppLocalizations.of(context);
+    final options = _getDocumentOptions(l10n);
+    final docName = options[_selectedDocumentKey] ?? 'Document';
+
+    if (isDigilocker) {
+      DigiLockerAuthSheet.show(
+        context,
+        specificCategory: docName,
+        onVerificationComplete: (verifiedDocs) {
+          if (mounted) {
+            setState(() {
+              _uploadedDocs.add(UploadedDoc(
+                title: docName,
+                source: l10n?.digilockerPreferred ?? 'DigiLocker',
+                status: 'Verified',
+                path: 'digilocker://$docName',
+              ));
+            });
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('$docName authenticated via DigiLocker!'),
+                backgroundColor: const Color(0xFF2E7D32),
+              ),
+            );
+          }
+        },
+      );
+      return;
+    }
+
     try {
       final picker = ImagePicker();
       final XFile? image = await picker.pickImage(source: ImageSource.gallery);
@@ -100,14 +130,10 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
         await Future.delayed(const Duration(seconds: 1));
         
         if (mounted) {
-          final l10n = AppLocalizations.of(context);
-          final options = _getDocumentOptions(l10n);
-          final docName = options[_selectedDocumentKey]!;
-          
           setState(() {
             _uploadedDocs.add(UploadedDoc(
               title: docName,
-              source: isDigilocker ? (l10n?.digilockerPreferred ?? 'DigiLocker') : (l10n?.mobileDrivePreferred ?? 'Mobile Drive'),
+              source: l10n?.mobileDrivePreferred ?? 'Mobile Drive',
               status: l10n?.readyLabel ?? 'Ready',
               path: image.path,
             ));
