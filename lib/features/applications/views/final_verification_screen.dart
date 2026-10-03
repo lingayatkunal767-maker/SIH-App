@@ -15,8 +15,8 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFCF8F5);
-    final primaryBrown = const Color(0xFF6A4A3A);
+    final themeBg = const Color(0xFFFFF5F6);
+    final primaryBrown = const Color(0xFF7A3E48);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -33,7 +33,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                     children: [
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
-                        child: const Icon(Icons.arrow_back, color: Color(0xFF212121)),
+                        child: const Icon(Icons.arrow_back, color: Color(0xFF36151C)),
                       ),
                       const SizedBox(width: 16),
                       Text(
@@ -41,7 +41,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF212121),
+                          color: Color(0xFF36151C),
                         ),
                       ),
                     ],
@@ -83,7 +83,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                           fontSize: 26,
                           fontFamily: 'Times New Roman', // Or any serif font
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF212121),
+                          color: Color(0xFF36151C),
                           letterSpacing: -0.5,
                         ),
                       ),
@@ -93,7 +93,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF757575),
+                          color: Color(0xFF7A5C61),
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -137,7 +137,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                                             style: const TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.w700,
-                                              color: Color(0xFF212121),
+                                              color: Color(0xFF36151C),
                                             ),
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
@@ -217,7 +217,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(4),
                               ),
-                              side: const BorderSide(color: Color(0xFFE0E0E0), width: 1.5),
+                              side: const BorderSide(color: Color(0xFFE5D5D8), width: 1.5),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -226,7 +226,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                               l10n?.confirmationText ?? 'I confirm that the information provided is correct and matches all official tribal records.',
                               style: const TextStyle(
                                 fontSize: 13,
-                                color: Color(0xFF212121),
+                                color: Color(0xFF36151C),
                                 height: 1.4,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -283,14 +283,14 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.lock_outline, size: 14, color: Color(0xFF757575)),
+                          const Icon(Icons.lock_outline, size: 14, color: Color(0xFF7A5C61)),
                           const SizedBox(width: 6),
                           Text(
                             l10n?.dbtEnabledUnderPfms ?? 'Direct Benefit Transfer (DBT) enabled under PFMS',
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w500,
-                              color: Color(0xFF757575),
+                              color: Color(0xFF7A5C61),
                             ),
                           ),
                         ],
@@ -332,7 +332,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
               color: const Color(0xFFF3E8DF),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(icon, color: const Color(0xFF6A4A3A), size: 20),
+            child: Icon(icon, color: const Color(0xFF7A3E48), size: 20),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -344,7 +344,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF212121),
+                    color: Color(0xFF36151C),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -352,7 +352,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                   subtitle,
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Color(0xFF757575),
+                    color: Color(0xFF7A5C61),
                     fontWeight: FontWeight.w500,
                   ),
                   maxLines: 1,
@@ -393,15 +393,15 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE0E0E0))),
+        border: Border(top: BorderSide(color: Color(0xFFE5D5D8))),
       ),
       child: BottomNavigationBar(
         currentIndex: 1, // Applications tab
         onTap: (index) {},
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF6D4C41),
-        unselectedItemColor: const Color(0xFF9E9E9E),
+        selectedItemColor: const Color(0xFF7A3E48),
+        unselectedItemColor: const Color(0xFF7A5C61),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,

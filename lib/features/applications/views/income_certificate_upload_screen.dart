@@ -65,8 +65,8 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFCF8F5);
-    final primaryBrown = const Color(0xFF5D3F2E);
+    final themeBg = const Color(0xFFFFF5F6);
+    final primaryBrown = const Color(0xFF7A3E48);
     final lightBeige = const Color(0xFFF3E8DF);
     final greenColor = const Color(0xFF2E8B57);
 
@@ -87,7 +87,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                     children: [
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
-                        child: const Icon(Icons.arrow_back, color: Color(0xFF212121)),
+                        child: const Icon(Icons.arrow_back, color: Color(0xFF36151C)),
                       ),
                       const SizedBox(width: 16),
                       Text(
@@ -95,7 +95,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF212121),
+                          color: Color(0xFF36151C),
                         ),
                       ),
                     ],
@@ -139,7 +139,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                         style: const TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF757575),
+                          color: Color(0xFF7A5C61),
                           letterSpacing: 1.0,
                         ),
                       ),
@@ -150,7 +150,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                           fontSize: 28,
                           fontFamily: 'Times New Roman',
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF212121),
+                          color: Color(0xFF36151C),
                           letterSpacing: -0.5,
                         ),
                       ),
@@ -160,7 +160,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w400,
-                          color: Color(0xFF616161),
+                          color: Color(0xFF7A5C61),
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -171,7 +171,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF757575),
+                          color: Color(0xFF7A5C61),
                           letterSpacing: 1.0,
                         ),
                       ),
@@ -215,7 +215,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF757575),
+                                color: Color(0xFF7A5C61),
                                 letterSpacing: 1.0,
                               ),
                             ),
@@ -244,7 +244,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: const Color(0xFFE0E0E0)),
+                            border: Border.all(color: const Color(0xFFE5D5D8)),
                           ),
                           child: Row(
                             children: [
@@ -266,7 +266,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                                       style: const TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w700,
-                                        color: Color(0xFF212121),
+                                        color: Color(0xFF36151C),
                                       ),
                                     ),
                                     const SizedBox(height: 2),
@@ -278,11 +278,11 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                                           style: const TextStyle(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w600,
-                                            color: Color(0xFF757575),
+                                            color: Color(0xFF7A5C61),
                                           ),
                                         ),
                                         const SizedBox(width: 4),
-                                        const Text('•', style: TextStyle(color: Color(0xFF757575))),
+                                        const Text('•', style: TextStyle(color: Color(0xFF7A5C61))),
                                         const SizedBox(width: 4),
                                         Text(
                                           _documentSource == 'digivault'
@@ -382,7 +382,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF757575),
+                            color: Color(0xFF7A5C61),
                             height: 1.4,
                           ),
                           textAlign: TextAlign.center,
@@ -426,7 +426,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: const Color(0xFFE0E0E0)),
+          border: Border.all(color: const Color(0xFFE5D5D8)),
         ),
         child: Row(
           children: [
@@ -448,7 +448,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF212121),
+                      color: Color(0xFF36151C),
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -457,7 +457,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF757575),
+                      color: Color(0xFF7A5C61),
                     ),
                   ),
                 ],
@@ -487,7 +487,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
           color: isSelected ? const Color(0xFFFBF6F3) : Colors.white,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: isSelected ? primaryBrown : const Color(0xFFE0E0E0),
+            color: isSelected ? primaryBrown : const Color(0xFFE5D5D8),
             width: isSelected ? 1.5 : 1.0,
           ),
         ),
@@ -515,7 +515,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF212121),
+                            color: Color(0xFF36151C),
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -524,7 +524,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
-                            color: Color(0xFF757575),
+                            color: Color(0xFF7A5C61),
                           ),
                         ),
                       ],
@@ -562,7 +562,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                             style: const TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF212121),
+                              color: Color(0xFF36151C),
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -611,15 +611,15 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE0E0E0))),
+        border: Border(top: BorderSide(color: Color(0xFFE5D5D8))),
       ),
       child: BottomNavigationBar(
         currentIndex: 1, // Applications tab
         onTap: (index) {},
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF6A4A3A),
-        unselectedItemColor: const Color(0xFF9E9E9E),
+        selectedItemColor: const Color(0xFF7A3E48),
+        unselectedItemColor: const Color(0xFF7A5C61),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,

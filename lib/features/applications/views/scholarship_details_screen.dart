@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/applications/views/scholar_information_screen.dart';
+import 'package:sih_app/features/jago/views/jago_screen.dart';
 
 class ScholarshipDetailsScreen extends StatelessWidget {
   const ScholarshipDetailsScreen({super.key});
@@ -8,345 +9,452 @@ class ScholarshipDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFCF8F5);
-    final primaryBrown = const Color(0xFF6A4A3A);
+    final themeBg = const Color(0xFFFFF5F6);
+    final primaryRed = const Color(0xFF7A3E48);
+    final textDark = const Color(0xFF36151C);
+    final textMid = const Color(0xFF7A5C61);
+    final softPink = const Color(0xFFFBE9EB);
+    final borderColor = const Color(0xFFE5D5D8);
 
     return Scaffold(
       backgroundColor: themeBg,
       body: SafeArea(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header Section
+            // Top Bar
             Padding(
-              padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 16.0, bottom: 16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  InkWell(
-                    onTap: () => Navigator.of(context).pop(),
-                    child: const Padding(
-                      padding: EdgeInsets.only(bottom: 16.0),
-                      child: Icon(Icons.arrow_back, color: Color(0xFF424242)),
-                    ),
+                  Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () => Navigator.of(context).pop(),
+                        child: Icon(Icons.arrow_back, color: textDark),
+                      ),
+                      const SizedBox(width: 12),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'DHRITI PORTAL',
+                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: textMid, letterSpacing: 0.5),
+                          ),
+                          Text(
+                            l10n?.scholarshipDetails ?? 'Scholarship Details',
+                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: textDark),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
-                  Text(
-                    l10n?.mota ?? 'MINISTRY OF TRIBAL AFFAIRS',
-                    style: const TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.5,
-                      color: Color(0xFF757575),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n?.postMatricScholarship ?? 'Post-Matric Scholarship',
-                    style: const TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w900,
-                      color: Color(0xFF212121),
-                      fontFamily: 'serif',
-                    ),
-                  ),
-                  const SizedBox(height: 12),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    width: 36,
+                    height: 36,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEBE0D6),
-                      borderRadius: BorderRadius.circular(16),
+                      color: softPink,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: borderColor),
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: primaryBrown,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          l10n?.potentiallyEligible ?? 'Potentially Eligible',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: primaryBrown,
-                          ),
-                        ),
-                      ],
+                    child: Center(
+                      child: Icon(Icons.account_balance, color: primaryRed, size: 20),
                     ),
                   ),
                 ],
               ),
             ),
 
-            // Content Section
+            // Scrollable Content
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 8),
+                    // Pill
                     Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(20),
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: softPink,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 6,
+                            height: 6,
+                            decoration: const BoxDecoration(color: Color(0xFF2E7D32), shape: BoxShape.circle),
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            l10n?.potentiallyEligible ?? 'Potentially Eligible',
+                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: textDark),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+
+                    // Title
+                    Text(
+                      l10n?.postMatricScholarship ?? 'Post-Matric Scholarship',
+                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, fontFamily: 'serif', color: textDark),
+                    ),
+                    const SizedBox(height: 4),
+
+                    // Subtitle
+                    Text(
+                      '${l10n?.mota ?? "Ministry of Tribal Affairs"} • Scheme Code: MTA-PMS-2024',
+                      style: TextStyle(fontSize: 12, color: textMid),
+                    ),
+                    const SizedBox(height: 16),
+
+                    // Civic Verification Card
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: softPink,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.verified_outlined, color: primaryRed, size: 28),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'CIVIC VERIFICATION',
+                                  style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: textMid, letterSpacing: 0.5),
+                                ),
+                                Text(
+                                  'Direct Benefit Transfer (DBT)',
+                                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: textDark),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            color: const Color(0xFFFFD4D9),
+                            child: Text(
+                              '100% Gov\nFunded',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: textDark),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+
+                    // Section: Eligibility Requirements
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          'Eligibility Requirements',
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: textDark),
+                        ),
+                        Text(
+                          '6 Criteria',
+                          style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: textMid),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+
+                    Container(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(16),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.02),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
-                          )
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: borderColor),
+                      ),
+                      child: Column(
+                        children: [
+                          _buildEligibilityItem(Icons.badge_outlined, l10n?.stStatus ?? 'ST Status', 'Must belong to a notified Scheduled Tribe community.', primaryRed, softPink, textDark, textMid),
+                          _buildEligibilityItem(Icons.school_outlined, l10n?.education ?? 'Education', 'Must have passed Matriculation / Higher Secondary or higher and be enrolled in a recognized post-matric course.', primaryRed, softPink, textDark, textMid),
+                          _buildEligibilityItem(Icons.account_balance_outlined, l10n?.institution ?? 'Institution', 'Must be currently enrolled in an AISHE or state-recognized institution.', primaryRed, softPink, textDark, textMid),
+                          _buildEligibilityItem(Icons.payments_outlined, l10n?.familyIncome ?? 'Family Income', 'Family income from all combined sources must not exceed prescribed caps.', primaryRed, softPink, textDark, textMid),
+                          _buildEligibilityItem(Icons.gpp_good_outlined, 'Single Scholarship Rule', 'Applicant must not hold another concurrent state or central government scholarship.', primaryRed, softPink, textDark, textMid),
+                          _buildEligibilityItem(Icons.account_balance_wallet_outlined, 'Aadhaar Seeded Account', 'Must have an active scheduled-bank account linked to Aadhaar for DBT disbursals.', primaryRed, softPink, textDark, textMid),
                         ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+
+                    // Section: Income Requirement
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: softPink,
+                        borderRadius: BorderRadius.circular(12),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            l10n?.keyEligibility ?? 'Key Eligibility',
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                              color: Color(0xFF212121),
+                            'INCOME REQUIREMENT',
+                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: textMid, letterSpacing: 0.5),
+                          ),
+                          const SizedBox(height: 4),
+                          RichText(
+                            text: TextSpan(
+                              text: 'Up to ₹2.50 Lakh',
+                              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: textDark),
+                              children: [
+                                TextSpan(
+                                  text: ' / annum',
+                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.normal, color: textMid),
+                                ),
+                              ],
                             ),
                           ),
-                          const SizedBox(height: 24),
-                          
-                          _buildEligibilityRow(
-                            label: l10n?.education ?? 'Education',
-                            value: l10n?.postMatricHigherEd ?? 'Post-Matric / Higher Education',
-                            isValid: true,
+                          const SizedBox(height: 4),
+                          Text(
+                            'Computed across all gross family earnings for the previous fiscal cycle.',
+                            style: TextStyle(fontSize: 12, color: textMid),
                           ),
-                          _buildDivider(),
-                          
-                          _buildEligibilityRow(
-                            label: l10n?.familyIncome ?? 'Family Income',
-                            value: l10n?.withinRequiredLimit ?? 'Within required limit',
-                            isValid: true,
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+
+                    // Section: Education Requirement
+                    Text(
+                      'Education Requirement',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: textDark),
+                    ),
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: borderColor),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(color: softPink, shape: BoxShape.circle),
+                            child: Icon(Icons.receipt_long_outlined, color: primaryRed, size: 20),
                           ),
-                          _buildDivider(),
-                          
-                          _buildEligibilityRow(
-                            label: l10n?.stStatus ?? 'ST Status',
-                            value: l10n?.statusVerified ?? 'Verified',
-                            isValid: true,
-                            isVerifiedBadge: true,
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Post-matriculation / Post-secondary Course',
+                                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: textDark),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  'Eligible for Class 11, Class 12, ITI, Polytechnic, Diploma, Undergraduate & Postgraduate degree programs.',
+                                  style: TextStyle(fontSize: 12, color: textMid),
+                                ),
+                              ],
+                            ),
                           ),
-                          _buildDivider(),
-                          
-                          _buildEligibilityRow(
-                            label: l10n?.institution ?? 'Institution',
-                            value: l10n?.eligible ?? 'Eligible',
-                            isValid: true,
-                          ),
-                          _buildDivider(),
-                          
-                          _buildEligibilityRow(
-                            label: l10n?.applicationDeadline ?? 'Application Deadline',
-                            value: l10n?.october31 ?? '31 October 2024',
-                            isValid: false, // For the calendar icon
-                            customIcon: Icons.calendar_today_outlined,
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+
+                    // Section: Required Documents
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          'Required Documents',
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: textDark),
+                        ),
+                        Text(
+                          'Digital Verification',
+                          style: TextStyle(fontSize: 10, color: textMid),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: borderColor),
+                      ),
+                      child: Column(
+                        children: [
+                          _buildDocItem('ST Community Certificate', primaryRed, softPink, textDark, textMid),
+                          _buildDivider(borderColor),
+                          _buildDocItem('Current Income Certificate', primaryRed, softPink, textDark, textMid),
+                          _buildDivider(borderColor),
+                          _buildDocItem('Domicile / Residence Certificate', primaryRed, softPink, textDark, textMid),
+                          _buildDivider(borderColor),
+                          _buildDocItem('Qualifying Exam Marksheet', primaryRed, softPink, textDark, textMid),
+                          _buildDivider(borderColor),
+                          _buildDocItem('Class 10 Passing Certificate', primaryRed, softPink, textDark, textMid),
+                          _buildDivider(borderColor),
+                          _buildDocItem('Bank Account / DBT Confirmation', primaryRed, softPink, textDark, textMid),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+
+                    // Info box
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: softPink,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(Icons.info_outline, color: primaryRed, size: 20),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              'Certificates can be automatically imported from DigiLocker using your Aadhaar during application step 2.',
+                              style: TextStyle(fontSize: 12, color: textMid),
+                            ),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 32),
-                    
-                    // Action Button
-                    SizedBox(
-                      width: double.infinity,
-                      height: 56,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const ScholarInformationScreen(),
-                            ),
-                          );
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: primaryBrown,
-                          foregroundColor: Colors.white,
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              l10n?.startApplication ?? 'Start Application',
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
                   ],
                 ),
+              ),
+            ),
+
+            // Bottom Actions
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border(top: BorderSide(color: borderColor)),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => const JagoScreen()));
+                      },
+                      icon: Icon(Icons.chat_bubble_outline, size: 18, color: primaryRed),
+                      label: Text(
+                        'Ask JAGO',
+                        style: TextStyle(fontWeight: FontWeight.bold, color: primaryRed),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        side: BorderSide(color: primaryRed),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => const ScholarInformationScreen()));
+                      },
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        backgroundColor: primaryRed,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                      ),
+                      child: Text(
+                        l10n?.startApplication ?? 'Start Application',
+                        style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
         ),
       ),
-      bottomNavigationBar: _buildBottomNav(context, l10n),
     );
   }
 
-  Widget _buildEligibilityRow({
-    required String label,
-    required String value,
-    required bool isValid,
-    bool isVerifiedBadge = false,
-    IconData? customIcon,
-  }) {
-    final primaryBrown = const Color(0xFF6A4A3A);
-    final badgeColor = const Color(0xFFFDECE2); // Light peach bg for badges
-
+  Widget _buildEligibilityItem(IconData icon, String title, String desc, Color primaryRed, Color softPink, Color textDark, Color textMid) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(color: softPink, shape: BoxShape.circle),
+            child: Icon(icon, color: primaryRed, size: 16),
+          ),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  label,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF757575),
-                  ),
+                  title,
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: textDark),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 2),
                 Text(
-                  value,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF212121),
-                  ),
+                  desc,
+                  style: TextStyle(fontSize: 12, color: textMid),
                 ),
               ],
             ),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDocItem(String title, Color primaryRed, Color softPink, Color textDark, Color textMid) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
+        children: [
+          const Icon(Icons.check_circle, color: Color(0xFF2E7D32), size: 18),
           const SizedBox(width: 12),
-          if (isVerifiedBadge)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: badgeColor,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.verified, color: primaryBrown, size: 14),
-                  const SizedBox(width: 4),
-                  Text(
-                    value,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: primaryBrown,
-                    ),
-                  ),
-                ],
-              ),
-            )
-          else if (customIcon != null)
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: badgeColor,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(customIcon, color: primaryBrown, size: 18),
-            )
-          else if (isValid)
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: badgeColor,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(Icons.check, color: primaryBrown, size: 18),
+          Expanded(
+            child: Text(
+              title,
+              style: TextStyle(fontSize: 13, color: textDark),
             ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: softPink,
+              borderRadius: BorderRadius.circular(4),
+            ),
+            child: Text(
+              'REQUIRED',
+              style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: primaryRed),
+            ),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildDivider() {
-    return const Padding(
-      padding: EdgeInsets.symmetric(vertical: 12.0),
-      child: Divider(
-        height: 1,
-        color: Color(0xFFEEEEEE),
-      ),
-    );
-  }
-
-  Widget _buildBottomNav(BuildContext context, AppLocalizations? l10n) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE0E0E0))),
-      ),
-      child: BottomNavigationBar(
-        currentIndex: 1, // Applications tab is index 1
-        onTap: (index) {
-          if (index != 1) {
-            Navigator.of(context).popUntil((route) => route.isFirst);
-          }
-        },
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF6D4C41),
-        unselectedItemColor: const Color(0xFF9E9E9E),
-        selectedFontSize: 10,
-        unselectedFontSize: 10,
-        elevation: 0,
-        items: [
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.home_outlined),
-            activeIcon: const Icon(Icons.home),
-            label: l10n?.navHome ?? 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.description_outlined),
-            activeIcon: const Icon(Icons.description),
-            label: l10n?.navApplications ?? 'Applied',
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.lock_outline),
-            activeIcon: const Icon(Icons.lock),
-            label: l10n?.navDigiVault ?? 'DigiVault',
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.payments_outlined),
-            activeIcon: const Icon(Icons.payments),
-            label: l10n?.navPayments ?? 'Payments',
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.person_outline),
-            activeIcon: const Icon(Icons.person),
-            label: l10n?.navProfile ?? 'Profile',
-          ),
-        ],
-      ),
+  Widget _buildDivider(Color borderColor) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Divider(height: 1, color: borderColor.withOpacity(0.5)),
     );
   }
 }

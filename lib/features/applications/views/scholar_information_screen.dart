@@ -12,447 +12,190 @@ class ScholarInformationScreen extends StatefulWidget {
 class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
   final _formKey = GlobalKey<FormState>();
 
-  // Controllers for Required Information
-  final TextEditingController _mobileController = TextEditingController(text: '+91 98765 43210');
-  final TextEditingController _emailController = TextEditingController(text: 'rahul.gavit@email.com');
-  final TextEditingController _addressController = TextEditingController(text: 'Village Post Khadki, Taluka\nNavapur, Dist. Nandurbar - 425418');
-  
-  // Dropdown value
-  String _selectedCourse = 'B.Tech Computer Engineering - 1st';
-  final List<String> _courses = [
-    'B.Tech Computer Engineering - 1st',
-    'B.Tech Computer Engineering - 2nd',
-    'B.Tech Computer Engineering - 3rd',
-    'B.Tech Computer Engineering - 4th',
-  ];
+  int _currentStep = 1;
 
-  // Controllers for Bank & DBT Details
-  final TextEditingController _bankAccountController = TextEditingController(text: '306910402912');
-  final TextEditingController _confirmBankAccountController = TextEditingController(text: '306910402912');
-  final TextEditingController _ifscController = TextEditingController(text: 'BARB0NANDUR');
-  final TextEditingController _bankNameController = TextEditingController(text: 'Bank of Baroda');
-  final TextEditingController _accountHolderController = TextEditingController(text: 'Rahul Gavit');
+  // Step 1 Controllers
+  final TextEditingController _dobController = TextEditingController(text: '14/08/2005');
+  final TextEditingController _mobileController = TextEditingController(text: '9823140582');
+  final TextEditingController _emailController = TextEditingController(text: 'rahul.gavit@gmail.com');
+  final TextEditingController _addressController = TextEditingController(text: 'Plot 42, Adivasi Vikas Colony, Nandurbar,\nMaharashtra, 425412');
+  
+  String _gender = 'Male';
+  String _tribe = 'Bhil (ST)';
+  String _state = 'Maharashtra';
+
+  // Step 2 Controllers
+  final TextEditingController _instituteController = TextEditingController(text: 'Govt. Tribal Higher Secondary School, Navapur');
+  final TextEditingController _percentageController = TextEditingController(text: '82.40%');
+  final TextEditingController _collegeController = TextEditingController(text: 'Govt. Tribal College of Engineering & Technology');
+  final TextEditingController _incomeController = TextEditingController(text: '65,000');
+
+  String _prevQualification = 'HSC / 12th Standard';
+  String _passingYear = '2023';
+  String _currentCourse = 'B.Tech - Computer Engineering';
+  String _yearOfStudy = '1st Year (Semester 1)';
 
   @override
   void dispose() {
+    _dobController.dispose();
     _mobileController.dispose();
     _emailController.dispose();
     _addressController.dispose();
-    _bankAccountController.dispose();
-    _confirmBankAccountController.dispose();
-    _ifscController.dispose();
-    _bankNameController.dispose();
-    _accountHolderController.dispose();
+    
+    _instituteController.dispose();
+    _percentageController.dispose();
+    _collegeController.dispose();
+    _incomeController.dispose();
     super.dispose();
   }
 
   void _submitForm() {
     if (_formKey.currentState!.validate()) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => const ApplicationDocumentsScreen()),
-      );
+      if (_currentStep == 1) {
+        setState(() {
+          _currentStep = 2;
+        });
+      } else if (_currentStep == 2) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const ApplicationDocumentsScreen()),
+        );
+      }
+    }
+  }
+  
+  void _goBack() {
+    if (_currentStep > 1) {
+      setState(() {
+        _currentStep--;
+      });
+    } else {
+      Navigator.pop(context);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFDFBF7);
-    final primaryBrown = const Color(0xFF5D3F2E);
-    final readOnlyBgColor = const Color(0xFFFDF4ED);
-
+    final primaryRed = const Color(0xFF7A3E48);
+    final textDark = const Color(0xFF36151C);
+    final textMid = const Color(0xFF7A5C61);
+    final softPink = const Color(0xFFFBE9EB);
+    
+    String title = _currentStep == 1 ? 'Personal Details' : 'Education Details';
+    
     return Scaffold(
-      backgroundColor: themeBg,
-      body: SafeArea(
-        child: Column(
-          children: [
-            _buildHeader(context, l10n, primaryBrown),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 16.0),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildStepOverline(l10n, primaryBrown),
-                      const SizedBox(height: 8),
-                      Text(
-                        l10n?.yourInformationTitle ?? 'Your Information',
-                        style: const TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                          fontFamily: 'serif',
-                          color: Color(0xFF1E1E1E),
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Text(
-                        l10n?.completeYourInfoToContinue ?? 'Complete your information to continue',
-                        style: const TextStyle(
-                          fontSize: 14,
-                          color: Color(0xFF757575),
-                        ),
-                      ),
-                      const SizedBox(height: 32),
-                      
-                      // Section 1: Scholar Profile Details (Read-only)
-                      _buildSectionTitle(l10n?.scholarProfileDetails ?? 'Scholar Profile Details', primaryBrown),
-                      const SizedBox(height: 4),
-                      _buildSectionSubtitle(l10n?.preFilledOfficialScholarInfo ?? 'Pre-filled official scholar information from Digital Passport & DigiVault'),
-                      const SizedBox(height: 20),
-                      
-                      _buildReadOnlyField(
-                        label: l10n?.scholarNameLabel ?? 'Scholar Name',
-                        value: 'Rahul Gavit',
-                        icon: Icons.person_outline,
-                        bgColor: readOnlyBgColor,
-                      ),
-                      _buildReadOnlyField(
-                        label: l10n?.dobLabel ?? 'Date of Birth',
-                        value: '14 August 2005',
-                        icon: Icons.calendar_today_outlined,
-                        bgColor: readOnlyBgColor,
-                      ),
-                      _buildReadOnlyField(
-                        label: l10n?.genderLabel ?? 'Gender',
-                        value: 'Male',
-                        icon: Icons.wc_outlined,
-                        bgColor: readOnlyBgColor,
-                      ),
-                      _buildReadOnlyField(
-                        label: l10n?.stTribeCommunityLabel ?? 'ST Tribe Community',
-                        value: 'Bhil Tribe (Scheduled Tribe)',
-                        icon: Icons.groups_outlined,
-                        bgColor: readOnlyBgColor,
-                      ),
-                      _buildReadOnlyField(
-                        label: l10n?.stateDomicileLabel ?? 'State Domicile',
-                        value: 'Maharashtra',
-                        icon: Icons.location_on_outlined,
-                        bgColor: readOnlyBgColor,
-                      ),
-                      _buildReadOnlyField(
-                        label: l10n?.priorQualificationLabel ?? 'Prior Qualification',
-                        value: 'Higher Secondary (Class 12 Passed)',
-                        icon: Icons.school_outlined,
-                        bgColor: readOnlyBgColor,
-                      ),
-                      _buildReadOnlyField(
-                        label: l10n?.qualifyingInstitutionLabel ?? 'Qualifying Institution',
-                        value: 'Govt. Tribal Higher Secondary School',
-                        icon: Icons.account_balance_outlined,
-                        bgColor: readOnlyBgColor,
-                      ),
-                      _buildReadOnlyField(
-                        label: l10n?.annualFamilyIncomeLabel ?? 'Annual Family Income',
-                        value: '₹1,20,000 / year (Within Limit)',
-                        icon: Icons.payments_outlined,
-                        bgColor: readOnlyBgColor,
-                      ),
-                      
-                      const SizedBox(height: 24),
-                      
-                      // Section 2: Required Information (Interactive)
-                      _buildSectionTitle(l10n?.requiredInformationLabel ?? 'Required Information', primaryBrown),
-                      const SizedBox(height: 4),
-                      _buildSectionSubtitle(l10n?.fillRemainingDetails ?? 'Please fill in the remaining details for scholarship processing and DBT bank transfer'),
-                      const SizedBox(height: 20),
-                      
-                      _buildInteractiveField(
-                        label: l10n?.mobileNumberLabel ?? 'Mobile Number',
-                        controller: _mobileController,
-                        icon: Icons.phone_outlined,
-                        keyboardType: TextInputType.phone,
-                      ),
-                      _buildInteractiveField(
-                        label: l10n?.emailAddressLabel ?? 'Email Address',
-                        controller: _emailController,
-                        icon: Icons.mail_outline,
-                        keyboardType: TextInputType.emailAddress,
-                      ),
-                      _buildInteractiveField(
-                        label: l10n?.currentAddressLabel ?? 'Current Address',
-                        controller: _addressController,
-                        icon: Icons.location_on_outlined,
-                        keyboardType: TextInputType.streetAddress,
-                        maxLines: 2,
-                      ),
-                      _buildDropdownField(
-                        label: l10n?.courseYearOfStudyLabel ?? 'Course / Year of Study',
-                        value: _selectedCourse,
-                        items: _courses,
-                        icon: Icons.school_outlined,
-                        onChanged: (val) {
-                          if (val != null) {
-                            setState(() {
-                              _selectedCourse = val;
-                            });
-                          }
-                        },
-                      ),
-                      
-                      const SizedBox(height: 32),
-                      
-                      // Section 3: Bank & DBT Details
-                      Row(
-                        children: [
-                          Icon(Icons.account_balance, color: primaryBrown, size: 20),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              l10n?.bankDbtDetailsLabel ?? 'Bank & DBT Details (For Direct Benefit Transfer)',
-                              style: TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                                color: primaryBrown,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Icon(Icons.check_circle_outline, color: Color(0xFF8D6E63), size: 14),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              l10n?.ensureAadhaarSeeded ?? 'Ensure this bank account is Aadhaar-seeded for smooth DBT disbursal.',
-                              style: const TextStyle(
-                                fontSize: 12,
-                                color: Color(0xFF757575),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                      
-                      _buildInteractiveField(
-                        label: l10n?.bankAccountNumberLabel ?? 'Bank Account Number',
-                        controller: _bankAccountController,
-                        icon: Icons.account_balance_wallet_outlined,
-                        keyboardType: TextInputType.number,
-                        isAsterisk: false,
-                      ),
-                      _buildInteractiveField(
-                        label: l10n?.confirmBankAccountNumberLabel ?? 'Confirm Bank Account Number',
-                        controller: _confirmBankAccountController,
-                        icon: Icons.check_circle_outline,
-                        keyboardType: TextInputType.number,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please confirm your bank account number';
-                          }
-                          if (value != _bankAccountController.text) {
-                            return 'Account numbers do not match';
-                          }
-                          return null;
-                        },
-                      ),
-                      _buildInteractiveField(
-                        label: l10n?.ifscCodeLabel ?? 'IFSC Code',
-                        controller: _ifscController,
-                        icon: Icons.qr_code_outlined,
-                        isAsterisk: false,
-                      ),
-                      _buildInteractiveField(
-                        label: l10n?.bankNameLabel ?? 'Bank Name',
-                        controller: _bankNameController,
-                        icon: Icons.account_balance_outlined,
-                        trailingText: l10n?.autoDetectedLabel ?? 'AUTO-DETECTED',
-                      ),
-                      _buildInteractiveField(
-                        label: l10n?.accountHolderNameLabel ?? 'Account Holder Name',
-                        controller: _accountHolderController,
-                        icon: Icons.person_outline,
-                        subtext: l10n?.mustMatchStudentName ?? 'Must match student name exactly as verified above',
-                      ),
-                      
-                      const SizedBox(height: 32),
-                      
-                      // Footer Button
-                      SizedBox(
-                        width: double.infinity,
-                        height: 56,
-                        child: ElevatedButton(
-                          onPressed: _submitForm,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: primaryBrown,
-                            foregroundColor: Colors.white,
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                l10n?.saveAndContinueLabel ?? 'Save & Continue',
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              const Icon(Icons.arrow_forward, size: 20),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Icon(Icons.verified_user_outlined, size: 14, color: Color(0xFF8D6E63)),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              l10n?.infoVerifiedUnderNationalTribal ?? 'Information verified under National Tribal Digital Framework • Bank details protected by NPCI DBT protocols',
-                              style: const TextStyle(
-                                fontSize: 11,
-                                color: Color(0xFF757575),
-                                height: 1.4,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 40),
-                    ],
+      backgroundColor: Colors.white,
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(60),
+        child: Container(
+          color: primaryRed,
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: Row(
+                children: [
+                  GestureDetector(
+                    onTap: _goBack,
+                    child: const Icon(Icons.arrow_back, color: Colors.white),
                   ),
+                  const SizedBox(width: 16),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const Spacer(),
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF8E4B56),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Icon(Icons.person_outline, color: Colors.white, size: 20),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24.0),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Stepper
+                    _buildStepper(l10n, primaryRed, textMid, softPink),
+                    const SizedBox(height: 24),
+                    
+                    // Step Overline
+                    Text(
+                      'STEP $_currentStep OF 4 · ${title.toUpperCase()}',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        color: textMid,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+
+                    if (_currentStep == 1) _buildPersonalDetails(l10n, primaryRed, textDark, textMid, softPink),
+                    if (_currentStep == 2) _buildEducationDetails(l10n, primaryRed, textDark, textMid, softPink),
+                  ],
                 ),
               ),
             ),
-          ],
-        ),
-      ),
-      bottomNavigationBar: _buildBottomNav(context, l10n),
-    );
-  }
-
-  Widget _buildHeader(BuildContext context, AppLocalizations? l10n, Color primaryBrown) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              IconButton(
-                icon: Icon(Icons.arrow_back, color: primaryBrown),
-                onPressed: () => Navigator.pop(context),
-              ),
-              Icon(Icons.account_balance, color: primaryBrown, size: 22),
-              const SizedBox(width: 8),
-              Text(
-                l10n?.navApplications ?? 'Applied',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: primaryBrown,
-                ),
-              ),
-            ],
           ),
+          
+          // Bottom Bar
           Container(
-            width: 36,
-            height: 36,
+            padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: primaryBrown,
-              shape: BoxShape.circle,
-            ),
-            child: const Center(
-              child: Icon(Icons.person, color: Colors.white, size: 20),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildStepOverline(AppLocalizations? l10n, Color primaryBrown) {
-    return Row(
-      children: [
-        Icon(Icons.assignment_outlined, size: 14, color: primaryBrown),
-        const SizedBox(width: 6),
-        Text(
-          l10n?.step2Of4ScholarVerification ?? 'STEP 2 OF 4 • SCHOLAR VERIFICATION',
-          style: TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 1.0,
-            color: primaryBrown,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildSectionTitle(String title, Color color) {
-    return Text(
-      title,
-      style: TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.bold,
-        color: color,
-      ),
-    );
-  }
-
-  Widget _buildSectionSubtitle(String subtitle) {
-    return Text(
-      subtitle,
-      style: const TextStyle(
-        fontSize: 13,
-        color: Color(0xFF757575),
-        height: 1.3,
-      ),
-    );
-  }
-
-  // Pre-filled Read-only Fields
-  Widget _buildReadOnlyField({
-    required String label,
-    required String value,
-    required IconData icon,
-    required Color bgColor,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF4A4A4A),
-            ),
-          ),
-          const SizedBox(height: 6),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(
-              color: bgColor,
-              borderRadius: BorderRadius.circular(8),
+              color: Colors.white,
+              border: Border(top: BorderSide(color: softPink)),
             ),
             child: Row(
               children: [
-                Icon(icon, size: 18, color: const Color(0xFF6D4C41)),
-                const SizedBox(width: 12),
+                if (_currentStep == 2) ...[
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: _goBack,
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        side: BorderSide(color: primaryRed),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                      ),
+                      child: Text(
+                        'Back',
+                        style: TextStyle(fontWeight: FontWeight.bold, color: primaryRed, fontSize: 16),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                ],
                 Expanded(
-                  child: Text(
-                    value,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF1E1E1E),
+                  child: ElevatedButton(
+                    onPressed: _submitForm,
+                    style: ElevatedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      backgroundColor: primaryRed,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                      elevation: 0,
+                    ),
+                    child: const Text(
+                      'Save & Next',
+                      style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w600),
                     ),
                   ),
                 ),
@@ -464,260 +207,277 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
     );
   }
 
-  // Interactive Form Fields
-  Widget _buildInteractiveField({
-    required String label,
-    required TextEditingController controller,
-    required IconData icon,
-    TextInputType keyboardType = TextInputType.text,
-    bool isAsterisk = true,
-    int maxLines = 1,
-    String? trailingText,
-    String? subtext,
-    String? Function(String?)? validator,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+  Widget _buildPersonalDetails(AppLocalizations? l10n, Color primaryRed, Color textDark, Color textMid, Color softPink) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildLabel(l10n?.fullName ?? 'Full Name'),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            color: softPink,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF4A4A4A),
-                ),
+                'Rahul Dilip Gavit',
+                style: TextStyle(color: textDark, fontSize: 16, fontWeight: FontWeight.w500),
               ),
-              Text(
-                isAsterisk ? ' *' : ' ^',
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFFD32F2F),
-                ),
-              ),
+              Icon(Icons.lock_outline, color: textMid, size: 20),
             ],
           ),
-          const SizedBox(height: 6),
-          TextFormField(
-            controller: controller,
-            keyboardType: keyboardType,
-            maxLines: maxLines,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: Color(0xFF1E1E1E),
+        ),
+        const SizedBox(height: 20),
+
+        _buildLabel(l10n?.dateOfBirth ?? 'Date of Birth'),
+        _buildTextField(_dobController, trailing: Icons.calendar_today_outlined, softPink: softPink, primaryRed: primaryRed, textDark: textDark, textMid: textMid),
+        const SizedBox(height: 20),
+
+        _buildLabel(l10n?.gender ?? 'Gender'),
+        _buildDropdown(['Male', 'Female', 'Other'], _gender, (val) => setState(() => _gender = val!), softPink: softPink, primaryRed: primaryRed, textDark: textDark, textMid: textMid),
+        const SizedBox(height: 20),
+
+        _buildLabel('Tribe / Community'),
+        _buildDropdown(['Bhil (ST)', 'Gond (ST)', 'Santhal (ST)'], _tribe, (val) => setState(() => _tribe = val!), softPink: softPink, primaryRed: primaryRed, textDark: textDark, textMid: textMid),
+        const SizedBox(height: 20),
+
+        _buildLabel('State'),
+        _buildDropdown(['Maharashtra', 'Gujarat', 'Madhya Pradesh'], _state, (val) => setState(() => _state = val!), softPink: softPink, primaryRed: primaryRed, textDark: textDark, textMid: textMid),
+        const SizedBox(height: 20),
+
+        _buildLabel(l10n?.mobileNumber ?? 'Mobile Number'),
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(
+                color: softPink,
+                borderRadius: const BorderRadius.only(topLeft: Radius.circular(8), bottomLeft: Radius.circular(8)),
+              ),
+              child: Text('+91', style: TextStyle(color: textDark, fontSize: 16, fontWeight: FontWeight.w500)),
             ),
-            decoration: InputDecoration(
-              filled: true,
-              fillColor: const Color(0xFFFDF4ED),
-              prefixIcon: Icon(icon, size: 18, color: const Color(0xFF6D4C41)),
-              suffixIcon: trailingText != null
-                  ? Padding(
-                      padding: const EdgeInsets.only(right: 16.0),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            trailingText,
-                            style: const TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF5D3F2E),
-                            ),
-                          ),
-                        ],
-                      ),
-                    )
-                  : null,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide.none,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide.none,
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: Color(0xFF6D4C41), width: 1.5),
-              ),
-              errorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: Color(0xFFD32F2F), width: 1.5),
+            Expanded(
+              child: TextFormField(
+                controller: _mobileController,
+                style: TextStyle(color: textDark, fontSize: 16, fontWeight: FontWeight.w500),
+                decoration: InputDecoration(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: const BorderRadius.only(topRight: Radius.circular(8), bottomRight: Radius.circular(8)),
+                    borderSide: BorderSide(color: softPink, width: 1.5),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: const BorderRadius.only(topRight: Radius.circular(8), bottomRight: Radius.circular(8)),
+                    borderSide: BorderSide(color: primaryRed, width: 1.5),
+                  ),
+                ),
               ),
             ),
-            validator: validator ??
-                (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'This field is required';
-                  }
-                  return null;
-                },
+          ],
+        ),
+        const SizedBox(height: 20),
+
+        _buildLabel(l10n?.emailAddress ?? 'Email Address'),
+        _buildTextField(_emailController, softPink: softPink, primaryRed: primaryRed, textDark: textDark, textMid: textMid),
+        const SizedBox(height: 20),
+
+        _buildLabel('Address'),
+        _buildTextField(_addressController, maxLines: 3, softPink: softPink, primaryRed: primaryRed, textDark: textDark, textMid: textMid),
+        const SizedBox(height: 40),
+      ],
+    );
+  }
+
+  Widget _buildEducationDetails(AppLocalizations? l10n, Color primaryRed, Color textDark, Color textMid, Color softPink) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildLabel('Previous Qualification'),
+        _buildDropdown(['HSC / 12th Standard', 'SSC / 10th Standard'], _prevQualification, (val) => setState(() => _prevQualification = val!), softPink: softPink, primaryRed: primaryRed, textDark: textDark, textMid: textMid),
+        const SizedBox(height: 20),
+        
+        _buildLabel('School / Institute Name'),
+        _buildTextField(_instituteController, softPink: softPink, primaryRed: primaryRed, textDark: textDark, textMid: textMid),
+        const SizedBox(height: 20),
+        
+        _buildLabel('Passing Year'),
+        _buildDropdown(['2023', '2022', '2021'], _passingYear, (val) => setState(() => _passingYear = val!), softPink: softPink, primaryRed: primaryRed, textDark: textDark, textMid: textMid),
+        const SizedBox(height: 20),
+
+        _buildLabel('Percentage / CGPA'),
+        _buildTextField(_percentageController, softPink: softPink, primaryRed: primaryRed, textDark: textDark, textMid: textMid),
+        const SizedBox(height: 20),
+
+        _buildLabel('Current Course'),
+        _buildDropdown(['B.Tech - Computer Engineering', 'B.E. - Mechanical', 'B.Sc. - Physics'], _currentCourse, (val) => setState(() => _currentCourse = val!), softPink: softPink, primaryRed: primaryRed, textDark: textDark, textMid: textMid),
+        const SizedBox(height: 20),
+
+        _buildLabel('Year of Study'),
+        _buildDropdown(['1st Year (Semester 1)', '2nd Year', '3rd Year'], _yearOfStudy, (val) => setState(() => _yearOfStudy = val!), softPink: softPink, primaryRed: primaryRed, textDark: textDark, textMid: textMid),
+        const SizedBox(height: 20),
+
+        _buildLabel('College Name'),
+        _buildTextField(_collegeController, softPink: softPink, primaryRed: primaryRed, textDark: textDark, textMid: textMid),
+        const SizedBox(height: 20),
+
+        _buildLabel('Annual Family Income'),
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(
+                color: softPink,
+                borderRadius: const BorderRadius.only(topLeft: Radius.circular(8), bottomLeft: Radius.circular(8)),
+              ),
+              child: Text('₹', style: TextStyle(color: textDark, fontSize: 16, fontWeight: FontWeight.w500)),
+            ),
+            Expanded(
+              child: TextFormField(
+                controller: _incomeController,
+                style: TextStyle(color: textDark, fontSize: 16, fontWeight: FontWeight.w500),
+                decoration: InputDecoration(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: const BorderRadius.only(topRight: Radius.circular(8), bottomRight: Radius.circular(8)),
+                    borderSide: BorderSide(color: softPink, width: 1.5),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: const BorderRadius.only(topRight: Radius.circular(8), bottomRight: Radius.circular(8)),
+                    borderSide: BorderSide(color: primaryRed, width: 1.5),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 40),
+      ],
+    );
+  }
+
+  Widget _buildLabel(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8.0),
+      child: RichText(
+        text: TextSpan(
+          text: text,
+          style: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF36151C),
           ),
-          if (subtext != null) ...[
-            const SizedBox(height: 6),
-            Text(
-              subtext,
-              style: const TextStyle(
-                fontSize: 11,
-                color: Color(0xFF757575),
-              ),
+          children: const [
+            TextSpan(
+              text: ' *',
+              style: TextStyle(color: Color(0xFFD32F2F)),
             ),
-          ]
-        ],
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildDropdownField({
-    required String label,
-    required String value,
-    required List<String> items,
-    required IconData icon,
-    required void Function(String?) onChanged,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF4A4A4A),
-                ),
-              ),
-              const Text(
-                ' *',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFFD32F2F),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          DropdownButtonFormField<String>(
-            isExpanded: true,
-            value: value,
-            icon: const Icon(Icons.keyboard_arrow_down, size: 20, color: Color(0xFF6D4C41)),
-            decoration: InputDecoration(
-              filled: true,
-              fillColor: const Color(0xFFFDF4ED),
-              prefixIcon: Icon(icon, size: 18, color: const Color(0xFF6D4C41)),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide.none,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: BorderSide.none,
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: Color(0xFF6D4C41), width: 1.5),
-              ),
-            ),
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: Color(0xFF1E1E1E),
-            ),
-            selectedItemBuilder: (context) => items
-                .map((item) => Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        item,
-                        overflow: TextOverflow.ellipsis,
-                        maxLines: 1,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: Color(0xFF1E1E1E),
-                        ),
-                      ),
-                    ))
-                .toList(),
-            items: items.map((String item) {
-              return DropdownMenuItem<String>(
-                value: item,
-                child: Text(
-                  item,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              );
-            }).toList(),
-            onChanged: onChanged,
-            validator: (val) {
-              if (val == null || val.isEmpty) {
-                return 'Please select an option';
-              }
-              return null;
-            },
-          ),
-        ],
+  Widget _buildTextField(TextEditingController controller, {IconData? trailing, int maxLines = 1, required Color softPink, required Color primaryRed, required Color textDark, required Color textMid}) {
+    return TextFormField(
+      controller: controller,
+      maxLines: maxLines,
+      style: TextStyle(color: textDark, fontSize: 16, fontWeight: FontWeight.w500),
+      decoration: InputDecoration(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        suffixIcon: trailing != null ? Icon(trailing, color: textMid, size: 20) : null,
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: softPink, width: 1.5),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: primaryRed, width: 1.5),
+        ),
       ),
     );
   }
 
-  Widget _buildBottomNav(BuildContext context, AppLocalizations? l10n) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE0E0E0))),
+  Widget _buildDropdown(List<String> items, String value, void Function(String?) onChanged, {required Color softPink, required Color primaryRed, required Color textDark, required Color textMid}) {
+    return DropdownButtonFormField<String>(
+      value: value,
+      icon: Icon(Icons.arrow_drop_down, color: textMid),
+      style: TextStyle(color: textDark, fontSize: 16, fontWeight: FontWeight.w500),
+      decoration: InputDecoration(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: softPink, width: 1.5),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: primaryRed, width: 1.5),
+        ),
       ),
-      child: BottomNavigationBar(
-        currentIndex: 1, // Applied tab
-        onTap: (index) {
-          if (index != 1) {
-            Navigator.of(context).popUntil((route) => route.isFirst);
-          }
-        },
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF6D4C41),
-        unselectedItemColor: const Color(0xFF9E9E9E),
-        selectedFontSize: 10,
-        unselectedFontSize: 10,
-        elevation: 0,
-        items: [
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.home_outlined),
-            activeIcon: const Icon(Icons.home),
-            label: l10n?.navHome ?? 'Home',
+      items: items.map((item) => DropdownMenuItem(value: item, child: Text(item))).toList(),
+      onChanged: onChanged,
+    );
+  }
+
+  Widget _buildStepper(AppLocalizations? l10n, Color primaryRed, Color textMid, Color softPink) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildStepItem('1', 'Personal', _currentStep >= 1, _currentStep > 1, primaryRed, textMid, softPink),
+        Expanded(child: _buildStepDivider(_currentStep > 1 ? primaryRed : softPink)),
+        _buildStepItem('2', 'Education', _currentStep >= 2, _currentStep > 2, primaryRed, textMid, softPink),
+        Expanded(child: _buildStepDivider(_currentStep > 2 ? primaryRed : softPink)),
+        _buildStepItem('3', 'Bank & DBT', _currentStep >= 3, _currentStep > 3, primaryRed, textMid, softPink),
+        Expanded(child: _buildStepDivider(_currentStep > 3 ? primaryRed : softPink)),
+        _buildStepItem('4', 'Documents', _currentStep >= 4, _currentStep > 4, primaryRed, textMid, softPink),
+      ],
+    );
+  }
+
+  Widget _buildStepItem(String number, String label, bool isActive, bool isCompleted, Color primaryRed, Color textMid, Color softPink) {
+    return Column(
+      children: [
+        Container(
+          width: 28,
+          height: 28,
+          decoration: BoxDecoration(
+            color: isActive ? primaryRed : Colors.white,
+            shape: BoxShape.circle,
+            border: Border.all(color: isActive ? primaryRed : softPink, width: 2),
           ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.check_circle_outline),
-            activeIcon: const Icon(Icons.check_circle),
-            label: l10n?.navApplications ?? 'Applied',
+          child: Center(
+            child: isCompleted
+                ? const Icon(Icons.check, color: Colors.white, size: 16)
+                : Text(
+                    number,
+                    style: TextStyle(
+                      color: isActive ? Colors.white : textMid,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
           ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.lock_outline),
-            activeIcon: const Icon(Icons.lock),
-            label: l10n?.navDigiVault ?? 'DigiVault',
+        ),
+        const SizedBox(height: 8),
+        Text(
+          label,
+          style: TextStyle(
+            color: isActive ? const Color(0xFF36151C) : textMid,
+            fontSize: 10,
+            fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
           ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.payments_outlined),
-            activeIcon: const Icon(Icons.payments),
-            label: l10n?.navPayments ?? 'Payments',
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(Icons.person_outline),
-            activeIcon: const Icon(Icons.person),
-            label: l10n?.navProfile ?? 'Profile',
-          ),
-        ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildStepDivider(Color color) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 13.0),
+      child: Container(
+        height: 2,
+        color: color,
       ),
     );
   }

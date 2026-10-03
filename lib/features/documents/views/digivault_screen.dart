@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
-import 'package:sih_app/features/documents/views/add_document_screen.dart';
+import 'package:sih_app/features/documents/views/document_provisioning_screen.dart';
 import 'package:sih_app/features/verification/models/digilocker_models.dart';
 import 'package:sih_app/features/verification/services/digilocker_service.dart';
 import 'package:sih_app/features/verification/widgets/certificate_preview_dialog.dart';
@@ -29,14 +29,13 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
     return rawTitle;
   }
 
-  static const Color _brown = Color(0xFF5D3F2E);
-  static const Color _bgColor = Color(0xFFFBF8F4);
+  static const Color _primaryRed = Color(0xFF7A3E48);
+  static const Color _bgColor = Color(0xFFFFF5F6);
   static const Color _cardBg = Colors.white;
-  static const Color _softPeach = Color(0xFFF5EBE4);
-  static const Color _borderColor = Color(0xFFEDE0D6);
-  static const Color _textDark = Color(0xFF1E1E1E);
+  static const Color _softPink = Color(0xFFFBE9EB);
+  static const Color _textDark = Color(0xFF36151C);
   static const Color _textMid = Color(0xFF555555);
-  static const Color _textLight = Color(0xFF9E9E9E);
+  static const Color _borderColor = Color(0xFFE5D5D8);
 
   List<Map<String, dynamic>> _documents = [];
   String _studentName = 'Rahul Gavit';
@@ -189,22 +188,22 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
             children: [
               _buildTopBar(l10n),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Header
+                    // Header Tag
                     Row(
                       children: [
-                        const Icon(Icons.create_new_folder_outlined, size: 16, color: _brown),
+                        const Icon(Icons.create_new_folder_outlined, size: 16, color: _primaryRed),
                         const SizedBox(width: 8),
                         Text(
                           l10n?.documentRepository ?? 'DOCUMENT REPOSITORY',
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 1.2,
-                            color: _textMid,
+                            color: _primaryRed,
                           ),
                         ),
                       ],
@@ -213,7 +212,7 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                     Text(
                       l10n?.navDigiVault ?? 'DigiVault',
                       style: const TextStyle(
-                        fontSize: 26,
+                        fontSize: 28,
                         fontWeight: FontWeight.w900,
                         color: _textDark,
                         fontFamily: 'serif',
@@ -223,11 +222,11 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                     Text(
                       l10n?.manageReuseDocumentsDesc ?? 'Manage and reuse verified scholarship documents.',
                       style: TextStyle(
-                        fontSize: 12,
-                        color: _textMid,
+                        fontSize: 13,
+                        color: Colors.grey.shade700,
                       ),
                     ),
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 24),
 
                     // My Documents Header
                     Row(
@@ -238,8 +237,8 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                           children: [
                             Text(
                               l10n?.myDocumentsTitle ?? 'My Documents',
-                              style: TextStyle(
-                                fontSize: 16,
+                              style: const TextStyle(
+                                fontSize: 17,
                                 fontWeight: FontWeight.bold,
                                 color: _textDark,
                               ),
@@ -248,7 +247,7 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(
-                                color: _softPeach,
+                                color: _softPink,
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Text(
@@ -256,7 +255,7 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                                 style: const TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,
-                                  color: _brown,
+                                  color: _primaryRed,
                                 ),
                               ),
                             ),
@@ -264,13 +263,13 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                         ),
                         TextButton.icon(
                           onPressed: _handleSyncDigiLocker,
-                          icon: const Icon(Icons.sync, size: 16, color: _brown),
+                          icon: const Icon(Icons.sync, size: 16, color: _primaryRed),
                           label: Text(
                             l10n?.syncDigiLockerBtn ?? 'Sync DigiLocker',
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
-                              color: _brown,
+                              color: _primaryRed,
                             ),
                           ),
                           style: TextButton.styleFrom(
@@ -291,8 +290,11 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                               color: _cardBg,
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: const Center(
-                              child: Text('No documents in your vault', style: TextStyle(color: _textLight)),
+                            child: Center(
+                              child: Text(
+                                'No documents in your vault',
+                                style: TextStyle(color: Colors.grey.shade600),
+                              ),
                             ),
                           )
                         : Column(
@@ -305,61 +307,62 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                     // Add Document Button
                     SizedBox(
                       width: double.infinity,
-                      height: 48,
+                      height: 52,
                       child: ElevatedButton.icon(
                         onPressed: () async {
                           final result = await Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const AddDocumentScreen(),
+                              builder: (context) => const DocumentProvisioningScreen(),
                             ),
                           );
                           if (result == true) {
-                            _loadDocuments(); // Reload if a document was added
+                            _loadDocuments();
                           }
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: _brown,
+                          backgroundColor: _primaryRed,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           elevation: 0,
                         ),
-                        icon: const Icon(Icons.add, size: 18),
+                        icon: const Icon(Icons.add, size: 20),
                         label: Text(
                           l10n?.addDocumentBtn ?? 'Add Document',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
 
                     // Info Box
                     Container(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: _softPeach,
-                        borderRadius: BorderRadius.circular(8),
+                        color: _softPink,
+                        borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Padding(
                             padding: EdgeInsets.only(top: 2),
-                            child: Icon(Icons.verified_outlined, color: _brown, size: 18),
+                            child: Icon(Icons.verified_user_outlined, color: _primaryRed, size: 18),
                           ),
-                          const SizedBox(width: 10),
+                          const SizedBox(width: 12),
                           Expanded(
                             child: Text(
                               l10n?.vaultSecureStorageInfo ?? 'Verified documents stored securely in your National Scholarship DigiVault.',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: _textMid,
+                              style: const TextStyle(
+                                fontSize: 12.5,
+                                color: _textDark,
                                 height: 1.4,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ),
@@ -379,7 +382,7 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
 
   Widget _buildTopBar(AppLocalizations? l10n) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
       decoration: const BoxDecoration(
         color: _bgColor,
         border: Border(bottom: BorderSide(color: _borderColor, width: 1)),
@@ -392,9 +395,9 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n?.navDigiVault ?? 'Digivault',
+                  l10n?.navDigiVault ?? 'DigiVault',
                   style: const TextStyle(
-                    fontSize: 14,
+                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: _textDark,
                   ),
@@ -402,37 +405,30 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                 const SizedBox(height: 2),
                 Text(
                   l10n?.mota ?? 'MINISTRY OF TRIBAL AFFAIRS',
-                  style: TextStyle(
-                    fontSize: 9,
-                    fontWeight: FontWeight.w800,
-                    color: _textMid,
-                    letterSpacing: 0.5,
+                  style: const TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.8,
+                    color: _primaryRed,
                   ),
                 ),
               ],
             ),
           ),
-          // Avatar placeholder
           Container(
-            width: 32,
-            height: 32,
+            width: 36,
+            height: 36,
             decoration: const BoxDecoration(
-              color: _softPeach,
+              color: _softPink,
               shape: BoxShape.circle,
             ),
-            child: ClipOval(
-              child: Image.network(
-                'https://ui-avatars.com/api/?name=${Uri.encodeComponent(_studentName)}&background=5D3F2E&color=fff',
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => Center(
-                  child: Text(
-                    _studentInitials,
-                    style: const TextStyle(
-                      color: _brown,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 12,
-                    ),
-                  ),
+            child: Center(
+              child: Text(
+                _studentInitials,
+                style: const TextStyle(
+                  color: _primaryRed,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 13,
                 ),
               ),
             ),
@@ -447,7 +443,7 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
     required Map<String, dynamic> doc,
   }) {
     final l10n = AppLocalizations.of(context);
-    final title = _getLocalizedTitle((doc['title'] ?? 'Document').toString(), AppLocalizations.of(context));
+    final title = _getLocalizedTitle((doc['title'] ?? 'Document').toString(), l10n);
     final subtitle = (doc['subtitle'] ?? 'Issued Government Document').toString();
     final status = (doc['status'] ?? 'Verified').toString();
     final isVerified = status == 'Verified' || doc['is_verified'] == true;
@@ -483,20 +479,18 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Official Document Icon Box
                     Container(
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: _softPeach,
+                        color: _softPink,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Center(
-                        child: Icon(iconData, color: _brown, size: 22),
+                        child: Icon(iconData, color: _primaryRed, size: 22),
                       ),
                     ),
                     const SizedBox(width: 12),
-                    // Title & Subtitle (Has generous horizontal room)
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -513,22 +507,21 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                           const SizedBox(height: 3),
                           Text(
                             subtitle,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
-                              color: _textMid,
+                              color: Colors.grey.shade600,
                             ),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(width: 8),
-                    // Actions: Preview & Delete
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         IconButton(
-                          icon: const Icon(Icons.remove_red_eye_outlined, color: _brown, size: 20),
+                          icon: const Icon(Icons.remove_red_eye_outlined, color: _primaryRed, size: 20),
                           tooltip: 'Preview Certificate',
                           padding: EdgeInsets.zero,
                           constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
@@ -550,7 +543,6 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                 const SizedBox(height: 10),
                 const Divider(height: 1, thickness: 1, color: Color(0xFFF1F5F9)),
                 const SizedBox(height: 8),
-                // Footer Row: Verified Badge + Certificate Number
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -569,15 +561,15 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                           Icon(
                             isVerified ? Icons.check_circle : Icons.info_outline,
                             size: 12,
-                            color: isVerified ? const Color(0xFF15803D) : _textMid,
+                            color: isVerified ? const Color(0xFF15803D) : Colors.grey.shade700,
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            isVerified ? l10n?.digilockerVerifiedBadge ?? 'DigiLocker Verified' : 'Available',
+                            isVerified ? (l10n?.digilockerVerifiedBadge ?? 'DigiLocker Verified') : 'Available',
                             style: TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.bold,
-                              color: isVerified ? const Color(0xFF15803D) : _textMid,
+                              color: isVerified ? const Color(0xFF15803D) : Colors.grey.shade700,
                             ),
                           ),
                         ],
@@ -712,8 +704,8 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
                           onVerificationComplete: (_) => _loadDocuments(),
                         );
                       },
-                      icon: const Icon(Icons.sync, size: 16, color: Color(0xFF003366)),
-                      label: const Text('Re-authenticate', style: TextStyle(color: Color(0xFF003366), fontWeight: FontWeight.bold, fontSize: 12.5)),
+                      icon: const Icon(Icons.sync, size: 16, color: _primaryRed),
+                      label: const Text('Re-authenticate', style: TextStyle(color: _primaryRed, fontWeight: FontWeight.bold, fontSize: 12.5)),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         side: const BorderSide(color: Color(0xFFCBD5E1)),
