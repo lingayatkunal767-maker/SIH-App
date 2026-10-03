@@ -35,7 +35,10 @@ class _HomeScreenState extends State<HomeScreen> {
   static const Color _green = Color(0xFF2E7D32);
   static const Color _greenBg = Color(0xFFE8F5E9);
   
-  Offset _jagoPosition = const Offset(280, 600);
+  static const double _kFabWidth = 142.0;
+  static const double _kFabHeight = 50.0;
+  
+  Offset? _jagoPosition;
   bool _isDraggingJago = false;
   bool _hasAppliedForScholarship = false;
 
@@ -48,6 +51,16 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final screenSize = MediaQuery.of(context).size;
+    final double rightSnapX = screenSize.width - _kFabWidth - 18.0;
+    final double defaultY = screenSize.height - kBottomNavigationBarHeight - 96.0;
+
+    final currentPos = _jagoPosition ?? Offset(rightSnapX, defaultY);
+    final clampedX = currentPos.dx.clamp(16.0, rightSnapX);
+    final clampedY = currentPos.dy.clamp(
+      kToolbarHeight + 10,
+      screenSize.height - kBottomNavigationBarHeight - _kFabHeight - 20,
+    );
 
     if (_selectedIndex == 1) {
       return ApplicationsScreen(
@@ -73,29 +86,24 @@ class _HomeScreenState extends State<HomeScreen> {
             AnimatedPositioned(
               duration: _isDraggingJago ? Duration.zero : const Duration(milliseconds: 300),
               curve: Curves.easeOutBack,
-              left: _jagoPosition.dx,
-              top: _jagoPosition.dy,
+              left: clampedX,
+              top: clampedY,
               child: GestureDetector(
                 onPanStart: (_) => setState(() => _isDraggingJago = true),
                 onPanUpdate: (details) {
                   setState(() {
                     _jagoPosition = Offset(
-                      _jagoPosition.dx + details.delta.dx,
-                      _jagoPosition.dy + details.delta.dy,
+                      clampedX + details.delta.dx,
+                      clampedY + details.delta.dy,
                     );
                   });
                 },
                 onPanEnd: (details) {
-                  final size = MediaQuery.of(context).size;
-                  double targetX = _jagoPosition.dx;
-                  if (_jagoPosition.dx < size.width / 2) {
-                    targetX = 16.0; // Snap left
-                  } else {
-                    targetX = size.width - 110.0; // Snap right
-                  }
-                  
-                  double targetY = _jagoPosition.dy.clamp(kToolbarHeight, size.height - kBottomNavigationBarHeight - 100);
-
+                  final targetX = (clampedX < screenSize.width / 2) ? 16.0 : rightSnapX;
+                  final targetY = clampedY.clamp(
+                    kToolbarHeight + 10,
+                    screenSize.height - kBottomNavigationBarHeight - _kFabHeight - 20,
+                  );
                   setState(() {
                     _isDraggingJago = false;
                     _jagoPosition = Offset(targetX, targetY);
@@ -118,35 +126,49 @@ class _HomeScreenState extends State<HomeScreen> {
         scale: _isDraggingJago ? 1.05 : 1.0,
         duration: const Duration(milliseconds: 150),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          width: _kFabWidth,
+          height: _kFabHeight,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFFE58F9D), _primaryRed],
+              colors: [Color(0xFF8C3848), Color(0xFF4A1821)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: BorderRadius.circular(26),
             boxShadow: [
               BoxShadow(
-                color: _primaryRed.withOpacity(0.4),
-                blurRadius: 12,
-                spreadRadius: 2,
+                color: const Color(0xFF4A1821).withValues(alpha: 0.45),
+                blurRadius: 14,
+                spreadRadius: 1,
                 offset: const Offset(0, 6),
+              ),
+              const BoxShadow(
+                color: Color(0x26000000),
+                blurRadius: 6,
+                offset: Offset(0, 2),
               ),
             ],
             border: Border.all(
-              color: Colors.white.withOpacity(0.3),
+              color: Colors.white.withValues(alpha: 0.35),
               width: 1.5,
             ),
           ),
           child: const Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.mic, color: Colors.white, size: 22),
-              SizedBox(width: 8),
-              Text('JAGO', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 14, letterSpacing: 0.8)),
+              Icon(Icons.mic, color: Colors.white, size: 20),
               SizedBox(width: 6),
-              Icon(Icons.graphic_eq, color: Colors.white, size: 20),
+              Text(
+                'JAGO',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 14,
+                  letterSpacing: 0.8,
+                ),
+              ),
+              SizedBox(width: 6),
+              Icon(Icons.auto_awesome, color: Color(0xFFFFD54F), size: 16),
             ],
           ),
         ),
