@@ -11,7 +11,7 @@ import 'package:sih_app/features/documents/views/digivault_screen.dart';
 import 'package:sih_app/features/profile/views/notifications_screen.dart';
 import 'package:sih_app/features/payments/views/payments_screen.dart';
 import 'package:sih_app/features/jago/views/jago_screen.dart';
-import 'package:sih_app/features/eligibility/views/eligibility_radar_screen.dart';
+import 'package:sih_app/features/eligibility/views/check_eligibility_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final int initialIndex;
@@ -24,13 +24,13 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late int _selectedIndex;
 
-  static const Color _primaryRed = Color(0xFF7A3E48);
+  static const Color _primaryRed = Color(0xFF4B2127);
   static const Color _bgColor = Color(0xFFFFF5F6);
   static const Color _cardBg = Colors.white;
   static const Color _softPink = Color(0xFFFBE9EB);
   static const Color _borderColor = Color(0xFFE5D5D8);
   static const Color _textDark = Color(0xFF36151C);
-  static const Color _textMid = Color(0xFF7A5C61);
+  static const Color _textMid = Color(0xFF4B2127);
   static const Color _textLight = Color(0xFF9E9E9E);
   static const Color _green = Color(0xFF2E7D32);
   static const Color _greenBg = Color(0xFFE8F5E9);
@@ -394,7 +394,7 @@ class _HomeScreenState extends State<HomeScreen> {
         Expanded(
           child: GestureDetector(
             onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => EligibilityRadarScreen()));
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const CheckEligibilityScreen()));
             },
             child: Container(
               padding: const EdgeInsets.all(16),

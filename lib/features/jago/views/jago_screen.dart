@@ -16,7 +16,7 @@ class _JagoScreenState extends State<JagoScreen> {
   static const Color _softPink = Color(0xFFFBE9EB);
   static const Color _borderColor = Color(0xFFE5D5D8);
   static const Color _textDark = Color(0xFF36151C);
-  static const Color _textMid = Color(0xFF7A5C61);
+  static const Color _textMid = Color(0xFF4B2127);
   static const Color _textLight = Color(0xFF9E9E9E);
   static const Color _accentOrange = Color(0xFFE65100);
 
