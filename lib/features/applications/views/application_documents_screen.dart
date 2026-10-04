@@ -111,8 +111,8 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFCF8F5);
-    final primaryBrown = const Color(0xFF6A4A3A);
+    final themeBg = const Color(0xFFFFF5F6);
+    final primaryBrown = const Color(0xFF7A3E48);
 
     return Stack(
       children: [
@@ -131,7 +131,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
                     children: [
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
-                        child: const Icon(Icons.arrow_back, color: Color(0xFF212121)),
+                        child: const Icon(Icons.arrow_back, color: Color(0xFF36151C)),
                       ),
                       const SizedBox(width: 12),
                       Text(
@@ -139,7 +139,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF212121),
+                          color: Color(0xFF36151C),
                         ),
                       ),
                     ],
@@ -185,7 +185,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
                                 l10n?.requiredForApplication ?? 'Required for your application',
                                 style: const TextStyle(
                                   fontSize: 15,
-                                  color: Color(0xFF616161),
+                                  color: Color(0xFF4B2127),
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -251,7 +251,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
                                           style: const TextStyle(
                                             fontSize: 16,
                                             fontWeight: FontWeight.w700,
-                                            color: Color(0xFF212121),
+                                            color: Color(0xFF36151C),
                                           ),
                                           overflow: TextOverflow.ellipsis,
                                         ),
@@ -438,20 +438,20 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF212121),
+                    color: Color(0xFF36151C),
                   ),
                 ),
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    const Icon(Icons.check, size: 12, color: Color(0xFF757575)),
+                    const Icon(Icons.check, size: 12, color: Color(0xFF4B2127)),
                     const SizedBox(width: 4),
                     Expanded(
                       child: Text(
                         subtitle,
                         style: const TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF757575),
+                          color: Color(0xFF4B2127),
                           fontWeight: FontWeight.w500,
                         ),
                         overflow: TextOverflow.ellipsis,
@@ -525,7 +525,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF212121),
+                        color: Color(0xFF36151C),
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -533,7 +533,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
                       subtitle,
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF757575),
+                        color: Color(0xFF4B2127),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -589,7 +589,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
                     ),
                     GestureDetector(
                       onTap: onAddTap,
-                      child: const Icon(Icons.close, size: 16, color: Color(0xFF757575)),
+                      child: const Icon(Icons.close, size: 16, color: Color(0xFF4B2127)),
                     ),
                   ],
                 ),
@@ -665,7 +665,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF212121),
+              color: Color(0xFF36151C),
             ),
             textAlign: TextAlign.center,
           ),
@@ -674,7 +674,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
             desc,
             style: const TextStyle(
               fontSize: 9,
-              color: Color(0xFF757575),
+              color: Color(0xFF4B2127),
               fontWeight: FontWeight.w500,
               height: 1.3,
             ),
@@ -690,15 +690,15 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE0E0E0))),
+        border: Border(top: BorderSide(color: Color(0xFFE5D5D8))),
       ),
       child: BottomNavigationBar(
         currentIndex: 1, // Applications tab is index 1
         onTap: (index) {},
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF6D4C41),
-        unselectedItemColor: const Color(0xFF9E9E9E),
+        selectedItemColor: const Color(0xFF7A3E48),
+        unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,
