@@ -8,8 +8,8 @@ class AppliedScholarshipsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFCF8F5);
-    final primaryBrown = const Color(0xFF6A4A3A);
+    final themeBg = const Color(0xFFFFF5F6);
+    final primaryBrown = const Color(0xFF7A3E48);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -17,13 +17,13 @@ class AppliedScholarshipsScreen extends StatelessWidget {
         backgroundColor: themeBg,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF212121)),
+          icon: const Icon(Icons.arrow_back, color: Color(0xFF36151C)),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
           l10n?.appliedScholarshipsTitle ?? 'Applied Scholarships',
           style: const TextStyle(
-            color: Color(0xFF212121),
+            color: Color(0xFF36151C),
             fontSize: 20,
             fontWeight: FontWeight.w600,
           ),
@@ -57,7 +57,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
                             letterSpacing: 1.5,
-                            color: Color(0xFF757575),
+                            color: Color(0xFF4B2127),
                           ),
                         ),
                       ),
@@ -65,7 +65,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFDECE2),
+                          color: const Color(0xFFFBE9EB),
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Row(
@@ -92,7 +92,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.w900,
-                      color: Color(0xFF212121),
+                      color: Color(0xFF36151C),
                       fontFamily: 'serif',
                     ),
                   ),
@@ -101,7 +101,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
                     l10n?.prefilledFromPassport ?? 'Pre-filled from your official Scholar Digital Passport',
                     style: const TextStyle(
                       fontSize: 14,
-                      color: Color(0xFF616161),
+                      color: Color(0xFF4B2127),
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -145,7 +145,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
                                         style: const TextStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w600,
-                                          color: Color(0xFF212121),
+                                          color: Color(0xFF36151C),
                                         ),
                                         overflow: TextOverflow.ellipsis,
                                       ),
@@ -159,7 +159,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
                                   fontSize: 10,
                                   fontWeight: FontWeight.w800,
                                   letterSpacing: 1.2,
-                                  color: Color(0xFF757575),
+                                  color: Color(0xFF4B2127),
                                 ),
                               ),
                             ],
@@ -230,7 +230,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
   }
 
   Widget _buildLedgerRow(String label, String value, AppLocalizations? l10n, {String? extraText}) {
-    final primaryBrown = const Color(0xFF6A4A3A);
+    final primaryBrown = const Color(0xFF7A3E48);
     
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
@@ -247,7 +247,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.2,
-                    color: Color(0xFF757575),
+                    color: Color(0xFF4B2127),
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -256,7 +256,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF212121),
+                      color: Color(0xFF36151C),
                     ),
                     children: [
                       TextSpan(text: value),
@@ -267,7 +267,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
-                            color: Color(0xFF757575),
+                            color: Color(0xFF4B2127),
                           ),
                         ),
                       ],
@@ -281,7 +281,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
-              color: const Color(0xFFFDECE2),
+              color: const Color(0xFFFBE9EB),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Row(
@@ -310,7 +310,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.0),
       child: Divider(
         height: 1,
-        color: Color(0xFFEEEEEE),
+        color: Color(0xFFE5D5D8),
       ),
     );
   }
@@ -319,7 +319,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE0E0E0))),
+        border: Border(top: BorderSide(color: Color(0xFFE5D5D8))),
       ),
       child: BottomNavigationBar(
         currentIndex: 1,
@@ -330,8 +330,8 @@ class AppliedScholarshipsScreen extends StatelessWidget {
         },
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF6D4C41),
-        unselectedItemColor: const Color(0xFF9E9E9E),
+        selectedItemColor: const Color(0xFF7A3E48),
+        unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,

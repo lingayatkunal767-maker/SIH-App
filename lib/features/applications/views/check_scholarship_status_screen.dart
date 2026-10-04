@@ -9,8 +9,8 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFCF8F5);
-    final primaryBrown = const Color(0xFF5D3F2E);
+    final themeBg = const Color(0xFFFFF5F6);
+    final primaryBrown = const Color(0xFF7A3E48);
     final lightBeige = const Color(0xFFFBF6F3);
     final mediumBeige = const Color(0xFFF3E8DF);
 
@@ -29,7 +29,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                     children: [
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
-                        child: const Icon(Icons.arrow_back, color: Color(0xFF212121)),
+                        child: const Icon(Icons.arrow_back, color: Color(0xFF36151C)),
                       ),
                       const SizedBox(width: 16),
                       Text(
@@ -37,7 +37,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF212121),
+                          color: Color(0xFF36151C),
                         ),
                       ),
                     ],
@@ -67,14 +67,14 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                         onTap: () => Navigator.pop(context),
                         child: Row(
                           children: [
-                            const Icon(Icons.arrow_back, size: 14, color: Color(0xFF5D3F2E)),
+                            const Icon(Icons.arrow_back, size: 14, color: Color(0xFF7A3E48)),
                             const SizedBox(width: 4),
                             Text(
                               l10n?.backToApplications ?? 'Back to Applications',
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF5D3F2E),
+                                color: Color(0xFF7A3E48),
                               ),
                             ),
                           ],
@@ -89,7 +89,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                           fontSize: 28,
                           fontFamily: 'Times New Roman',
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF212121),
+                          color: Color(0xFF36151C),
                           letterSpacing: -0.5,
                         ),
                       ),
@@ -99,7 +99,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w400,
-                          color: Color(0xFF616161),
+                          color: Color(0xFF4B2127),
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -152,7 +152,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w800,
-                                    color: Color(0xFF757575),
+                                    color: Color(0xFF4B2127),
                                     letterSpacing: 0.5,
                                   ),
                                 ),
@@ -164,7 +164,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF212121),
+                                color: Color(0xFF36151C),
                                 height: 1.3,
                               ),
                             ),
@@ -173,7 +173,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                               l10n?.academicYearLabel ?? 'Academic Year: AY 2024–25',
                               style: const TextStyle(
                                 fontSize: 13,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF4B2127),
                               ),
                             ),
                             const SizedBox(height: 4),
@@ -181,7 +181,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                               l10n?.applicationIdLabel ?? 'Application ID: #MOTA-2024-88412',
                               style: const TextStyle(
                                 fontSize: 13,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF4B2127),
                               ),
                             ),
                             const SizedBox(height: 16),
@@ -199,7 +199,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                                     style: const TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
-                                      color: Color(0xFF424242),
+                                      color: Color(0xFF36151C),
                                     ),
                                   ),
                                   Row(
@@ -255,7 +255,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF212121),
+                                color: Color(0xFF36151C),
                                 height: 1.3,
                               ),
                               textAlign: TextAlign.center,
@@ -266,7 +266,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w400,
-                                color: Color(0xFF616161),
+                                color: Color(0xFF4B2127),
                                 height: 1.4,
                               ),
                               textAlign: TextAlign.center,
@@ -353,7 +353,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE0E0E0))),
+        border: Border(top: BorderSide(color: Color(0xFFE5D5D8))),
       ),
       child: BottomNavigationBar(
         currentIndex: 1, // Applications tab
@@ -378,8 +378,8 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
         },
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF6A4A3A),
-        unselectedItemColor: const Color(0xFF9E9E9E),
+        selectedItemColor: const Color(0xFF7A3E48),
+        unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,
