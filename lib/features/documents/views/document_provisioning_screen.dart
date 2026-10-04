@@ -47,7 +47,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
   static const Color _softPink = Color(0xFFFBE9EB);
   static const Color _borderColor = Color(0xFFE5D5D8);
   static const Color _textDark = Color(0xFF36151C);
-  static const Color _textMid = Color(0xFF7A5C61);
+  static const Color _textMid = Color(0xFF4B2127);
 
   String _selectedDocumentKey = 'docAadhar';
   final List<UploadedDoc> _uploadedDocs = [];

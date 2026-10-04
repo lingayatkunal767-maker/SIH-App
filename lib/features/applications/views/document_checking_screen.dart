@@ -81,7 +81,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF7A5C61),
+                              color: Color(0xFF4B2127),
                               letterSpacing: 1.0,
                             ),
                           ),
@@ -200,7 +200,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFF7A5C61),
+                                color: Color(0xFF4B2127),
                               ),
                               textAlign: TextAlign.center,
                             ),
@@ -290,7 +290,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF7A5C61),
+                                color: Color(0xFF4B2127),
                                 letterSpacing: 0.5,
                               ),
                             ),
@@ -416,7 +416,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
-                  color: isPending ? const Color(0xFF7A5C61) : const Color(0xFF36151C),
+                  color: isPending ? const Color(0xFF4B2127) : const Color(0xFF36151C),
                 ),
               ),
               const SizedBox(height: 4),
@@ -425,7 +425,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
-                  color: isPending ? const Color(0xFF7A5C61) : const Color(0xFF36151C),
+                  color: isPending ? const Color(0xFF4B2127) : const Color(0xFF36151C),
                 ),
               ),
               if (!isLast) const SizedBox(height: 16),
@@ -448,7 +448,7 @@ class DocumentCheckingScreen extends StatelessWidget {
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
         selectedItemColor: const Color(0xFF7A3E48),
-        unselectedItemColor: const Color(0xFF7A5C61),
+        unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,

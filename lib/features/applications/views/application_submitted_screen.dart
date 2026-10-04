@@ -8,8 +8,10 @@ class ApplicationSubmittedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFCF8F5);
-    final primaryBrown = const Color(0xFF6A4A3A);
+    final themeBg = const Color(0xFFFDF9F7);
+    final roseCopper = const Color(0xFF4B2127);
+    final greenColor = const Color(0xFF4C8561);
+    final textColor = const Color(0xFF2C151B);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -22,30 +24,28 @@ class ApplicationSubmittedScreen extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  Text(
+                    l10n?.appliedScholarshipsTitle ?? 'Applied Scholarships',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      color: textColor,
+                      fontFamily: 'Times New Roman',
+                    ),
+                  ),
                   Row(
                     children: [
-                      GestureDetector(
-                        onTap: () => Navigator.popUntil(context, (route) => route.isFirst),
-                        child: const Icon(Icons.arrow_back, color: Color(0xFF212121)),
-                      ),
-                      const SizedBox(width: 16),
-                      Text(
-                        l10n?.appliedScholarshipsTitle ?? 'Applied Scholarships',
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF212121),
+                      Icon(Icons.notifications_none, color: textColor, size: 24),
+                      const SizedBox(width: 12),
+                      Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: const BoxDecoration(
+                          color: Color(0xFFF0E5DE),
+                          shape: BoxShape.circle,
                         ),
+                        child: Icon(Icons.school, color: roseCopper, size: 20),
                       ),
                     ],
-                  ),
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFEFE6DD),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(Icons.account_balance, color: Color(0xFF4E342E), size: 20),
                   ),
                 ],
               ),
@@ -54,88 +54,50 @@ class ApplicationSubmittedScreen extends StatelessWidget {
             Expanded(
               child: SingleChildScrollView(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: Column(
                     children: [
-                      const SizedBox(height: 16),
-                      // Icon Block
-                      Stack(
-                        alignment: Alignment.topRight,
-                        children: [
-                          Container(
-                            width: 80,
-                            height: 80,
-                            margin: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFEBE0D6),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Center(
-                              child: Container(
-                                width: 50,
-                                height: 50,
-                                decoration: const BoxDecoration(
-                                  color: Colors.white,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Center(
-                                  child: Container(
-                                    width: 34,
-                                    height: 34,
-                                    decoration: const BoxDecoration(
-                                      color: Color(0xFF4E342E),
-                                      shape: BoxShape.circle,
-                                    ),
-                                    child: const Icon(Icons.check, color: Colors.white, size: 20),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            top: 0,
-                            right: 0,
-                            child: Container(
-                              padding: const EdgeInsets.all(4),
-                              decoration: const BoxDecoration(
-                                color: Color(0xFFF3E8DF),
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(Icons.verified, color: Color(0xFF4E342E), size: 14),
-                            ),
-                          ),
-                        ],
+                      const SizedBox(height: 24),
+                      // Green Checkmark Box
+                      Container(
+                        width: 72,
+                        height: 72,
+                        decoration: BoxDecoration(
+                          color: greenColor,
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        child: const Center(
+                          child: Icon(Icons.check, color: Colors.white, size: 40),
+                        ),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 20),
 
                       // Title
                       Text(
                         l10n?.applicationSubmittedTitle ?? 'Application Submitted',
-                        style: const TextStyle(
-                          fontSize: 26,
+                        style: TextStyle(
+                          fontSize: 22,
                           fontFamily: 'Times New Roman',
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF212121),
-                          letterSpacing: -0.5,
+                          color: textColor,
                         ),
                         textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
                       
                       // Subtitle
                       Text(
-                        l10n?.applicationSubmittedDesc ?? 'Your scholarship application has been successfully submitted to the Ministry of Tribal Affairs.',
+                        '${l10n?.postMatricScholarship ?? 'Post-Matric Scholarship'} • ${l10n?.ay202425Pill ?? 'AY 2024-25'}',
                         style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w400,
-                          color: Color(0xFF616161),
-                          height: 1.4,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF4B2127),
                         ),
                         textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: 32),
+                      const SizedBox(height: 24),
 
-                      // Card
+                      // First Card (Details)
                       Container(
                         decoration: BoxDecoration(
                           color: Colors.white,
@@ -151,92 +113,64 @@ class ApplicationSubmittedScreen extends StatelessWidget {
                         child: Column(
                           children: [
                             _buildInfoRow(
-                              l10n?.scholarshipLabel ?? 'Scholarship',
-                              l10n?.postMatricScholarship ?? 'Post-Matric Scholarship',
-                              trailing: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFF3E8DF),
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                child: Text(
-                                  l10n?.ay202425Pill ?? 'AY 2024–25',
-                                  style: const TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFF4E342E),
-                                  ),
-                                ),
-                              ),
+                              l10n?.applicationId ?? 'Application ID',
+                              'MOTA-PMS-2024-8921',
+                              isBold: true,
+                              trailingIcon: Icons.copy_outlined,
                             ),
                             _buildDivider(),
                             _buildInfoRow(
-                              l10n?.applicationId ?? 'Application ID',
-                              'APP-2024-884920',
-                              trailing: GestureDetector(
-                                onTap: () {},
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFFDF7F2),
-                                    borderRadius: BorderRadius.circular(6),
-                                    border: Border.all(color: const Color(0xFFF0E5DE)),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      const Icon(Icons.copy, size: 12, color: Color(0xFF6A4A3A)),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        l10n?.copyBtn ?? 'Copy',
-                                        style: const TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w600,
-                                          color: Color(0xFF6A4A3A),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
+                              l10n?.scholarshipLabel ?? 'Scholarship',
+                              l10n?.postMatricScholarship ?? 'Post-Matric Scholarship',
+                            ),
+                            _buildDivider(),
+                            _buildInfoRow(
+                              l10n?.submittedOnLabel ?? 'Submitted on',
+                              '18 Oct 2024',
                             ),
                             _buildDivider(),
                             _buildInfoRow(
                               l10n?.statusLabel ?? 'Status',
-                              '',
-                              trailing: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFF3E8DF),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    const Icon(Icons.check, color: Color(0xFF4E342E), size: 12),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      l10n?.submittedStatusPill ?? 'SUBMITTED',
-                                      style: const TextStyle(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w800,
-                                        color: Color(0xFF4E342E),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            _buildDivider(),
-                            _buildInfoRow(
-                              l10n?.submittedOnLabel ?? 'Submitted On',
-                              l10n?.todayTime ?? 'Today, 10:45 AM',
+                              l10n?.stepSubmitted ?? 'Submitted',
+                              statusColor: greenColor,
                               isLast: true,
                             ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 32),
+                      const SizedBox(height: 16),
+
+                      // Second Card (Lifecycle)
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.02),
+                              blurRadius: 8,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Application Lifecycle',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: textColor,
+                              ),
+                            ),
+                            const SizedBox(height: 24),
+                            _buildStepper(greenColor, l10n),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 24),
 
                       // Buttons
                       SizedBox(
@@ -252,26 +186,19 @@ class ApplicationSubmittedScreen extends StatelessWidget {
                             );
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: primaryBrown,
+                            backgroundColor: roseCopper,
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
+                              borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                l10n?.viewApplicationBtn ?? 'View Application',
-                                style: const TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              const Icon(Icons.arrow_forward, size: 18),
-                            ],
+                          child: Text(
+                            l10n?.viewApplicationBtn ?? 'View Application',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ),
@@ -279,48 +206,25 @@ class ApplicationSubmittedScreen extends StatelessWidget {
                       SizedBox(
                         width: double.infinity,
                         height: 52,
-                        child: ElevatedButton(
+                        child: OutlinedButton(
                           onPressed: () => Navigator.popUntil(context, (route) => route.isFirst),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFFFDF7F2),
-                            foregroundColor: primaryBrown,
-                            elevation: 0,
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: roseCopper,
+                            side: BorderSide(color: roseCopper.withOpacity(0.5)),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
+                              borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: Text(
-                            l10n?.doneBtn ?? 'Done',
-                            style: const TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
+                          child: const Text(
+                            'Go to Home',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
                       ),
                       const SizedBox(height: 32),
-
-                      // Footer
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(Icons.account_balance, size: 14, color: Color(0xFF9E9E9E)),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              l10n?.motaGovIndiaFooter ?? 'MINISTRY OF TRIBAL AFFAIRS • GOVERNMENT OF INDIA',
-                              style: const TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w700,
-                                color: Color(0xFF9E9E9E),
-                                letterSpacing: 0.5,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 48),
                     ],
                   ),
                 ),
@@ -329,7 +233,7 @@ class ApplicationSubmittedScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: _buildBottomNav(l10n),
+      bottomNavigationBar: _buildBottomNav(l10n, roseCopper),
     );
   }
 
@@ -341,67 +245,155 @@ class ApplicationSubmittedScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoRow(String label, String value, {Widget? trailing, bool isLast = false}) {
+  Widget _buildInfoRow(String label, String value, {bool isBold = false, IconData? trailingIcon, Color? statusColor, bool isLast = false}) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, 16, 16, isLast ? 16 : 12),
+      padding: EdgeInsets.fromLTRB(16, 16, 16, isLast ? 16 : 16),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            flex: 2,
+            child: Text(
+              label,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                color: Color(0xFF4B2127),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            flex: 3,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Text(
-                  label,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF616161),
-                  ),
-                ),
-                if (value.isNotEmpty) const SizedBox(height: 6),
-                if (value.isNotEmpty)
-                  Text(
-                    value,
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF212121),
+                if (statusColor != null) ...[
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: statusColor,
+                      shape: BoxShape.circle,
                     ),
                   ),
+                  const SizedBox(width: 6),
+                ],
+                Flexible(
+                  child: Text(
+                    value,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: isBold || statusColor != null ? FontWeight.w600 : FontWeight.w500,
+                      color: statusColor ?? const Color(0xFF2C151B),
+                    ),
+                    textAlign: TextAlign.right,
+                  ),
+                ),
+                if (trailingIcon != null) ...[
+                  const SizedBox(width: 6),
+                  Icon(trailingIcon, size: 16, color: const Color(0xFF4B2127)),
+                ],
               ],
             ),
           ),
-          if (trailing != null) trailing,
-          if (trailing == null && value.isNotEmpty && value != 'APP-2024-884920' && value != 'Post-Matric Scholarship')
-            Text(
-              value,
-              style: const TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-                color: Color(0xFF212121),
-              ),
-            ),
         ],
       ),
     );
   }
 
-  Widget _buildBottomNav(AppLocalizations? l10n) {
+  Widget _buildStepper(Color activeColor, AppLocalizations? l10n) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildStepItem(l10n?.stepSubmitted ?? 'Submitted', true, true, false, activeColor),
+        _buildStepItem(l10n?.stepVerification ?? 'Verification', false, false, false, activeColor),
+        _buildStepItem(l10n?.stepSanction ?? 'Sanction', false, false, false, activeColor),
+        _buildStepItem(l10n?.stepPayment ?? 'Payment', false, false, true, activeColor),
+      ],
+    );
+  }
+
+  Widget _buildStepItem(String title, bool isCompleted, bool isFirst, bool isLast, Color activeColor) {
+    final inactiveColor = const Color(0xFFE5D5D8);
+    const circleSize = 24.0;
+    
+    return Expanded(
+      child: Column(
+        children: [
+          Row(
+            children: [
+              // Left line
+              Expanded(
+                child: Container(
+                  height: 1,
+                  color: isFirst ? Colors.transparent : inactiveColor,
+                ),
+              ),
+              // Circle
+              Container(
+                width: circleSize,
+                height: circleSize,
+                decoration: BoxDecoration(
+                  color: isCompleted ? activeColor : Colors.white,
+                  shape: BoxShape.circle,
+                  border: isCompleted ? null : Border.all(color: inactiveColor, width: 2),
+                ),
+                child: isCompleted
+                    ? const Icon(Icons.check, color: Colors.white, size: 16)
+                    : Center(
+                        child: Container(
+                          width: 6,
+                          height: 6,
+                          decoration: BoxDecoration(
+                            color: inactiveColor,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ),
+              ),
+              // Right line
+              Expanded(
+                child: Container(
+                  height: 1,
+                  color: isLast ? Colors.transparent : inactiveColor,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: isCompleted ? FontWeight.w600 : FontWeight.w500,
+              color: isCompleted ? activeColor : const Color(0xFF4B2127),
+            ),
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBottomNav(AppLocalizations? l10n, Color roseCopper) {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE0E0E0))),
+        border: Border(top: BorderSide(color: Color(0xFFF0E5DE))),
       ),
       child: BottomNavigationBar(
         currentIndex: 1, // Applications tab
         onTap: (index) {},
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF6D4C41),
-        unselectedItemColor: const Color(0xFF9E9E9E),
-        selectedFontSize: 10,
-        unselectedFontSize: 10,
+        selectedItemColor: roseCopper,
+        unselectedItemColor: const Color(0xFF4B2127),
+        selectedFontSize: 11,
+        unselectedFontSize: 11,
         elevation: 0,
         items: [
           BottomNavigationBarItem(
@@ -410,8 +402,8 @@ class ApplicationSubmittedScreen extends StatelessWidget {
             label: l10n?.navHome ?? 'Home',
           ),
           BottomNavigationBarItem(
-            icon: const Icon(Icons.description_outlined),
-            activeIcon: const Icon(Icons.description),
+            icon: const Icon(Icons.check_circle_outline),
+            activeIcon: const Icon(Icons.check_circle),
             label: l10n?.navApplications ?? 'Applied',
           ),
           BottomNavigationBarItem(

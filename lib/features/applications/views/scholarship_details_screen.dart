@@ -12,7 +12,7 @@ class ScholarshipDetailsScreen extends StatelessWidget {
     final themeBg = const Color(0xFFFFF5F6);
     final primaryRed = const Color(0xFF7A3E48);
     final textDark = const Color(0xFF36151C);
-    final textMid = const Color(0xFF7A5C61);
+    final textMid = const Color(0xFF4B2127);
     final softPink = const Color(0xFFFBE9EB);
     final borderColor = const Color(0xFFE5D5D8);
 

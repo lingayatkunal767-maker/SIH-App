@@ -39,7 +39,7 @@ class DigivaultSelectionScreen extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
-                color: Color(0xFF7A5C61),
+                color: Color(0xFF4B2127),
               ),
             ),
             const SizedBox(height: 16),
@@ -110,7 +110,7 @@ class DigivaultSelectionScreen extends StatelessWidget {
                     subtitle,
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF7A5C61),
+                      color: Color(0xFF4B2127),
                       fontWeight: FontWeight.w500,
                     ),
                   ),

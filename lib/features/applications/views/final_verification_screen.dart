@@ -93,7 +93,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF7A5C61),
+                          color: Color(0xFF4B2127),
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -283,14 +283,14 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.lock_outline, size: 14, color: Color(0xFF7A5C61)),
+                          const Icon(Icons.lock_outline, size: 14, color: Color(0xFF4B2127)),
                           const SizedBox(width: 6),
                           Text(
                             l10n?.dbtEnabledUnderPfms ?? 'Direct Benefit Transfer (DBT) enabled under PFMS',
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w500,
-                              color: Color(0xFF7A5C61),
+                              color: Color(0xFF4B2127),
                             ),
                           ),
                         ],
@@ -352,7 +352,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                   subtitle,
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Color(0xFF7A5C61),
+                    color: Color(0xFF4B2127),
                     fontWeight: FontWeight.w500,
                   ),
                   maxLines: 1,
@@ -401,7 +401,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
         selectedItemColor: const Color(0xFF7A3E48),
-        unselectedItemColor: const Color(0xFF7A5C61),
+        unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,

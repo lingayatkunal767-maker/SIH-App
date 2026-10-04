@@ -35,7 +35,7 @@ class EligibilityRadarScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,
-                  color: Color(0xFF7A5C61),
+                  color: Color(0xFF4B2127),
                 ),
               ),
             ),

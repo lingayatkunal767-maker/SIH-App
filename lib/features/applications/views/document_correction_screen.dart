@@ -38,7 +38,7 @@ class DocumentCorrectionScreen extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF7A5C61),
+                            color: Color(0xFF4B2127),
                             letterSpacing: 1.0,
                           ),
                         ),
@@ -86,7 +86,7 @@ class DocumentCorrectionScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF7A5C61),
+                                color: Color(0xFF4B2127),
                                 letterSpacing: 1.0,
                               ),
                             ),
@@ -151,7 +151,7 @@ class DocumentCorrectionScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF7A5C61),
+                                color: Color(0xFF4B2127),
                                 letterSpacing: 1.0,
                               ),
                             ),
@@ -173,7 +173,7 @@ class DocumentCorrectionScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF7A5C61),
+                                color: Color(0xFF4B2127),
                                 letterSpacing: 1.0,
                               ),
                             ),
@@ -249,7 +249,7 @@ class DocumentCorrectionScreen extends StatelessWidget {
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
         selectedItemColor: const Color(0xFF7A3E48),
-        unselectedItemColor: const Color(0xFF7A5C61),
+        unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,

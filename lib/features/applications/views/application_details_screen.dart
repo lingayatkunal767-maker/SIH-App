@@ -9,8 +9,8 @@ class ApplicationDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFCF8F5);
-    final primaryBrown = const Color(0xFF5D3F2E);
+    final themeBg = const Color(0xFFFFF5F6);
+    final primaryBrown = const Color(0xFF7A3E48);
     final greenColor = const Color(0xFF2E8B57);
 
     return Scaffold(
@@ -28,7 +28,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                     children: [
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
-                        child: const Icon(Icons.arrow_back, color: Color(0xFF212121)),
+                        child: const Icon(Icons.arrow_back, color: Color(0xFF36151C)),
                       ),
                       const SizedBox(width: 16),
                       Text(
@@ -36,7 +36,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF212121),
+                          color: Color(0xFF36151C),
                         ),
                       ),
                     ],
@@ -87,7 +87,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                       style: const TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.w800,
-                                        color: Color(0xFF757575),
+                                        color: Color(0xFF4B2127),
                                         letterSpacing: 1.0,
                                       ),
                                     ),
@@ -97,7 +97,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.w700,
-                                        color: Color(0xFF212121),
+                                        color: Color(0xFF36151C),
                                       ),
                                     ),
                                   ],
@@ -105,7 +105,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                 Container(
                                   padding: const EdgeInsets.all(8),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFEBE0D6),
+                                    color: const Color(0xFFFBE9EB),
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: const Icon(Icons.account_balance, color: Color(0xFF4E342E), size: 20),
@@ -123,7 +123,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                         style: const TextStyle(
                                           fontSize: 12,
                                           fontWeight: FontWeight.w700,
-                                          color: Color(0xFF757575),
+                                          color: Color(0xFF4B2127),
                                         ),
                                       ),
                                       const TextSpan(
@@ -131,18 +131,18 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                         style: TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.w700,
-                                          color: Color(0xFF212121),
+                                          color: Color(0xFF36151C),
                                         ),
                                       ),
                                     ],
                                   ),
                                 ),
-                                const Icon(Icons.copy, size: 14, color: Color(0xFF757575)),
+                                const Icon(Icons.copy, size: 14, color: Color(0xFF4B2127)),
                                 const Spacer(),
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFEBE0D6),
+                                    color: const Color(0xFFFBE9EB),
                                     borderRadius: BorderRadius.circular(16),
                                   ),
                                   child: Row(
@@ -187,7 +187,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFF212121),
+                                    color: Color(0xFF36151C),
                                   ),
                                 ),
                                 Container(
@@ -201,7 +201,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                     style: const TextStyle(
                                       fontSize: 10,
                                       fontWeight: FontWeight.w700,
-                                      color: Color(0xFF6A4A3A),
+                                      color: Color(0xFF7A3E48),
                                     ),
                                   ),
                                 ),
@@ -213,7 +213,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w400,
-                                color: Color(0xFF757575),
+                                color: Color(0xFF4B2127),
                               ),
                             ),
                             const SizedBox(height: 24),
@@ -268,7 +268,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF212121),
+                                color: Color(0xFF36151C),
                               ),
                             ),
                             const SizedBox(height: 4),
@@ -277,7 +277,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w400,
-                                color: Color(0xFF757575),
+                                color: Color(0xFF4B2127),
                               ),
                             ),
                             const SizedBox(height: 24),
@@ -305,7 +305,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                               style: const TextStyle(
                                                 fontSize: 18,
                                                 fontWeight: FontWeight.w800,
-                                                color: Color(0xFF212121),
+                                                color: Color(0xFF36151C),
                                               ),
                                             ),
                                             Text(
@@ -313,7 +313,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                               style: const TextStyle(
                                                 fontSize: 9,
                                                 fontWeight: FontWeight.w700,
-                                                color: Color(0xFF757575),
+                                                color: Color(0xFF4B2127),
                                               ),
                                             ),
                                           ],
@@ -361,14 +361,14 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFF212121),
+                                    color: Color(0xFF36151C),
                                   ),
                                 ),
                                 Container(
                                   width: 24,
                                   height: 24,
                                   decoration: const BoxDecoration(
-                                    color: Color(0xFF5D3F2E),
+                                    color: Color(0xFF7A3E48),
                                     shape: BoxShape.circle,
                                   ),
                                   child: const Center(
@@ -388,7 +388,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                               l10n?.whatDoINeedToFix ?? 'What do I need to fix?',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF757575),
+                                color: Color(0xFF4B2127),
                               ),
                             ),
                             const SizedBox(height: 16),
@@ -401,7 +401,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                               child: Row(
                                 children: [
                                   const Icon(Icons.warning_amber_rounded,
-                                      color: Color(0xFF5D3F2E), size: 20),
+                                      color: Color(0xFF7A3E48), size: 20),
                                   const SizedBox(width: 12),
                                   Expanded(
                                     child: Text(
@@ -409,7 +409,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                       style: const TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w600,
-                                        color: Color(0xFF212121),
+                                        color: Color(0xFF36151C),
                                       ),
                                     ),
                                   ),
@@ -421,7 +421,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                               l10n?.needsCorrection ?? 'Needs correction',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF757575),
+                                color: Color(0xFF4B2127),
                               ),
                             ),
                             const SizedBox(height: 12),
@@ -493,7 +493,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                     style: const TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w700,
-                                      color: Color(0xFF212121),
+                                      color: Color(0xFF36151C),
                                     ),
                                   ),
                                   const SizedBox(height: 2),
@@ -501,13 +501,13 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                     l10n?.documentsSummary ?? '4 ready · 1 need...',
                                     style: const TextStyle(
                                       fontSize: 13,
-                                      color: Color(0xFF757575),
+                                      color: Color(0xFF4B2127),
                                     ),
                                   ),
                                 ],
                               ),
                             ),
-                            const Icon(Icons.chevron_right, color: Color(0xFF757575)),
+                            const Icon(Icons.chevron_right, color: Color(0xFF4B2127)),
                           ],
                         ),
                       ),
@@ -535,7 +535,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                     style: const TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w700,
-                                      color: Color(0xFF212121),
+                                      color: Color(0xFF36151C),
                                     ),
                                   ),
                                   const SizedBox(height: 2),
@@ -543,13 +543,13 @@ class ApplicationDetailsScreen extends StatelessWidget {
                                     l10n?.notPaidYet ?? 'Not paid yet',
                                     style: const TextStyle(
                                       fontSize: 13,
-                                      color: Color(0xFF757575),
+                                      color: Color(0xFF4B2127),
                                     ),
                                   ),
                                 ],
                               ),
                             ),
-                            const Icon(Icons.chevron_right, color: Color(0xFF757575)),
+                            const Icon(Icons.chevron_right, color: Color(0xFF4B2127)),
                           ],
                         ),
                       ),
@@ -597,8 +597,8 @@ class ApplicationDetailsScreen extends StatelessWidget {
     bool isCurrent = false,
     bool isPending = false,
   }) {
-    final defaultColor = const Color(0xFFE0E0E0);
-    final dotColor = color ?? (isPending ? const Color(0xFFEBE0D6) : defaultColor);
+    final defaultColor = const Color(0xFFE5D5D8);
+    final dotColor = color ?? (isPending ? const Color(0xFFFBE9EB) : defaultColor);
     final lineColor = isCompleted ? color ?? defaultColor : defaultColor;
     
     return Row(
@@ -665,7 +665,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: isCurrent || isCompleted ? FontWeight.w700 : FontWeight.w500,
-                    color: isCurrent || isCompleted ? const Color(0xFF212121) : const Color(0xFF757575),
+                    color: isCurrent || isCompleted ? const Color(0xFF36151C) : const Color(0xFF4B2127),
                   ),
                 ),
                 if (subtitle != null) ...[
@@ -674,7 +674,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
                     subtitle,
                     style: const TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF757575),
+                      color: Color(0xFF4B2127),
                     ),
                   ),
                 ],
@@ -700,7 +700,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
           style: TextStyle(
             fontSize: 13,
             fontWeight: isReady ? FontWeight.w600 : FontWeight.w700,
-            color: isReady ? const Color(0xFF212121) : color,
+            color: isReady ? const Color(0xFF36151C) : color,
           ),
         ),
       ],
@@ -711,7 +711,7 @@ class ApplicationDetailsScreen extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE0E0E0))),
+        border: Border(top: BorderSide(color: Color(0xFFE5D5D8))),
       ),
       child: BottomNavigationBar(
         currentIndex: 1, // Applications tab
@@ -736,8 +736,8 @@ class ApplicationDetailsScreen extends StatelessWidget {
         },
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF6A4A3A),
-        unselectedItemColor: const Color(0xFF9E9E9E),
+        selectedItemColor: const Color(0xFF7A3E48),
+        unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,
