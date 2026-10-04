@@ -139,7 +139,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                         style: const TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF7A5C61),
+                          color: Color(0xFF4B2127),
                           letterSpacing: 1.0,
                         ),
                       ),
@@ -160,7 +160,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w400,
-                          color: Color(0xFF7A5C61),
+                          color: Color(0xFF4B2127),
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -171,7 +171,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF7A5C61),
+                          color: Color(0xFF4B2127),
                           letterSpacing: 1.0,
                         ),
                       ),
@@ -215,7 +215,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF7A5C61),
+                                color: Color(0xFF4B2127),
                                 letterSpacing: 1.0,
                               ),
                             ),
@@ -278,11 +278,11 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                                           style: const TextStyle(
                                             fontSize: 12,
                                             fontWeight: FontWeight.w600,
-                                            color: Color(0xFF7A5C61),
+                                            color: Color(0xFF4B2127),
                                           ),
                                         ),
                                         const SizedBox(width: 4),
-                                        const Text('•', style: TextStyle(color: Color(0xFF7A5C61))),
+                                        const Text('•', style: TextStyle(color: Color(0xFF4B2127))),
                                         const SizedBox(width: 4),
                                         Text(
                                           _documentSource == 'digivault'
@@ -382,7 +382,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF7A5C61),
+                            color: Color(0xFF4B2127),
                             height: 1.4,
                           ),
                           textAlign: TextAlign.center,
@@ -457,7 +457,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF7A5C61),
+                      color: Color(0xFF4B2127),
                     ),
                   ),
                 ],
@@ -524,7 +524,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
-                            color: Color(0xFF7A5C61),
+                            color: Color(0xFF4B2127),
                           ),
                         ),
                       ],
@@ -619,7 +619,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
         selectedItemColor: const Color(0xFF7A3E48),
-        unselectedItemColor: const Color(0xFF7A5C61),
+        unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,
