@@ -82,7 +82,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                       l10n?.selectScholarshipScheme ?? 'Select a scholarship scheme to continue',
                       style: const TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF7A5C61),
+                        color: Color(0xFF4B2127),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -270,7 +270,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF7A5C61),
+                      color: Color(0xFF4B2127),
                     ),
                   ),
                 ],
@@ -313,7 +313,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
         selectedItemColor: const Color(0xFF7A3E48),
-        unselectedItemColor: const Color(0xFF7A5C61),
+        unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,
