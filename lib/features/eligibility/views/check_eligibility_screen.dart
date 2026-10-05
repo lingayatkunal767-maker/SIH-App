@@ -9,10 +9,10 @@ class CheckEligibilityScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final themeBg = const Color(0xFFFDF9F7);
-    final roseCopper = const Color(0xFF4B2127);
-    final darkRose = const Color(0xFF7A3E48);
+    final roseCopper = const Color(0xFF5D2A33);
+    final darkRose = const Color(0xFF5D2A33);
     final textColor = const Color(0xFF2C151B);
-    final textMid = const Color(0xFF4B2127);
+    final textMid = const Color(0xFF5D2A33);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -323,7 +323,7 @@ class CheckEligibilityScreen extends StatelessWidget {
   }
 
   Widget _buildProfileRow(String title, String status, IconData icon, bool isVerified) {
-    final darkRose = const Color(0xFF7A3E48);
+    final darkRose = const Color(0xFF5D2A33);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
@@ -385,7 +385,7 @@ class CheckEligibilityScreen extends StatelessWidget {
   }
 
   Widget _buildSchemeItem(String title, String subtitle, IconData icon) {
-    final darkRose = const Color(0xFF7A3E48);
+    final darkRose = const Color(0xFF5D2A33);
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
@@ -412,7 +412,7 @@ class CheckEligibilityScreen extends StatelessWidget {
                   subtitle,
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Color(0xFF4B2127),
+                    color: Color(0xFF5D2A33),
                   ),
                 ),
               ],

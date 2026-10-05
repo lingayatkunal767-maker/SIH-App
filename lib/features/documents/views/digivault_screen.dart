@@ -12,7 +12,7 @@ class DigivaultScreen extends StatefulWidget {
 }
 
 class _DigivaultScreenState extends State<DigivaultScreen> {
-  static const Color _primaryRed = Color(0xFF7A3E48);
+  static const Color _primaryRed = Color(0xFF5D2A33);
   static const Color _bgColor = Color(0xFFFFF5F6);
   static const Color _cardBg = Colors.white;
   static const Color _softPink = Color(0xFFFBE9EB);

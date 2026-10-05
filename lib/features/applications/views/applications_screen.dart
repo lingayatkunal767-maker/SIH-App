@@ -12,7 +12,7 @@ class ApplicationsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final themeBg = const Color(0xFFFFF5F6);
-    final primaryBrown = const Color(0xFF7A3E48);
+    final primaryBrown = const Color(0xFF5D2A33);
     
     return Scaffold(
       backgroundColor: themeBg,
@@ -45,7 +45,7 @@ class ApplicationsScreen extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF4B2127),
+                              color: Color(0xFF5D2A33),
                               letterSpacing: 0.5,
                             ),
                           ),
@@ -99,7 +99,7 @@ class ApplicationsScreen extends StatelessWidget {
                         l10n?.trackManageScholarships ?? 'Track & manage your scholarships',
                         style: const TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF4B2127),
+                          color: Color(0xFF5D2A33),
                         ),
                       ),
                     ],
@@ -111,7 +111,7 @@ class ApplicationsScreen extends StatelessWidget {
                       border: Border.all(color: const Color(0xFFE5D5D8)),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(Icons.search, color: Color(0xFF4B2127)),
+                    child: const Icon(Icons.search, color: Color(0xFF5D2A33)),
                   ),
                 ],
               ),
@@ -159,7 +159,7 @@ class ApplicationsScreen extends StatelessWidget {
                     l10n?.startApplyingForNew ?? 'Start applying for a new scholarship scheme',
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF4B2127),
+                      color: Color(0xFF5D2A33),
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -200,7 +200,7 @@ class ApplicationsScreen extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF4B2127),
+                      color: Color(0xFF5D2A33),
                     ),
                   ),
                 ],
@@ -240,7 +240,7 @@ class ApplicationsScreen extends StatelessWidget {
                                 l10n?.ay202425MotaScheme ?? 'AY 2024–25 • MoTA Scheme',
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  color: Color(0xFF4B2127),
+                                  color: Color(0xFF5D2A33),
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -287,7 +287,7 @@ class ApplicationsScreen extends StatelessWidget {
                                 l10n?.applicationId ?? 'Application ID',
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  color: Color(0xFF4B2127),
+                                  color: Color(0xFF5D2A33),
                                 ),
                               ),
                               const Text(
@@ -308,7 +308,7 @@ class ApplicationsScreen extends StatelessWidget {
                                 l10n?.submittedOn ?? 'Submitted on',
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  color: Color(0xFF4B2127),
+                                  color: Color(0xFF5D2A33),
                                 ),
                               ),
                               const Text(
@@ -401,7 +401,7 @@ class ApplicationsScreen extends StatelessWidget {
                                 l10n?.ay202425HigherEd ?? 'AY 2024–25 • Higher Education',
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  color: Color(0xFF4B2127),
+                                  color: Color(0xFF5D2A33),
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -456,7 +456,7 @@ class ApplicationsScreen extends StatelessWidget {
                                   l10n?.infoSavedSafely ?? 'Your entered information is saved safely.',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF4B2127),
+                                    color: Color(0xFF5D2A33),
                                   ),
                                 ),
                               ],
@@ -519,8 +519,8 @@ class ApplicationsScreen extends StatelessWidget {
         onTap: onNavigate,
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF7A3E48),
-        unselectedItemColor: const Color(0xFF4B2127),
+        selectedItemColor: const Color(0xFF5D2A33),
+        unselectedItemColor: const Color(0xFF5D2A33),
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,
@@ -574,12 +574,12 @@ class ApplicationsScreen extends StatelessWidget {
     return Container(
       height: 2,
       margin: const EdgeInsets.only(top: 12),
-      color: isCompleted ? const Color(0xFF7A3E48) : const Color(0xFFE5D5D8),
+      color: isCompleted ? const Color(0xFF5D2A33) : const Color(0xFFE5D5D8),
     );
   }
 
   Widget _buildStep(String label, {required StepState state, bool isFirst = false, bool isLast = false}) {
-    final primaryBrown = const Color(0xFF7A3E48);
+    final primaryBrown = const Color(0xFF5D2A33);
     
     Widget circle;
     if (state == StepState.completed) {
@@ -633,7 +633,7 @@ class ApplicationsScreen extends StatelessWidget {
           style: TextStyle(
             fontSize: 10,
             fontWeight: state != StepState.pending ? FontWeight.w700 : FontWeight.w500,
-            color: state != StepState.pending ? primaryBrown : const Color(0xFF4B2127),
+            color: state != StepState.pending ? primaryBrown : const Color(0xFF5D2A33),
           ),
         ),
       ],
