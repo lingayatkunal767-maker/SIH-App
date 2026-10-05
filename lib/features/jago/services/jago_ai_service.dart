@@ -12,7 +12,7 @@ class JagoAIService {
   JagoAIService({JagoRepository? repository})
       : _repository = repository ?? JagoRepository();
 
-  /// Hybrid message response generator
+  /// Hybrid message response generator with live Supabase database grounding
   Future<ChatMessage> getResponse({
     required String query,
     required String languageCode,
@@ -21,6 +21,8 @@ class JagoAIService {
   }) async {
     final cleanQuery = query.toLowerCase().trim();
     final lang = languageCode.toUpperCase();
+    String intent = 'GENERAL';
+    ChatMessage response;
 
     // 1. Check for live application status queries
     if (_matchesPattern(cleanQuery, [
@@ -39,14 +41,12 @@ class JagoAIService {
       'நிலை',
       'சரிபார்ப்பு',
     ])) {
-      return _generateStatusResponse(
+      intent = 'APPLICATION_STATUS';
+      response = await _generateStatusResponse(
         lang: lang,
         onReviewIncome: onReviewIncomeAction,
       );
-    }
-
-    // 2. Check for eligibility queries
-    if (_matchesPattern(cleanQuery, [
+    } else if (_matchesPattern(cleanQuery, [
       'eligibility',
       'eligible',
       'can i apply',
@@ -61,11 +61,9 @@ class JagoAIService {
       'தகுதி',
       'உதவித்தொகை',
     ])) {
-      return _generateEligibilityResponse(lang: lang);
-    }
-
-    // 3. Check for document requirements queries
-    if (_matchesPattern(cleanQuery, [
+      intent = 'ELIGIBILITY_CHECK';
+      response = await _generateEligibilityResponse(lang: lang);
+    } else if (_matchesPattern(cleanQuery, [
       'document',
       'documents',
       'certificate',
@@ -81,11 +79,9 @@ class JagoAIService {
       'ஆவணங்கள்',
       'சான்றிதழ்',
     ])) {
-      return _generateDocumentsResponse(lang: lang);
-    }
-
-    // 4. Check for payment / DBT queries
-    if (_matchesPattern(cleanQuery, [
+      intent = 'DOCUMENTS_REQUIRED';
+      response = _generateDocumentsResponse(lang: lang);
+    } else if (_matchesPattern(cleanQuery, [
       'dbt',
       'payment',
       'disbursement',
@@ -103,11 +99,9 @@ class JagoAIService {
       'பணம்',
       'கணக்கு',
     ])) {
-      return _generateDbtResponse(lang: lang);
-    }
-
-    // 5. Check for income certificate renewal guidance
-    if (_matchesPattern(cleanQuery, [
+      intent = 'DBT_PAYMENT_STATUS';
+      response = await _generateDbtResponse(lang: lang);
+    } else if (_matchesPattern(cleanQuery, [
       'income certificate',
       'renew income',
       'fy 24-25',
@@ -118,15 +112,15 @@ class JagoAIService {
       'ఆదాయ',
       'வருமானம்',
     ])) {
-      return _generateIncomeRenewalResponse(lang: lang);
-    }
-
-    // 6. If Gemini API key is configured, call Gemini with MoTA system prompt
-    if (ApiConstants.geminiApiKey.isNotEmpty) {
+      intent = 'DEFICIENCY_RESOLUTION';
+      response = _generateIncomeRenewalResponse(lang: lang);
+    } else if (ApiConstants.geminiApiKey.isNotEmpty) {
+      ChatMessage? geminiMsg;
       try {
         final geminiReply = await _callGeminiApi(query, lang);
         if (geminiReply != null && geminiReply.isNotEmpty) {
-          return ChatMessage(
+          intent = 'GEMINI_AI_REPLY';
+          geminiMsg = ChatMessage(
             id: DateTime.now().millisecondsSinceEpoch.toString(),
             text: geminiReply,
             isUser: false,
@@ -142,10 +136,21 @@ class JagoAIService {
       } catch (e) {
         debugPrint('Gemini API call error: $e. Falling back to MoTA domain engine.');
       }
+      response = geminiMsg ?? _generateDefaultMoTAResponse(query, lang: lang);
+    } else {
+      intent = 'GENERAL_MOTA_QUERY';
+      response = _generateDefaultMoTAResponse(query, lang: lang);
     }
 
-    // 7. Fallback to MoTA Domain Knowledge response
-    return _generateDefaultMoTAResponse(query, lang: lang);
+    // Persist conversation to Supabase jago_chat_history in the background
+    _repository.logChatMessage(
+      query: query,
+      response: response.text,
+      intent: intent,
+      languageCode: lang,
+    );
+
+    return response;
   }
 
   bool _matchesPattern(String text, List<String> keywords) {
@@ -157,64 +162,91 @@ class JagoAIService {
     VoidCallback? onReviewIncome,
   }) async {
     final app = await _repository.getActiveApplication();
+    final appId = app['applicationId'] ?? 'MOTA-2024-88492';
+    final scheme = app['schemeName'] ?? 'Post-Matric Scholarship for ST Students';
+    final status = (app['status'] as String? ?? 'UNDER VERIFICATION').toUpperCase();
+    final hasDeficiency = app['incomeDeficiency'] == true;
+    final isSanctioned = status == 'SANCTIONED';
+    final isDisbursed = status == 'DISBURSED';
+    final amount = app['disbursementAmount'] ?? '₹15,000';
+    final bank = app['bankName'] ?? 'Bank of India';
+    final utr = app['utrNumber'];
 
-    final card = JagoStatusCard(
-      schemeName: '${JagoStrings.get('postMatric', lang)} (${app['academicYear']})',
-      status: JagoStrings.get('underVerification', lang),
-      statusSubtitle: '${app['verifyingOfficer']}',
-      items: [
-        JagoStatusItem(
-          icon: Icons.badge_outlined,
-          title: JagoStrings.get('stCertificate', lang),
-          badgeText: JagoStrings.get('verifiedDigiVault', lang),
-          badgeIcon: Icons.check_circle_outline,
-        ),
+    final items = <JagoStatusItem>[
+      JagoStatusItem(
+        icon: Icons.badge_outlined,
+        title: JagoStrings.get('stCertificate', lang),
+        badgeText: JagoStrings.get('verifiedDigiVault', lang),
+        badgeIcon: Icons.check_circle_outline,
+      ),
+    ];
+
+    if (hasDeficiency) {
+      items.add(
         JagoStatusItem(
           icon: Icons.warning_amber_rounded,
           iconColor: const Color(0xFFE65100),
           title: JagoStrings.get('incomeCertificate', lang),
-          subtitle: JagoStrings.get('incomeActionNeeded', lang),
+          subtitle: app['deficiencyReason'] ?? JagoStrings.get('incomeActionNeeded', lang),
           subtitleColor: const Color(0xFFE65100),
         ),
+      );
+    } else {
+      items.add(
         JagoStatusItem(
-          icon: Icons.account_balance_outlined,
-          title: JagoStrings.get('dbtAccount', lang),
-          badgeText: JagoStrings.get('aadhaarSeeded', lang),
+          icon: Icons.check_circle_outline,
+          iconColor: const Color(0xFF2E7D32),
+          title: JagoStrings.get('incomeCertificate', lang),
+          badgeText: JagoStrings.get('verifiedDigiVault', lang),
           badgeIcon: Icons.check_circle_outline,
         ),
-      ],
-      actionButtonText: JagoStrings.get('reviewIncome', lang),
-      actionButtonIcon: Icons.upload_file_outlined,
+      );
+    }
+
+    items.add(
+      JagoStatusItem(
+        icon: Icons.account_balance_outlined,
+        title: JagoStrings.get('dbtAccount', lang),
+        badgeText: isDisbursed ? 'Funds Disbursed' : JagoStrings.get('aadhaarSeeded', lang),
+        badgeIcon: Icons.check_circle_outline,
+      ),
+    );
+
+    final card = JagoStatusCard(
+      schemeName: '$scheme (${app['academicYear']})',
+      status: status,
+      statusSubtitle: '${app['verifyingOfficer']}',
+      items: items,
+      actionButtonText: hasDeficiency
+          ? JagoStrings.get('reviewIncome', lang)
+          : 'View Application $appId',
+      actionButtonIcon: hasDeficiency ? Icons.upload_file_outlined : Icons.description_outlined,
       onAction: onReviewIncome,
     );
 
     String statusText;
     List<String> chips;
 
-    if (lang == 'HI') {
-      statusText =
-          "आपका पोस्ट-मैट्रिक छात्रवृत्ति आवेदन वर्तमान में जिला जनजातीय कल्याण अधिकारी (DTWO) द्वारा सत्यापनाधीन है।\n\n⚠️ आवश्यक कार्रवाई: छात्रवृत्ति राशि समय पर प्राप्त करने के लिए वित्त वर्ष 2024-25 का नया आय प्रमाण पत्र अपलोड करें।";
-      chips = ['आय प्रमाण पत्र कैसे अपडेट करें?', 'डीबीटी स्थिति देखें', 'दस्तावेज़ आवश्यकता'];
-    } else if (lang == 'MR') {
-      statusText =
-          "तुमचा पोस्ट-मॅट्रिक शिष्यवृत्ती अर्ज सध्या जिल्हा आदिवासी कल्याण अधिकारी (DTWO) यांच्याकडे पडताळणी अंतर्गत आहे.\n\n⚠️ महत्त्वाची कृती: पेमेंट विलंबापासून वाचण्यासाठी चालू शैक्षणिक वर्ष २०२४-२५ चे नवीन उत्पन्न प्रमाणपत्र त्वरित अपडेट करा.";
-      chips = ['उत्पन्न प्रमाणपत्र कसे अपडेट करावे?', 'डीबीटी स्थिती तपासा', 'कागदपत्रे यादी'];
-    } else if (lang == 'TE') {
-      statusText =
-          "మీ పోస్ట్-మెట్రిక్ స్కాలర్‌షిప్ దరఖాస్తు ప్రస్తుతం జిల్లా గిరిజన సంక్షేమ అధికారి (DTWO) పరిశీలనలో ఉంది.\n\n⚠️ చర్య అవసరం: స్కాలర్‌షిప్ మొత్తం సకాలంలో పొందడానికి FY 2024-25 కొరకు నూతన ఆదాయ ధృవీకరణ పత్రాన్ని అప్‌లోడ్ చేయండి.";
-      chips = ['ఆదాయ ధృవీకరణ పత్రం అప్‌డేట్', 'DBT స్థితిని తనిఖీ చేయండి', 'అవసరమైన పత్రాలు'];
-    } else if (lang == 'TA') {
-      statusText =
-          "உங்கள் போஸ்ட்-மெட்ரிக் கல்வி உதவித்தொகை விண்ணப்பம் தற்போது மாவட்ட பழங்குடியினர் நல அலுவலரின் (DTWO) சரிபார்ப்பில் உள்ளது.\n\n⚠️ நடவடிக்கை தேவை: உதவித்தொகை தாமதமின்றி பெற நிதியாண்டு 2024-25க்கான புதிய வருமானச் சான்றிதழைப் பதிவேற்றவும்.";
-      chips = ['வருமானச் சான்றிதழ் புதுப்பிப்பு', 'DBT நிலை சரிபார்', 'தேவையான ஆவணங்கள்'];
+    if (isDisbursed) {
+      statusText = "🎉 Excellent news! Your scholarship application $appId for $scheme has been successfully DISBURSED ($amount).\n\n• Bank: $bank\n${utr != null ? '• UTR Reference: $utr\n' : ''}• Mode: PFMS Direct Benefit Transfer (DBT)";
+      chips = ['Download Receipt', 'Check DBT Status', 'Next Academic Year Renewal'];
+    } else if (isSanctioned) {
+      statusText = "✅ Congratulations! Your application $appId for $scheme has been SANCTIONED for $amount by the Ministry of Tribal Affairs.\n\n• Current Stage: Stage 4 (PFMS Payment Gateway Release)\n• DBT Account: $bank\n• Estimated Release: Within 3-5 working days.";
+      chips = ['Check DBT Status', 'Download Sanction Order', 'Contact DTWO'];
+    } else if (hasDeficiency) {
+      final defReason = app['deficiencyReason'] ?? 'Income Certificate requires renewal for FY 24-25';
+      final defAction = app['deficiencyAction'] ?? 'Please upload a valid certificate via DigiVault';
+      if (lang == 'HI') {
+        statusText = "आपका छात्रवृत्ति आवेदन $appId ($scheme) वर्तमान में सत्यापनाधीन है।\n\n⚠️ आवश्यक कार्रवाई: $defReason। $defAction";
+      } else if (lang == 'MR') {
+        statusText = "तुमचा अर्ज $appId ($scheme) सध्या पडताळणी अंतर्गत आहे.\n\n⚠️ महत्त्वाची कृती: $defReason. $defAction";
+      } else {
+        statusText = "Your scholarship application $appId ($scheme) is currently UNDER VERIFICATION.\n\n⚠️ Action Required: $defReason.\n💡 $defAction to prevent payment delays.";
+      }
+      chips = ['How to update Income Certificate?', 'When will DTWO verify?', 'Check DBT bank seeding'];
     } else {
-      statusText =
-          "Your Post-Matric Scholarship application is currently UNDER VERIFICATION by the District Tribal Welfare Officer.\n\n⚠️ Action Required: Your Income Certificate needs renewal for FY 24–25 to prevent payment delays.";
-      chips = [
-        'How to update Income Certificate?',
-        'When will DTWO verify?',
-        'Check DBT bank seeding',
-      ];
+      statusText = "Your application $appId ($scheme) is active in Stage ${app['currentStage']}: UNDER VERIFICATION by ${app['verifyingOfficer']}.\n\n• Health Score: ${app['healthScore']}%\n• Verified Documents: All caste & income certificates verified via DigiVault\n• DBT Account: $bank (NPCI Active)";
+      chips = ['When will DTWO verify?', 'Check DBT bank seeding', 'View All Documents'];
     }
 
     return ChatMessage(
