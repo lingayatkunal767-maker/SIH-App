@@ -12,6 +12,8 @@ import 'package:sih_app/features/profile/views/notifications_screen.dart';
 import 'package:sih_app/features/payments/views/payments_screen.dart';
 import 'package:sih_app/features/jago/views/jago_screen.dart';
 import 'package:sih_app/features/eligibility/views/check_eligibility_screen.dart';
+import 'package:sih_app/features/applications/views/scholarship_details_screen.dart';
+import 'package:sih_app/features/applications/views/top_class_scholarship_details_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final int initialIndex;
@@ -24,13 +26,13 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late int _selectedIndex;
 
-  static const Color _primaryRed = Color(0xFF4B2127);
+  static const Color _primaryRed = Color(0xFF5D2A33);
   static const Color _bgColor = Color(0xFFFFF5F6);
   static const Color _cardBg = Colors.white;
   static const Color _softPink = Color(0xFFFBE9EB);
   static const Color _borderColor = Color(0xFFE5D5D8);
   static const Color _textDark = Color(0xFF36151C);
-  static const Color _textMid = Color(0xFF4B2127);
+  static const Color _textMid = Color(0xFF5D2A33);
   static const Color _textLight = Color(0xFF9E9E9E);
   static const Color _green = Color(0xFF2E7D32);
   static const Color _greenBg = Color(0xFFE8F5E9);
@@ -121,7 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFFE58F9D), _primaryRed],
+              colors: [Color(0xFF5D2A33), _primaryRed],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -538,7 +540,7 @@ class _HomeScreenState extends State<HomeScreen> {
         icon: Icons.school_outlined,
         actionText: l10n?.apply ?? 'Apply',
         onAction: () {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const NewApplicationScreen()));
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const ScholarshipDetailsScreen()));
         },
       ),
       _ScholarshipData(
@@ -562,7 +564,7 @@ class _HomeScreenState extends State<HomeScreen> {
         icon: Icons.star_border_outlined,
         actionText: l10n?.apply ?? 'Apply',
         onAction: () {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const NewApplicationScreen()));
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const TopClassScholarshipDetailsScreen()));
         },
       ),
       _ScholarshipData(

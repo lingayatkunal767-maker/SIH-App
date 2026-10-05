@@ -34,7 +34,7 @@ class MyApp extends StatelessWidget {
       title: 'Unified Scholarship',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF5D3F2E)),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF5D2A33)),
         useMaterial3: true,
         fontFamily: 'Roboto',
       ),

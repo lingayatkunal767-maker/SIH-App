@@ -8,14 +8,14 @@ class PaymentsScreen extends StatelessWidget {
 
   const PaymentsScreen({super.key, required this.onNavigate});
 
-  static const Color _brown = Color(0xFF5D3F2E);
+  static const Color _brown = Color(0xFF5D2A33);
   static const Color _bgColor = Color(0xFFFBF8F4);
   static const Color _cardBg = Colors.white;
-  static const Color _softPeach = Color(0xFFF5EBE4);
+  static const Color _softPeach = Color(0xFF5D2A33);
   static const Color _borderColor = Color(0xFFEDE0D6);
   static const Color _textDark = Color(0xFF1E1E1E);
-  static const Color _textMid = Color(0xFF555555);
-  static const Color _textLight = Color(0xFF9E9E9E);
+  static const Color _textMid = Color(0xFF5D2A33);
+  static const Color _textLight = Color(0xFF5D2A33);
   static const Color _greenText = Color(0xFF2E7D32);
   static const Color _greenBg = Color(0xFFE8F5E9);
   static const Color _orangeText = Color(0xFFE65100);
@@ -135,7 +135,7 @@ class PaymentsScreen extends StatelessWidget {
                               color: _softPeach,
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Icon(Icons.school_outlined, color: _brown, size: 24),
+                            child: const Icon(Icons.school_outlined, color: Colors.white, size: 24),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -244,11 +244,11 @@ class PaymentsScreen extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
-                                    color: _brown,
+                                    color: Colors.white,
                                   ),
                                 ),
                                 SizedBox(width: 4),
-                                Icon(Icons.arrow_forward, size: 14, color: _brown),
+                                Icon(Icons.arrow_forward, size: 14, color: Colors.white),
                               ],
                             ),
                           ),
@@ -372,7 +372,7 @@ class PaymentsScreen extends StatelessWidget {
                           color: _softPeach,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.info_outline, color: _brown, size: 24),
+                        child: const Icon(Icons.info_outline, color: Colors.white, size: 24),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -483,7 +483,7 @@ class PaymentsScreen extends StatelessWidget {
                     color: _softPeach,
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: Icon(icon, color: _brown, size: 22),
+                  child: Icon(icon, color: Colors.white, size: 22),
                 ),
                 const SizedBox(width: 12),
                 Expanded(

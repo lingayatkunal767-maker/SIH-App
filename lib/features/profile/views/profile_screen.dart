@@ -57,7 +57,7 @@ class ProfileScreen extends StatelessWidget {
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.2,
-                color: Color(0xFF5D3F2E),
+                color: Color(0xFF5D2A33),
               ),
             ),
             const SizedBox(height: 4),
@@ -81,12 +81,12 @@ class ProfileScreen extends StatelessWidget {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: const Color(0xFFD6E2EB),
+                color: const Color(0xFF5D2A33),
                 shape: BoxShape.circle,
                 border: Border.all(color: Colors.white, width: 2),
               ),
               child: const Center(
-                child: Text('R', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF5D3F2E))),
+                child: Text('R', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
               ),
             ),
           ],
@@ -118,11 +118,11 @@ class ProfileScreen extends StatelessWidget {
                 width: 80,
                 height: 80,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFD6E2EB),
+                  color: const Color(0xFF5D2A33),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: const Center(
-                  child: Text('R', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Color(0xFF5D3F2E))),
+                  child: Text('R', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.white)),
                 ),
               ),
               Positioned(
@@ -160,14 +160,14 @@ class ProfileScreen extends StatelessWidget {
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.5,
                     height: 1.2,
-                    color: Color(0xFF5D3F2E),
+                    color: Color(0xFF5D2A33),
                   ),
                 ),
                 const SizedBox(height: 8),
                 Wrap(
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    const Icon(Icons.phone_outlined, size: 14, color: Color(0xFF757575)),
+                    const Icon(Icons.phone_outlined, size: 14, color: Color(0xFF5D2A33)),
                     const SizedBox(width: 4),
                     const Text(
                       '+91 98765 43210',
@@ -211,7 +211,7 @@ class ProfileScreen extends StatelessWidget {
                 l10n?.verifiedViaDigiLocker ?? 'Verified via DigiLocker & State Portal',
                 style: const TextStyle(
                   fontSize: 12,
-                  color: Color(0xFF757575),
+                  color: Color(0xFF5D2A33),
                 ),
               ),
             ],
@@ -308,7 +308,7 @@ class ProfileScreen extends StatelessWidget {
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.8,
-                    color: Color(0xFF757575),
+                    color: Color(0xFF5D2A33),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -440,10 +440,10 @@ class ProfileScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFFFDF4ED),
+                color: const Color(0xFF5D2A33),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: const Color(0xFF5D3F2E)),
+              child: Icon(icon, color: Colors.white),
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -463,13 +463,13 @@ class ProfileScreen extends StatelessWidget {
                     subtitle,
                     style: const TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF757575),
+                      color: Color(0xFF5D2A33),
                     ),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: Color(0xFF9E9E9E)),
+            const Icon(Icons.chevron_right, color: Color(0xFF5D2A33)),
           ],
         ),
       ),
@@ -481,7 +481,7 @@ class ProfileScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.account_balance, size: 14, color: Color(0xFF5D3F2E)),
+          const Icon(Icons.account_balance, size: 14, color: Color(0xFF5D2A33)),
           const SizedBox(width: 8),
           Text(
             l10n?.ministryOfTribalAffairs ?? 'MINISTRY OF TRIBAL AFFAIRS • GOVT OF INDIA',
@@ -489,7 +489,7 @@ class ProfileScreen extends StatelessWidget {
               fontSize: 10,
               fontWeight: FontWeight.w800,
               letterSpacing: 1.0,
-              color: Color(0xFF5D3F2E),
+              color: Color(0xFF5D2A33),
             ),
           ),
         ],
