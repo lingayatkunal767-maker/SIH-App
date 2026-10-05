@@ -2,11 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:sih_app/features/payments/views/dbt_status_screen.dart';
 import 'package:sih_app/features/payments/views/pay_to_college_screen.dart';
 import 'package:sih_app/features/payments/views/payment_history_screen.dart';
+import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/models/student.dart';
+import 'package:sih_app/models/application.dart';
+import 'package:sih_app/models/payment.dart';
 
-class PaymentsScreen extends StatelessWidget {
+class PaymentsScreen extends StatefulWidget {
   final Function(int) onNavigate;
 
   const PaymentsScreen({super.key, required this.onNavigate});
+
+  @override
+  State<PaymentsScreen> createState() => _PaymentsScreenState();
+}
+
+class _PaymentsScreenState extends State<PaymentsScreen> {
 
   static const Color _brown = Color(0xFF5D3F2E);
   static const Color _bgColor = Color(0xFFFBF8F4);
@@ -20,6 +30,33 @@ class PaymentsScreen extends StatelessWidget {
   static const Color _greenBg = Color(0xFFE8F5E9);
   static const Color _orangeText = Color(0xFFE65100);
   static const Color _orangeBg = Color(0xFFFFF3E0);
+
+  StudentModel? _student;
+  ApplicationModel? _application;
+  List<DisbursementModel> _disbursements = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPaymentData();
+  }
+
+  Future<void> _loadPaymentData() async {
+    try {
+      final s = await SupabaseService.fetchStudent();
+      final apps = await SupabaseService.fetchApplications();
+      final disb = await SupabaseService.fetchDisbursements();
+      if (mounted) {
+        setState(() {
+          _student = s;
+          if (apps.isNotEmpty) _application = apps.first;
+          _disbursements = disb;
+        });
+      }
+    } catch (e) {
+      debugPrint('Payments data error: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +72,7 @@ class PaymentsScreen extends StatelessWidget {
               children: [
                 // Back to Home
                 GestureDetector(
-                  onTap: () => onNavigate(0),
+                  onTap: () => widget.onNavigate(0),
                   child: const Row(
                     children: [
                       Icon(Icons.arrow_back, color: _brown, size: 18),
@@ -152,18 +189,18 @@ class PaymentsScreen extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(height: 4),
-                                const Text(
-                                  'Unified Scholarship',
-                                  style: TextStyle(
+                                Text(
+                                  _application?.courseName ?? 'Post-Matric Scholarship for ST Students',
+                                  style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
                                     color: _textDark,
                                   ),
                                 ),
                                 const SizedBox(height: 2),
-                                const Text(
-                                  'Academic Year 2024–25',
-                                  style: TextStyle(
+                                Text(
+                                  _application?.academicYear ?? 'Academic Year 2024–25',
+                                  style: const TextStyle(
                                     fontSize: 12,
                                     color: _textMid,
                                   ),
@@ -208,10 +245,10 @@ class PaymentsScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Column(
+                          Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
+                              const Text(
                                 'APPLICATION ID',
                                 style: TextStyle(
                                   fontSize: 10,
@@ -221,9 +258,9 @@ class PaymentsScreen extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(height: 2),
-                              const Text(
-                                'ST2024001234',
-                                style: TextStyle(
+                              Text(
+                                _application?.id ?? 'MOTA-2024-08172',
+                                style: const TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.bold,
                                   color: _textDark,
