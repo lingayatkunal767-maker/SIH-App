@@ -14,6 +14,8 @@ import 'package:sih_app/features/jago/views/jago_screen.dart';
 import 'package:sih_app/features/eligibility/views/check_eligibility_screen.dart';
 import 'package:sih_app/features/applications/views/scholarship_details_screen.dart';
 import 'package:sih_app/features/applications/views/top_class_scholarship_details_screen.dart';
+import 'package:sih_app/features/applications/views/national_fellowship_details_screen.dart';
+import 'package:sih_app/features/applications/views/national_overseas_scholarship_details_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   final int initialIndex;
@@ -37,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
   static const Color _green = Color(0xFF2E7D32);
   static const Color _greenBg = Color(0xFFE8F5E9);
   
-  Offset _jagoPosition = const Offset(280, 600);
+  Offset _jagoPosition = const Offset(180, 600);
   bool _isDraggingJago = false;
   bool _hasAppliedForScholarship = false;
 
@@ -93,7 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   if (_jagoPosition.dx < size.width / 2) {
                     targetX = 16.0; // Snap left
                   } else {
-                    targetX = size.width - 110.0; // Snap right
+                    targetX = size.width - 160.0; // Snap right
                   }
                   
                   double targetY = _jagoPosition.dy.clamp(kToolbarHeight, size.height - kBottomNavigationBarHeight - 100);
@@ -119,37 +121,40 @@ class _HomeScreenState extends State<HomeScreen> {
       child: AnimatedScale(
         scale: _isDraggingJago ? 1.05 : 1.0,
         duration: const Duration(milliseconds: 150),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF5D2A33), _primaryRed],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(30),
-            boxShadow: [
-              BoxShadow(
-                color: _primaryRed.withOpacity(0.4),
-                blurRadius: 12,
-                spreadRadius: 2,
-                offset: const Offset(0, 6),
+        child: Material(
+          type: MaterialType.transparency,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            decoration: BoxDecoration(
+              color: _primaryRed, // Use exact color
+              borderRadius: BorderRadius.circular(30),
+              boxShadow: [
+                BoxShadow(
+                  color: _primaryRed.withOpacity(0.6),
+                  blurRadius: 16,
+                  spreadRadius: 4,
+                  offset: const Offset(0, 8),
+                ),
+                const BoxShadow(
+                  color: Colors.black12,
+                  blurRadius: 8,
+                  spreadRadius: 0,
+                  offset: Offset(0, 4),
+                ),
+              ],
+              border: Border.all(
+                color: Colors.white,
+                width: 2.5, // Thicker white border for contrast
               ),
-            ],
-            border: Border.all(
-              color: Colors.white.withOpacity(0.3),
-              width: 1.5,
             ),
-          ),
-          child: const Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.mic, color: Colors.white, size: 22),
-              SizedBox(width: 8),
-              Text('JAGO', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 14, letterSpacing: 0.8)),
-              SizedBox(width: 6),
-              Icon(Icons.graphic_eq, color: Colors.white, size: 20),
-            ],
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.mic, color: Colors.white, size: 24),
+                SizedBox(width: 8),
+                Text('ASK JAGO', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 15, letterSpacing: 1.0, decoration: TextDecoration.none)),
+              ],
+            ),
           ),
         ),
       ),
@@ -576,7 +581,7 @@ class _HomeScreenState extends State<HomeScreen> {
         icon: Icons.science_outlined,
         actionText: l10n?.apply ?? 'Apply',
         onAction: () {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const NewApplicationScreen()));
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const NationalFellowshipDetailsScreen()));
         },
       ),
       _ScholarshipData(
@@ -588,7 +593,7 @@ class _HomeScreenState extends State<HomeScreen> {
         icon: Icons.flight_takeoff_outlined,
         actionText: l10n?.apply ?? 'Apply',
         onAction: () {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const NewApplicationScreen()));
+          Navigator.push(context, MaterialPageRoute(builder: (_) => const NationalOverseasScholarshipDetailsScreen()));
         },
       ),
     ];
