@@ -7,8 +7,24 @@
 -- Enable UUID extension
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
+-- 0. ENUM TYPES (For DigiVault & Document Categories)
+DO $$ BEGIN
+    CREATE TYPE doc_category AS ENUM (
+        'CASTE_CERTIFICATE',
+        'INCOME_CERTIFICATE',
+        'DOMICILE_CERTIFICATE',
+        'FEE_RECEIPT',
+        'BONAFIDE_CERTIFICATE',
+        'MARKSHEET',
+        'AADHAAR_NPCI_FORM',
+        'BANK_PASSBOOK'
+    );
+EXCEPTION
+    WHEN duplicate_object THEN NULL;
+END $$;
+
 -- ==============================================================================
--- 1. BASE TABLES DEFINITION
+-- 1. BASE TABLES DEFINITION & SAFE COLUMN EXPANSION
 -- ==============================================================================
 
 -- Schemes Master
@@ -24,6 +40,10 @@ CREATE TABLE IF NOT EXISTS schemes (
     eligible_gender VARCHAR(20) DEFAULT 'ALL',
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+ALTER TABLE schemes
+  ADD COLUMN IF NOT EXISTS target_education_level VARCHAR(100),
+  ADD COLUMN IF NOT EXISTS description TEXT,
+  ADD COLUMN IF NOT EXISTS eligible_gender VARCHAR(20) DEFAULT 'ALL';
 
 -- Institutes Master
 CREATE TABLE IF NOT EXISTS institutes (
@@ -59,6 +79,14 @@ CREATE TABLE IF NOT EXISTS students (
     annual_income NUMERIC(10, 2),
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+ALTER TABLE students
+  ADD COLUMN IF NOT EXISTS dob DATE,
+  ADD COLUMN IF NOT EXISTS gender VARCHAR(20) DEFAULT 'Male',
+  ADD COLUMN IF NOT EXISTS email VARCHAR(150),
+  ADD COLUMN IF NOT EXISTS district VARCHAR(100),
+  ADD COLUMN IF NOT EXISTS address TEXT,
+  ADD COLUMN IF NOT EXISTS pincode VARCHAR(10),
+  ADD COLUMN IF NOT EXISTS annual_income NUMERIC(10, 2);
 
 -- Applications
 CREATE TABLE IF NOT EXISTS applications (
@@ -85,6 +113,18 @@ CREATE TABLE IF NOT EXISTS applications (
     applied_at TIMESTAMPTZ DEFAULT NOW(),
     last_updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+ALTER TABLE applications
+  ADD COLUMN IF NOT EXISTS academic_year VARCHAR(20) DEFAULT 'AY 2024–25',
+  ADD COLUMN IF NOT EXISTS course_name VARCHAR(150),
+  ADD COLUMN IF NOT EXISTS year_of_study VARCHAR(50),
+  ADD COLUMN IF NOT EXISTS previous_qualification VARCHAR(100),
+  ADD COLUMN IF NOT EXISTS previous_percentage NUMERIC(5, 2),
+  ADD COLUMN IF NOT EXISTS day_scholar_or_hosteller VARCHAR(30) DEFAULT 'Day Scholar',
+  ADD COLUMN IF NOT EXISTS bank_name VARCHAR(100),
+  ADD COLUMN IF NOT EXISTS account_number_masked VARCHAR(50),
+  ADD COLUMN IF NOT EXISTS ifsc_code VARCHAR(20),
+  ADD COLUMN IF NOT EXISTS applied_at TIMESTAMPTZ DEFAULT NOW(),
+  ADD COLUMN IF NOT EXISTS last_updated_at TIMESTAMPTZ DEFAULT NOW();
 
 -- Scholarship Passports
 CREATE TABLE IF NOT EXISTS scholarship_passports (
@@ -97,21 +137,41 @@ CREATE TABLE IF NOT EXISTS scholarship_passports (
     dbt_ready BOOLEAN DEFAULT FALSE,
     total_verified_docs INT DEFAULT 0,
     digilocker_linked BOOLEAN DEFAULT FALSE,
+    last_updated_at TIMESTAMPTZ DEFAULT NOW(),
     last_synced_at TIMESTAMPTZ DEFAULT NOW()
 );
+ALTER TABLE scholarship_passports
+  ADD COLUMN IF NOT EXISTS last_updated_at TIMESTAMPTZ DEFAULT NOW(),
+  ADD COLUMN IF NOT EXISTS last_synced_at TIMESTAMPTZ DEFAULT NOW();
 
--- Student Documents
+-- Student Documents (Supporting both Web Dashboard and Mobile app fields)
 CREATE TABLE IF NOT EXISTS student_documents (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     student_id UUID NOT NULL REFERENCES students(id) ON DELETE CASCADE,
-    application_id VARCHAR(50) REFERENCES applications(id) ON DELETE CASCADE,
-    doc_type VARCHAR(100) NOT NULL,
-    file_url TEXT NOT NULL,
-    verification_source VARCHAR(50) DEFAULT 'DigiLocker',
-    is_verified BOOLEAN DEFAULT TRUE,
-    verified_at TIMESTAMPTZ DEFAULT NOW(),
-    metadata JSONB DEFAULT '{}'::jsonb
+    application_id VARCHAR(50) REFERENCES applications(id) ON DELETE SET NULL,
+    category doc_category NOT NULL,
+    document_name VARCHAR(255) NOT NULL,
+    bucket_id VARCHAR(50) DEFAULT 'student-documents',
+    file_path TEXT NOT NULL,
+    file_size_bytes INT,
+    mime_type VARCHAR(100) DEFAULT 'application/pdf',
+    is_digilocker_verified BOOLEAN DEFAULT FALSE,
+    digilocker_uri TEXT,
+    verification_status VARCHAR(50) DEFAULT 'Pending',
+    rejection_reason TEXT,
+    is_reusable BOOLEAN DEFAULT TRUE,
+    issued_date DATE,
+    expiry_date DATE,
+    uploaded_at TIMESTAMPTZ DEFAULT NOW(),
+    verified_at TIMESTAMPTZ,
+    verified_by_officer_id UUID
 );
+ALTER TABLE student_documents
+  ADD COLUMN IF NOT EXISTS doc_type VARCHAR(100),
+  ADD COLUMN IF NOT EXISTS file_url TEXT,
+  ADD COLUMN IF NOT EXISTS verification_source VARCHAR(50) DEFAULT 'DigiLocker',
+  ADD COLUMN IF NOT EXISTS is_verified BOOLEAN DEFAULT TRUE,
+  ADD COLUMN IF NOT EXISTS metadata JSONB DEFAULT '{}'::jsonb;
 
 -- Deficiencies (Action Required)
 CREATE TABLE IF NOT EXISTS deficiencies (
@@ -120,12 +180,17 @@ CREATE TABLE IF NOT EXISTS deficiencies (
     document_type VARCHAR(100) NOT NULL,
     rejection_reason TEXT NOT NULL,
     action_required_en TEXT NOT NULL,
-    action_required_hi TEXT,
+    action_required_hi TEXT NOT NULL,
+    action_required_mr TEXT,
     due_date DATE NOT NULL,
     status VARCHAR(50) DEFAULT 'Pending',
     resolved_at TIMESTAMPTZ,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+ALTER TABLE deficiencies
+  ADD COLUMN IF NOT EXISTS action_required_hi TEXT DEFAULT '',
+  ADD COLUMN IF NOT EXISTS action_required_mr TEXT,
+  ADD COLUMN IF NOT EXISTS resolved_at TIMESTAMPTZ;
 
 -- Disbursements (DBT Payments)
 CREATE TABLE IF NOT EXISTS disbursements (
@@ -314,16 +379,24 @@ ON CONFLICT (student_id) DO UPDATE SET
   caste_verified = EXCLUDED.caste_verified,
   dbt_ready = EXCLUDED.dbt_ready;
 
--- Verified Student Documents
-INSERT INTO student_documents (student_id, application_id, doc_type, file_url, verification_source, is_verified, metadata) VALUES
-('dddddddd-dddd-dddd-dddd-dddddddddddd', 'MOTA-2024-08172', 'Aadhaar Card', 'https://digilocker.gov.in/doc/aadhaar_9921.pdf', 'UIDAI', TRUE, '{"masked_aadhaar": "•••• •••• 9921", "dob": "2005-08-14"}'::jsonb),
-('dddddddd-dddd-dddd-dddd-dddddddddddd', 'MOTA-2024-08172', 'Scheduled Tribe Certificate', 'https://digilocker.gov.in/doc/caste_st_9921.pdf', 'MahaOnline e-District', TRUE, '{"caste": "Bhil/Gavit", "cert_no": "MH/NDB/ST/2021/884"}'::jsonb),
-('dddddddd-dddd-dddd-dddd-dddddddddddd', 'MOTA-2024-08172', 'Income Certificate', 'https://digilocker.gov.in/doc/income_9921.pdf', 'Tehsildar Dhadgaon', TRUE, '{"annual_income": 150000, "valid_until": "2025-03-31"}'::jsonb),
-('dddddddd-dddd-dddd-dddd-dddddddddddd', 'MOTA-2024-08172', 'Class 10 Marksheet', 'https://digilocker.gov.in/doc/marksheet_10_9921.pdf', 'Maharashtra State Board', TRUE, '{"percentage": 82.4, "year": 2021}'::jsonb),
-('dddddddd-dddd-dddd-dddd-dddddddddddd', 'MOTA-2024-08172', 'Bonafide Certificate', 'https://digilocker.gov.in/doc/bonafide_9921.pdf', 'School Nodal Officer', TRUE, '{"class": "12th Science", "roll_no": "24"}'::jsonb),
-('dddddddd-dddd-dddd-dddd-dddddddddddd', 'MOTA-2024-08172', 'Bank Passbook / NPCI Mandate', 'https://digilocker.gov.in/doc/bank_9921.pdf', 'NPCI Mandate Portal', TRUE, '{"bank": "State Bank of India", "dbt_active": true}'::jsonb),
-('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'MOTA-2024-88492', 'Aadhaar Card', 'https://digilocker.gov.in/doc/aadhaar_8849.pdf', 'UIDAI', TRUE, '{"masked_aadhaar": "•••• •••• 8849"}'::jsonb),
-('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'MOTA-2024-88492', 'ST Caste Certificate', 'https://digilocker.gov.in/doc/caste_8849.pdf', 'Jharkhand JharSewa', TRUE, '{"caste": "Munda Tribe"}'::jsonb)
+-- Verified Student Documents (Populates category, document_name, file_path matching both Web Dashboard & Mobile App)
+INSERT INTO student_documents (
+  student_id, 
+  application_id, 
+  category, 
+  document_name, 
+  file_path, 
+  is_digilocker_verified, 
+  verification_status
+) VALUES
+('dddddddd-dddd-dddd-dddd-dddddddddddd', 'MOTA-2024-08172', 'AADHAAR_NPCI_FORM', 'Aadhaar Card (Masked)', 'https://digilocker.gov.in/doc/aadhaar_9921.pdf', TRUE, 'Verified'),
+('dddddddd-dddd-dddd-dddd-dddddddddddd', 'MOTA-2024-08172', 'CASTE_CERTIFICATE', 'Scheduled Tribe Certificate', 'https://digilocker.gov.in/doc/caste_st_9921.pdf', TRUE, 'Verified'),
+('dddddddd-dddd-dddd-dddd-dddddddddddd', 'MOTA-2024-08172', 'INCOME_CERTIFICATE', 'Income Certificate (FY 2024-25)', 'https://digilocker.gov.in/doc/income_9921.pdf', TRUE, 'Verified'),
+('dddddddd-dddd-dddd-dddd-dddddddddddd', 'MOTA-2024-08172', 'MARKSHEET', 'Class 10 Board Marksheet', 'https://digilocker.gov.in/doc/marksheet_10_9921.pdf', TRUE, 'Verified'),
+('dddddddd-dddd-dddd-dddd-dddddddddddd', 'MOTA-2024-08172', 'BONAFIDE_CERTIFICATE', 'College Bonafide Certificate', 'https://digilocker.gov.in/doc/bonafide_9921.pdf', TRUE, 'Verified'),
+('dddddddd-dddd-dddd-dddd-dddddddddddd', 'MOTA-2024-08172', 'BANK_PASSBOOK', 'Bank Passbook & NPCI Mandate', 'https://digilocker.gov.in/doc/bank_9921.pdf', TRUE, 'Verified'),
+('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'MOTA-2024-88492', 'AADHAAR_NPCI_FORM', 'Aadhaar Card (Masked)', 'https://digilocker.gov.in/doc/aadhaar_8849.pdf', TRUE, 'Verified'),
+('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'MOTA-2024-88492', 'CASTE_CERTIFICATE', 'ST Caste Certificate (Munda)', 'https://digilocker.gov.in/doc/caste_8849.pdf', TRUE, 'Verified')
 ON CONFLICT DO NOTHING;
 
 -- Deficiencies

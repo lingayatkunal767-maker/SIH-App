@@ -43,7 +43,6 @@ class DocumentProvisioningScreen extends StatefulWidget {
 class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen> {
   static const Color _primaryRed = Color(0xFF7A3E48);
   static const Color _bgColor = Color(0xFFFFF5F6);
-  static const Color _cardBg = Colors.white;
   static const Color _softPink = Color(0xFFFBE9EB);
   static const Color _borderColor = Color(0xFFE5D5D8);
   static const Color _textDark = Color(0xFF36151C);

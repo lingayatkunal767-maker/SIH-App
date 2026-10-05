@@ -19,7 +19,14 @@ class JagoViewModel extends ChangeNotifier {
   })  : _aiService = aiService ?? JagoAIService(),
         _voiceService = voiceService ?? JagoVoiceService(),
         _currentLanguage = initialLanguage {
+    _voiceService.addListener(notifyListeners);
     _initChat();
+  }
+
+  @override
+  void dispose() {
+    _voiceService.removeListener(notifyListeners);
+    super.dispose();
   }
 
   List<ChatMessage> get messages => List.unmodifiable(_messages);
@@ -109,6 +116,27 @@ class JagoViewModel extends ChangeNotifier {
   void clearConversation() {
     _messages.clear();
     _initChat();
+    notifyListeners();
+  }
+
+  /// Re-query Supabase and fetch fresh live status into the conversation
+  Future<void> refreshAndCheckStatus({
+    VoidCallback? onReviewIncome,
+    VoidCallback? onViewApplication,
+  }) async {
+    _messages.clear();
+    _isTyping = true;
+    notifyListeners();
+
+    final botResponse = await _aiService.getResponse(
+      query: 'status',
+      languageCode: _currentLanguage,
+      onReviewIncomeAction: onReviewIncome,
+      onViewApplicationAction: onViewApplication,
+    );
+
+    _isTyping = false;
+    _messages.add(botResponse);
     notifyListeners();
   }
 }

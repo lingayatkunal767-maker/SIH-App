@@ -7,90 +7,91 @@ import 'package:sih_app/core/services/supabase_service.dart';
 import 'package:sih_app/app/config/supabase_config.dart';
 
 class JagoRepository {
-  /// Fetch current student profile from Supabase
+  /// Fetch current student profile from Supabase (respects logged-in student)
   Future<Map<String, dynamic>> getStudentProfile() async {
-    if (SupabaseService.isInitialized) {
-      try {
-        final client = SupabaseService.client;
-        final res = await client
-            .from(SupabaseConfig.tableStudents)
-            .select()
-            .order('created_at', ascending: false)
-            .limit(1)
-            .maybeSingle();
-
-        if (res != null) {
-          return {
-            'id': res['id'],
-            'name': res['full_name'] ?? 'Ananya Birsa Munda',
-            'category': 'Scheduled Tribe (${res['tribe_community'] ?? 'ST'})',
-            'district': res['district'] ?? res['domicile_state'] ?? 'Jharkhand',
-            'institution': res['current_institute_id'] != null
-                ? 'NIT Jamshedpur'
-                : 'Government Polytechnic College',
-            'course': res['current_class_or_degree'] ?? 'B.Tech Civil (Sem 3)',
-            'familyIncome': res['annual_income'] != null
-                ? '₹${(res['annual_income'] as num).toInt()} / year'
-                : '₹1,80,000 / year',
-            'apaarId': res['apaar_id'] ?? 'AP-8849-2024',
-          };
-        }
-      } catch (e) {
-        developer.log('Error fetching student profile for JAGO: $e', name: 'JagoRepository');
+    try {
+      final student = await SupabaseService.fetchStudent();
+      if (student != null) {
+        return {
+          'id': student.id,
+          'name': student.fullName,
+          'category': 'Scheduled Tribe (${student.tribeCommunity})',
+          'district': student.district ?? student.domicileState,
+          'institution': student.currentClassOrDegree,
+          'course': student.currentClassOrDegree,
+          'familyIncome': student.annualIncome != null
+              ? '₹${student.annualIncome!.toInt()} / year'
+              : '₹1,50,000 / year',
+          'apaarId': student.apaarId,
+        };
       }
+    } catch (e) {
+      developer.log('Error fetching student profile for JAGO: $e', name: 'JagoRepository');
     }
 
-    // Default fallback profile
+    // Default fallback profile (Rahul Gavit)
     return {
-      'id': 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
-      'name': 'Ananya Birsa Munda',
-      'category': 'Scheduled Tribe (ST - Munda)',
-      'district': 'Ranchi, Jharkhand',
-      'institution': 'NIT Jamshedpur',
-      'course': 'B.Tech Civil (Sem 3)',
-      'familyIncome': '₹1,80,000 / year',
-      'apaarId': 'AP-8849-2024',
+      'id': 'dddddddd-dddd-dddd-dddd-dddddddddddd',
+      'name': 'Rahul Gavit',
+      'category': 'Scheduled Tribe (Bhil/Gavit)',
+      'district': 'Nandurbar, Maharashtra',
+      'institution': 'Government Tribal Higher Secondary School',
+      'course': 'Class 12 (Higher Secondary)',
+      'familyIncome': '₹1,50,000 / year',
+      'apaarId': 'AP-9921-2024',
     };
   }
 
-  /// Active application status from Supabase
+  /// Active application status from Supabase (filtered by current student)
   Future<Map<String, dynamic>> getActiveApplication() async {
     if (SupabaseService.isInitialized) {
       try {
         final client = SupabaseService.client;
-        final app = await client
-            .from(SupabaseConfig.tableApplications)
-            .select()
+        final student = await SupabaseService.fetchStudent();
+        final studentId = student?.id;
+
+        var query = client.from(SupabaseConfig.tableApplications).select();
+        if (studentId != null && studentId.isNotEmpty) {
+          query = query.eq('student_id', studentId);
+        }
+        final app = await query
             .order('submitted_at', ascending: false)
             .limit(1)
             .maybeSingle();
 
         if (app != null) {
           final appId = app['id'] as String;
-          // Check for active deficiencies
+          // Check for active deficiencies sorted by latest first
           final defs = await client
               .from(SupabaseConfig.tableDeficiencies)
               .select()
               .eq('application_id', appId)
-              .eq('status', 'Pending');
+              .eq('status', 'Pending')
+              .order('created_at', ascending: false);
+
           final hasDeficiency = defs.isNotEmpty;
-          final deficiencyReason = hasDeficiency
-              ? defs.first['rejection_reason'] as String? ?? 'Action needed on uploaded document'
-              : null;
-          final deficiencyAction = hasDeficiency
-              ? defs.first['action_required_en'] as String? ?? 'Please re-upload valid document'
-              : null;
+          final latestDef = hasDeficiency ? defs.first : null;
+          final docType = latestDef != null
+              ? latestDef['document_type'] as String? ?? 'Document'
+              : (app['flagged_exception'] as String? ?? 'Document');
+          final deficiencyReason = latestDef != null
+              ? latestDef['rejection_reason'] as String? ?? 'Action needed on uploaded document'
+              : (app['flagged_exception'] != null ? 'Clarification requested: ${app['flagged_exception']}' : null);
+          final deficiencyAction = latestDef != null
+              ? latestDef['action_required_en'] as String? ?? 'Please re-upload valid document'
+              : 'Please upload valid certificate via DigiVault to resolve exception.';
 
           // Check for disbursements
           final disb = await client
               .from(SupabaseConfig.tableDisbursements)
               .select()
               .eq('application_id', appId)
+              .order('settled_at', ascending: false)
               .limit(1)
               .maybeSingle();
 
           final schemeCode = app['scheme_code'] as String? ?? 'PMS_ST';
-          String schemeName = 'Post-Matric Scholarship for ST Students';
+          String schemeName = app['course_name'] ?? 'Post-Matric Scholarship for ST Students';
           if (schemeCode == 'TOP_CLASS') {
             schemeName = 'Top Class Education Scheme for ST Students';
           } else if (schemeCode == 'PRE_MATRIC') {
@@ -104,6 +105,9 @@ class JagoRepository {
           final statusStr = (app['status'] as String? ?? 'Under Verification').toUpperCase();
           final isDisbursed = statusStr == 'DISBURSED' || (disb != null && disb['status'] == 'Success');
           final isSanctioned = statusStr == 'SANCTIONED';
+          final isApproved = statusStr == 'APPROVED';
+          final isCompletedOrCleared = isSanctioned || isDisbursed || isApproved;
+          final effectiveDeficiency = hasDeficiency && !isCompletedOrCleared;
 
           return {
             'applicationId': appId,
@@ -111,23 +115,24 @@ class JagoRepository {
             'schemeName': schemeName,
             'academicYear': app['academic_year'] ?? 'AY 2024–25',
             'status': statusStr,
-            'currentStage': app['current_stage'] ?? (isDisbursed ? 4 : isSanctioned ? 3 : 2),
-            'healthScore': app['health_score'] ?? 90,
+            'currentStage': app['current_stage'] ?? (isDisbursed ? 7 : isSanctioned ? 5 : 3),
+            'healthScore': isCompletedOrCleared ? 100 : (app['health_score'] ?? 90),
             'verifyingOfficer': 'District Tribal Welfare Officer (DTWO)',
             'stCertificateStatus': 'Verified via DigiVault',
-            'incomeCertificateStatus': hasDeficiency
+            'incomeCertificateStatus': effectiveDeficiency
                 ? 'Action needed — Renewal required'
                 : 'Verified via DigiVault',
-            'incomeDeficiency': hasDeficiency,
+            'incomeDeficiency': effectiveDeficiency,
+            'deficiencyDocType': docType,
             'deficiencyReason': deficiencyReason,
             'deficiencyAction': deficiencyAction,
             'dbtStatus': 'Aadhaar Seeded & Active on NPCI',
             'bankName': disb != null
                 ? '${disb['bank_name']} (A/C ${disb['account_masked']})'
-                : (app['bank_name'] != null ? '${app['bank_name']} (${app['account_number_masked'] ?? ''})' : 'Bank of India (A/C ending in 8841)'),
+                : (app['bank_name'] != null ? '${app['bank_name']} (${app['account_number_masked'] ?? ''})' : 'State Bank of India (A/C ending in 9921)'),
             'disbursementAmount': app['sanctioned_amount'] != null
                 ? '₹${(app['sanctioned_amount'] as num).toInt()} (Sanctioned)'
-                : '₹15,000 (Tuition + Maintenance)',
+                : '₹20,000 (Tuition + Maintenance)',
             'utrNumber': disb != null ? disb['utr_number'] : null,
           };
         }

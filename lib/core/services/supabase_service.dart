@@ -97,23 +97,119 @@ class SupabaseService {
   }
 
   // ===========================================================================
-  // 3. STUDENTS
+  // 3. STUDENTS & SESSION
   // ===========================================================================
 
-  /// Fetch student by internal UUID or auth ID
-  static Future<StudentModel?> fetchStudent(String id) async {
+  /// Currently logged in student profile
+  static StudentModel? currentStudent;
+
+  /// Log in student by phone number, clean 10-digit mobile, APAAR ID, or name
+  static Future<StudentModel?> loginWithMobile(String mobile) async {
     if (!_initialized) return null;
     try {
-      final res = await client
-          .from(SupabaseConfig.tableStudents)
-          .select()
-          .eq('id', id)
-          .maybeSingle();
-      if (res == null) return null;
-      return StudentModel.fromJson(res);
-    } catch (e) {
-      developer.log('Error fetching student $id: $e', name: 'SupabaseService');
+      final input = mobile.trim();
+      final digits = input.replaceAll(RegExp(r'\D'), '');
+      final last10 = digits.length >= 10 ? digits.substring(digits.length - 10) : digits;
+
+      // Fetch all students to match cleanly against phone digits, APAAR ID, or name
+      final students = await client.from(SupabaseConfig.tableStudents).select();
+      final list = (students as List);
+
+      // 1. Match by cleaned phone digits (handles +91, hyphens, spaces)
+      if (last10.isNotEmpty) {
+        for (final row in list) {
+          final rowPhoneDigits = (row['phone'] ?? '').toString().replaceAll(RegExp(r'\D'), '');
+          if (rowPhoneDigits.isNotEmpty && (rowPhoneDigits.endsWith(last10) || last10.endsWith(rowPhoneDigits))) {
+            currentStudent = StudentModel.fromJson(row);
+            developer.log('Logged in by phone as ${currentStudent?.fullName} (${currentStudent?.apaarId})', name: 'SupabaseService');
+            return currentStudent;
+          }
+        }
+      }
+
+      // 2. Match by APAAR ID or Full Name
+      if (input.isNotEmpty) {
+        final lower = input.toLowerCase();
+        for (final row in list) {
+          final apaar = (row['apaar_id'] ?? '').toString().toLowerCase();
+          final name = (row['full_name'] ?? '').toString().toLowerCase();
+          if (apaar == lower || apaar.contains(lower) || name.contains(lower)) {
+            currentStudent = StudentModel.fromJson(row);
+            developer.log('Logged in by identifier as ${currentStudent?.fullName} (${currentStudent?.apaarId})', name: 'SupabaseService');
+            return currentStudent;
+          }
+        }
+      }
+
+      // 3. Fallback: Default to Rahul Gavit if available
+      for (final row in list) {
+        final name = (row['full_name'] ?? '').toString().toLowerCase();
+        if (name.contains('rahul')) {
+          currentStudent = StudentModel.fromJson(row);
+          developer.log('Defaulted to Rahul Gavit', name: 'SupabaseService');
+          return currentStudent;
+        }
+      }
+
+      // 4. Fallback to first available
+      if (list.isNotEmpty) {
+        currentStudent = StudentModel.fromJson(list.first);
+        return currentStudent;
+      }
+
       return null;
+    } catch (e) {
+      developer.log('Error logging in with mobile $mobile: $e', name: 'SupabaseService');
+      return currentStudent;
+    }
+  }
+
+  /// Logout currently logged-in student
+  static void logout() {
+    currentStudent = null;
+  }
+
+  /// Fetch student by internal UUID or auth ID (or current logged-in student, defaulting to Rahul Gavit)
+  static Future<StudentModel?> fetchStudent([String? id]) async {
+    if (!_initialized) return currentStudent;
+    try {
+      // 1. If explicit ID requested
+      if (id != null && id.isNotEmpty) {
+        final res = await client
+            .from(SupabaseConfig.tableStudents)
+            .select()
+            .or('id.eq.$id,apaar_id.eq.$id')
+            .maybeSingle();
+        if (res != null) {
+          final s = StudentModel.fromJson(res);
+          currentStudent = s;
+          return s;
+        }
+      }
+
+      // 2. If a student is already logged in
+      if (currentStudent != null) return currentStudent;
+
+      // 3. Fetch from DB and default to Rahul Gavit
+      final allStudents = await client.from(SupabaseConfig.tableStudents).select();
+      final list = (allStudents as List);
+      for (final row in list) {
+        final name = (row['full_name'] ?? '').toString().toLowerCase();
+        if (name.contains('rahul')) {
+          currentStudent = StudentModel.fromJson(row);
+          return currentStudent;
+        }
+      }
+
+      // 4. Fallback to first available student
+      if (list.isNotEmpty) {
+        currentStudent = StudentModel.fromJson(list.first);
+        return currentStudent;
+      }
+      return null;
+    } catch (e) {
+      developer.log('Error fetching student: $e', name: 'SupabaseService');
+      return currentStudent;
     }
   }
 
@@ -152,13 +248,14 @@ class SupabaseService {
   // 4. APPLICATIONS
   // ===========================================================================
 
-  /// Fetch applications for a student (or all if studentId is omitted)
+  /// Fetch applications for a student (or for currently logged-in student if omitted)
   static Future<List<ApplicationModel>> fetchApplications({String? studentId}) async {
     if (!_initialized) return [];
     try {
+      final targetId = studentId ?? currentStudent?.id;
       var query = client.from(SupabaseConfig.tableApplications).select();
-      if (studentId != null && studentId.isNotEmpty) {
-        query = query.eq('student_id', studentId);
+      if (targetId != null && targetId.isNotEmpty) {
+        query = query.eq('student_id', targetId);
       }
       final res = await query.order('submitted_at', ascending: false);
       return (res as List).map((row) => ApplicationModel.fromJson(row)).toList();
@@ -304,14 +401,15 @@ class SupabaseService {
   // 7. DISBURSEMENTS
   // ===========================================================================
 
-  /// Fetch DBT disbursements for an application
-  static Future<List<DisbursementModel>> fetchDisbursements(String applicationId) async {
+  /// Fetch DBT disbursements for an application (or all disbursements if omitted)
+  static Future<List<DisbursementModel>> fetchDisbursements([String? applicationId]) async {
     if (!_initialized) return [];
     try {
-      final res = await client
-          .from(SupabaseConfig.tableDisbursements)
-          .select()
-          .eq('application_id', applicationId);
+      var query = client.from(SupabaseConfig.tableDisbursements).select();
+      if (applicationId != null && applicationId.isNotEmpty) {
+        query = query.eq('application_id', applicationId);
+      }
+      final res = await query.order('disbursed_at', ascending: false);
       return (res as List).map((row) => DisbursementModel.fromJson(row)).toList();
     } catch (e) {
       developer.log('Error fetching disbursements: $e', name: 'SupabaseService');

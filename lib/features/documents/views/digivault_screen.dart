@@ -7,6 +7,7 @@ import 'package:sih_app/features/verification/models/digilocker_models.dart';
 import 'package:sih_app/features/verification/services/digilocker_service.dart';
 import 'package:sih_app/features/verification/widgets/certificate_preview_dialog.dart';
 import 'package:sih_app/features/verification/widgets/digilocker_auth_sheet.dart';
+import 'package:sih_app/core/services/supabase_service.dart';
 
 class DigivaultScreen extends StatefulWidget {
   const DigivaultScreen({super.key});
@@ -38,7 +39,6 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
   static const Color _borderColor = Color(0xFFE5D5D8);
 
   List<Map<String, dynamic>> _documents = [];
-  String _studentName = 'Rahul Gavit';
   String _studentInitials = 'RG';
 
   @override
@@ -48,19 +48,24 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
   }
 
   Future<void> _loadDocuments() async {
-    final prefs = await SharedPreferences.getInstance();
-    final String? docsJson = prefs.getString('digivault_documents');
-    final String? name = prefs.getString('student_name');
-
-    if (name != null && name.isNotEmpty) {
-      _studentName = name;
-      final parts = name.trim().split(' ');
-      if (parts.length >= 2) {
-        _studentInitials = '${parts[0][0]}${parts[1][0]}'.toUpperCase();
-      } else {
-        _studentInitials = name.substring(0, 1).toUpperCase();
+    final student = SupabaseService.currentStudent;
+    if (student != null) {
+      _studentInitials = student.initials;
+    } else {
+      final prefs = await SharedPreferences.getInstance();
+      final String? name = prefs.getString('student_name');
+      if (name != null && name.isNotEmpty) {
+        final parts = name.trim().split(' ');
+        if (parts.length >= 2) {
+          _studentInitials = '${parts[0][0]}${parts[1][0]}'.toUpperCase();
+        } else {
+          _studentInitials = name.substring(0, 1).toUpperCase();
+        }
       }
     }
+
+    final prefs = await SharedPreferences.getInstance();
+    final String? docsJson = prefs.getString('digivault_documents');
     
     if (docsJson != null) {
       final List<dynamic> decoded = jsonDecode(docsJson);

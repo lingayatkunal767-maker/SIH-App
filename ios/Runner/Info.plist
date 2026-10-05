@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>JAGO Voice Assistant requires speech recognition to understand your scholarship queries.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>JAGO Voice Assistant requires microphone access to listen to your voice commands.</string>
 </dict>
 </plist>

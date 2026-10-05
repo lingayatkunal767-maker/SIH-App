@@ -3,7 +3,13 @@ import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/home/views/home_screen.dart';
 
 class DocumentCheckingScreen extends StatelessWidget {
-  const DocumentCheckingScreen({super.key});
+  final String? documentName;
+  final String? applicationRef;
+  const DocumentCheckingScreen({
+    super.key,
+    this.documentName,
+    this.applicationRef,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -85,9 +91,9 @@ class DocumentCheckingScreen extends StatelessWidget {
                               letterSpacing: 1.0,
                             ),
                           ),
-                          const TextSpan(
-                            text: '#NFST-2024-8841',
-                            style: TextStyle(
+                          TextSpan(
+                            text: applicationRef ?? '#MOTA-2024-08172',
+                            style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
                               color: Color(0xFF36151C),
@@ -185,7 +191,7 @@ class DocumentCheckingScreen extends StatelessWidget {
 
                             // Texts
                             Text(
-                              l10n?.incomeCertificateTitle ?? 'Income Certificate',
+                              documentName ?? (l10n?.incomeCertificateTitle ?? 'Income Certificate'),
                               style: const TextStyle(
                                 fontSize: 24,
                                 fontFamily: 'Times New Roman',

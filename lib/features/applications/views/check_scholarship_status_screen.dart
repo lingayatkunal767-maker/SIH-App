@@ -23,7 +23,8 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
 
   Future<void> _loadApplication() async {
     try {
-      final apps = await SupabaseService.fetchApplications();
+      final student = SupabaseService.currentStudent;
+      final apps = await SupabaseService.fetchApplications(studentId: student?.id);
       if (apps.isNotEmpty && mounted) {
         setState(() => _application = apps.first);
       }
@@ -68,21 +69,28 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
                       ),
                     ],
                   ),
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFEFE6DD),
-                      borderRadius: BorderRadius.circular(8),
+                  GestureDetector(
+                    onTap: _loadApplication,
+                    child: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEFE6DD),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: const Icon(Icons.refresh, color: Color(0xFF4E342E), size: 20),
                     ),
-                    child: const Icon(Icons.account_balance, color: Color(0xFF4E342E), size: 20),
                   ),
                 ],
               ),
             ),
             
             Expanded(
-              child: SingleChildScrollView(
-                child: Padding(
+              child: RefreshIndicator(
+                color: primaryBrown,
+                onRefresh: _loadApplication,
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+                  child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -311,7 +319,7 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const ApplicationDetailsScreen(),
+                                builder: (context) => ApplicationDetailsScreen(application: _application),
                               ),
                             );
                           },
@@ -368,6 +376,7 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
                 ),
               ),
             ),
+          ),
           ],
         ),
       ),

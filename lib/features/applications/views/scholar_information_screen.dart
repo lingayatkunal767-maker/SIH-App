@@ -4,6 +4,7 @@ import 'package:sih_app/features/applications/views/application_documents_screen
 import 'package:image_picker/image_picker.dart';
 import 'package:sih_app/features/applications/views/digivault_selection_screen.dart';
 import 'package:sih_app/features/applications/views/application_review_screen.dart';
+import 'package:sih_app/core/services/supabase_service.dart';
 
 class ScholarInformationScreen extends StatefulWidget {
   const ScholarInformationScreen({super.key});
@@ -53,6 +54,25 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
     'HSC Marksheet',
     'Bank Passbook'
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    final student = SupabaseService.currentStudent;
+    if (student != null) {
+      _accountHolderController.text = student.fullName;
+      if (student.phone.isNotEmpty) _mobileController.text = student.phone;
+      if (student.email != null && student.email!.isNotEmpty) _emailController.text = student.email!;
+      if (student.state.isNotEmpty) _state = student.state;
+      if (student.casteTribe.isNotEmpty) _tribe = student.casteTribe;
+      if (student.currentInstituteId != null && student.currentInstituteId!.isNotEmpty) {
+        _collegeController.text = student.currentInstituteId!;
+      }
+      if (student.gender.isNotEmpty) {
+        _gender = student.gender.toLowerCase().contains('female') ? 'Female' : 'Male';
+      }
+    }
+  }
 
   @override
   void dispose() {
@@ -204,7 +224,25 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
       } else if (_currentStep == 4) {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => const ApplicationReviewScreen()),
+          MaterialPageRoute(
+            builder: (context) => ApplicationReviewScreen(
+              studentName: _accountHolderController.text.isNotEmpty
+                  ? _accountHolderController.text
+                  : (SupabaseService.currentStudent?.fullName ?? 'Rahul Gavit'),
+              mobile: _mobileController.text,
+              email: _emailController.text,
+              courseName: _currentCourse,
+              institute: _collegeController.text.isNotEmpty
+                  ? _collegeController.text
+                  : 'Govt. Tribal College of Engineering & Technology',
+              bankName: _ifscCodeController.text.toUpperCase().startsWith('SBIN')
+                  ? 'State Bank of India'
+                  : 'Bank of India',
+              accountNumber: _accountNumberController.text,
+              ifscCode: _ifscCodeController.text,
+              uploadedDocuments: _uploadedDocuments,
+            ),
+          ),
         );
       }
     }

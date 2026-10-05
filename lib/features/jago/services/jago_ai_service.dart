@@ -165,9 +165,11 @@ class JagoAIService {
     final appId = app['applicationId'] ?? 'MOTA-2024-88492';
     final scheme = app['schemeName'] ?? 'Post-Matric Scholarship for ST Students';
     final status = (app['status'] as String? ?? 'UNDER VERIFICATION').toUpperCase();
-    final hasDeficiency = app['incomeDeficiency'] == true;
     final isSanctioned = status == 'SANCTIONED';
     final isDisbursed = status == 'DISBURSED';
+    final isApproved = status == 'APPROVED';
+    final isCompletedOrCleared = isSanctioned || isDisbursed || isApproved;
+    final hasDeficiency = app['incomeDeficiency'] == true && !isCompletedOrCleared;
     final amount = app['disbursementAmount'] ?? '₹15,000';
     final bank = app['bankName'] ?? 'Bank of India';
     final utr = app['utrNumber'];
@@ -181,13 +183,15 @@ class JagoAIService {
       ),
     ];
 
+    final docType = app['deficiencyDocType'] as String? ?? 'Income Certificate';
+
     if (hasDeficiency) {
       items.add(
         JagoStatusItem(
           icon: Icons.warning_amber_rounded,
           iconColor: const Color(0xFFE65100),
-          title: JagoStrings.get('incomeCertificate', lang),
-          subtitle: app['deficiencyReason'] ?? JagoStrings.get('incomeActionNeeded', lang),
+          title: docType,
+          subtitle: app['deficiencyReason'] ?? 'Action required on uploaded document',
           subtitleColor: const Color(0xFFE65100),
         ),
       );
@@ -196,7 +200,7 @@ class JagoAIService {
         JagoStatusItem(
           icon: Icons.check_circle_outline,
           iconColor: const Color(0xFF2E7D32),
-          title: JagoStrings.get('incomeCertificate', lang),
+          title: isCompletedOrCleared ? 'All Documents Verified' : 'Income & Academic Records',
           badgeText: JagoStrings.get('verifiedDigiVault', lang),
           badgeIcon: Icons.check_circle_outline,
         ),
@@ -207,7 +211,9 @@ class JagoAIService {
       JagoStatusItem(
         icon: Icons.account_balance_outlined,
         title: JagoStrings.get('dbtAccount', lang),
-        badgeText: isDisbursed ? 'Funds Disbursed' : JagoStrings.get('aadhaarSeeded', lang),
+        badgeText: isDisbursed 
+            ? 'Funds Disbursed' 
+            : (isSanctioned ? 'DBT Mandate Queued' : JagoStrings.get('aadhaarSeeded', lang)),
         badgeIcon: Icons.check_circle_outline,
       ),
     );
@@ -218,9 +224,11 @@ class JagoAIService {
       statusSubtitle: '${app['verifyingOfficer']}',
       items: items,
       actionButtonText: hasDeficiency
-          ? JagoStrings.get('reviewIncome', lang)
-          : 'View Application $appId',
-      actionButtonIcon: hasDeficiency ? Icons.upload_file_outlined : Icons.description_outlined,
+          ? 'Review $docType'
+          : (isSanctioned ? 'View Sanction Details' : 'View Application $appId'),
+      actionButtonIcon: hasDeficiency 
+          ? Icons.upload_file_outlined 
+          : (isSanctioned ? Icons.verified_outlined : Icons.description_outlined),
       onAction: onReviewIncome,
     );
 
@@ -234,16 +242,16 @@ class JagoAIService {
       statusText = "✅ Congratulations! Your application $appId for $scheme has been SANCTIONED for $amount by the Ministry of Tribal Affairs.\n\n• Current Stage: Stage 4 (PFMS Payment Gateway Release)\n• DBT Account: $bank\n• Estimated Release: Within 3-5 working days.";
       chips = ['Check DBT Status', 'Download Sanction Order', 'Contact DTWO'];
     } else if (hasDeficiency) {
-      final defReason = app['deficiencyReason'] ?? 'Income Certificate requires renewal for FY 24-25';
+      final defReason = app['deficiencyReason'] ?? 'Discrepancy noted by Welfare Officer';
       final defAction = app['deficiencyAction'] ?? 'Please upload a valid certificate via DigiVault';
       if (lang == 'HI') {
-        statusText = "आपका छात्रवृत्ति आवेदन $appId ($scheme) वर्तमान में सत्यापनाधीन है।\n\n⚠️ आवश्यक कार्रवाई: $defReason। $defAction";
+        statusText = "आपका छात्रवृत्ति आवेदन $appId ($scheme) वर्तमान में सत्यापनाधीन है।\n\n⚠️ आवश्यक कार्रवाई ($docType): $defReason। $defAction";
       } else if (lang == 'MR') {
-        statusText = "तुमचा अर्ज $appId ($scheme) सध्या पडताळणी अंतर्गत आहे.\n\n⚠️ महत्त्वाची कृती: $defReason. $defAction";
+        statusText = "तुमचा अर्ज $appId ($scheme) सध्या पडताळणी अंतर्गत आहे.\n\n⚠️ महत्त्वाची कृती ($docType): $defReason. $defAction";
       } else {
-        statusText = "Your scholarship application $appId ($scheme) is currently UNDER VERIFICATION.\n\n⚠️ Action Required: $defReason.\n💡 $defAction to prevent payment delays.";
+        statusText = "Your scholarship application $appId ($scheme) is currently UNDER VERIFICATION.\n\n⚠️ Action Required on $docType: $defReason.\n💡 $defAction to prevent payment delays.";
       }
-      chips = ['How to update Income Certificate?', 'When will DTWO verify?', 'Check DBT bank seeding'];
+      chips = ['How to update $docType?', 'When will DTWO verify?', 'Check DBT bank seeding'];
     } else {
       statusText = "Your application $appId ($scheme) is active in Stage ${app['currentStage']}: UNDER VERIFICATION by ${app['verifyingOfficer']}.\n\n• Health Score: ${app['healthScore']}%\n• Verified Documents: All caste & income certificates verified via DigiVault\n• DBT Account: $bank (NPCI Active)";
       chips = ['When will DTWO verify?', 'Check DBT bank seeding', 'View All Documents'];

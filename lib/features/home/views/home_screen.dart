@@ -6,7 +6,6 @@ import 'package:sih_app/features/applications/views/applications_screen.dart';
 import 'package:sih_app/features/applications/views/new_application_screen.dart';
 import 'package:sih_app/features/applications/views/application_details_screen.dart';
 import 'package:sih_app/features/applications/views/check_scholarship_status_screen.dart';
-import 'package:sih_app/features/documents/views/document_provisioning_screen.dart';
 import 'package:sih_app/features/documents/views/digivault_screen.dart';
 import 'package:sih_app/features/profile/views/notifications_screen.dart';
 import 'package:sih_app/features/payments/views/payments_screen.dart';
@@ -59,7 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _loadDynamicHomeData() async {
     try {
       final student = await SupabaseService.fetchStudent();
-      final apps = await SupabaseService.fetchApplications();
+      final apps = await SupabaseService.fetchApplications(studentId: student?.id);
       final schemes = await SupabaseService.fetchSchemes();
       if (mounted) {
         setState(() {
@@ -218,11 +217,14 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildHomeTab(AppLocalizations? l10n) {
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+    return RefreshIndicator(
+      color: _primaryRed,
+      onRefresh: _loadDynamicHomeData,
+      child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
           _buildTopBar(l10n),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -335,8 +337,9 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget _buildTopBar(AppLocalizations? l10n) {
     return Container(

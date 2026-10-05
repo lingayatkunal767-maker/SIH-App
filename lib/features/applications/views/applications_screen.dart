@@ -1,526 +1,658 @@
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/applications/views/new_application_screen.dart';
-import 'package:sih_app/features/applications/views/check_scholarship_status_screen.dart';
+import 'package:sih_app/features/applications/views/application_details_screen.dart';
+import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/models/application.dart';
+import 'package:sih_app/models/student.dart';
 
-class ApplicationsScreen extends StatelessWidget {
+class ApplicationsScreen extends StatefulWidget {
   final Function(int) onNavigate;
 
   const ApplicationsScreen({super.key, required this.onNavigate});
 
   @override
+  State<ApplicationsScreen> createState() => _ApplicationsScreenState();
+}
+
+class _ApplicationsScreenState extends State<ApplicationsScreen> {
+  static const Color _themeBg = Color(0xFFFFF5F6);
+  static const Color _primaryBrown = Color(0xFF7A3E48);
+  static const Color _textDark = Color(0xFF36151C);
+  static const Color _textMid = Color(0xFF4B2127);
+  static const Color _softPeach = Color(0xFFF3E8DF);
+  static const Color _borderColor = Color(0xFFE5D5D8);
+
+  StudentModel? _student;
+  List<ApplicationModel> _applications = [];
+  bool _isLoading = true;
+
+  static const List<String> _months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadApplications();
+  }
+
+  Future<void> _loadApplications() async {
+    try {
+      final student = await SupabaseService.fetchStudent();
+      final apps = await SupabaseService.fetchApplications(studentId: student?.id);
+      if (mounted) {
+        setState(() {
+          _student = student;
+          _applications = apps;
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      debugPrint('Error loading applications: $e');
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  String _formatDate(DateTime? dt) {
+    if (dt == null) return 'Today';
+    return '${dt.day} ${_months[dt.month - 1]} ${dt.year}';
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFFF5F6);
-    final primaryBrown = const Color(0xFF7A3E48);
-    
+
     return Scaffold(
-      backgroundColor: themeBg,
+      backgroundColor: _themeBg,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Custom App Bar
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF3E8DF),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Icon(Icons.account_balance, color: primaryBrown, size: 20),
-                      ),
-                      const SizedBox(width: 12),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n?.mota ?? 'MINISTRY OF TRIBAL AFFAIRS',
-                            style: const TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFF4B2127),
-                              letterSpacing: 0.5,
-                            ),
-                          ),
-                          Text(
-                            l10n?.applicationsTitle ?? 'Applications',
-                            style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFF36151C),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      Icon(Icons.notifications_none, color: primaryBrown),
-                      const SizedBox(width: 16),
-                      Container(
-                        padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFF3E8DF),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Icon(Icons.account_balance, color: primaryBrown, size: 20),
-                      ),
-                    ],
-                  )
-                ],
-              ),
-              const SizedBox(height: 32),
-              
-              // Header Section
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n?.applicationsTitle ?? 'Applications',
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w800,
-                          color: Color(0xFF36151C),
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l10n?.trackManageScholarships ?? 'Track & manage your scholarships',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: Color(0xFF4B2127),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      border: Border.all(color: const Color(0xFFE5D5D8)),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Icon(Icons.search, color: Color(0xFF4B2127)),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 24),
-              
-              // New Application Button
-              Column(
-                children: [
-                  SizedBox(
-                    width: double.infinity,
-                    height: 50,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => const NewApplicationScreen()),
-                        );
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: primaryBrown,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(Icons.add, size: 20),
-                          const SizedBox(width: 8),
-                          Text(
-                            l10n?.newApplication ?? 'New Application',
-                            style: const TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n?.startApplyingForNew ?? 'Start applying for a new scholarship scheme',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: Color(0xFF4B2127),
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 32),
-              
-              // My Applications Section Header
-              Row(
-                children: [
-                  Text(
-                    l10n?.myApplications ?? 'My Applications',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
-                      color: Color(0xFF36151C),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF3E8DF),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Text(
-                      l10n?.activeCount ?? '2 Active',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: primaryBrown,
-                      ),
-                    ),
-                  ),
-                  const Spacer(),
-                  Text(
-                    l10n?.updatedToday ?? 'Updated today',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF4B2127),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              
-              // Application Card 1 (Under Verification)
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFE5D5D8)),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+        child: RefreshIndicator(
+          color: _primaryBrown,
+          onRefresh: _loadApplications,
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Custom App Bar
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                l10n?.postMatricScholar ?? 'Post-Matric Scholar',
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF36151C),
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                l10n?.ay202425MotaScheme ?? 'AY 2024–25 • MoTA Scheme',
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  color: Color(0xFF4B2127),
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFE8E2),
-                            borderRadius: BorderRadius.circular(16),
+                            color: _softPeach,
+                            borderRadius: BorderRadius.circular(8),
                           ),
-                          child: Text(
-                            l10n?.underVerification ?? 'Under Verification',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: primaryBrown,
+                          child: const Icon(Icons.account_balance, color: _primaryBrown, size: 20),
+                        ),
+                        const SizedBox(width: 12),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n?.mota ?? 'MINISTRY OF TRIBAL AFFAIRS',
+                              style: const TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w600,
+                                color: _textMid,
+                                letterSpacing: 0.5,
+                              ),
+                            ),
+                            Text(
+                              l10n?.applicationsTitle ?? 'Applications',
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w800,
+                                color: _textDark,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        const Icon(Icons.notifications_none, color: _primaryBrown),
+                        const SizedBox(width: 16),
+                        Container(
+                          width: 34,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: _borderColor, width: 1.5),
+                            image: DecorationImage(
+                              image: NetworkImage(
+                                'https://ui-avatars.com/api/?name=${Uri.encodeComponent(_student?.fullName ?? "Student")}&background=random',
+                              ),
+                              fit: BoxFit.cover,
                             ),
                           ),
                         ),
                       ],
+                    )
+                  ],
+                ),
+                const SizedBox(height: 32),
+
+                // Header Section
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n?.applicationsTitle ?? 'Applications',
+                          style: const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.w800,
+                            color: _textDark,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          l10n?.trackManageScholarships ?? 'Track & manage your scholarships',
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: _textMid,
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: 24),
-                    
-                    // Stepper
-                    _buildStepper(l10n),
-                    
-                    const SizedBox(height: 24),
-                    
-                    // Details Box
                     Container(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFCF4F0),
-                        borderRadius: BorderRadius.circular(8),
+                        color: Colors.white,
+                        border: Border.all(color: _borderColor),
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      child: Column(
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                l10n?.applicationId ?? 'Application ID',
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  color: Color(0xFF4B2127),
-                                ),
-                              ),
-                              const Text(
-                                'MOTA-PMS-2024-8921',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF36151C),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                l10n?.submittedOn ?? 'Submitted on',
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  color: Color(0xFF4B2127),
-                                ),
-                              ),
-                              const Text(
-                                '18 Oct 2024',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF36151C),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    
-                    // View Button
-                    SizedBox(
-                      width: double.infinity,
-                      height: 44,
-                      child: OutlinedButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const CheckScholarshipStatusScreen(),
-                            ),
-                          );
-                        },
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: primaryBrown,
-                          side: BorderSide(color: primaryBrown, width: 1.5),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              l10n?.viewApplicationDetails ?? 'View Application Details',
-                              style: const TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            const Icon(Icons.arrow_forward, size: 16),
-                          ],
-                        ),
-                      ),
+                      child: const Icon(Icons.search, color: _textMid),
                     ),
                   ],
                 ),
-              ),
-              
-              const SizedBox(height: 16),
-              
-              // Application Card 2 (Draft)
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFE5D5D8)),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                const SizedBox(height: 24),
+
+                // New Application Button
+                Column(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                l10n?.topClassScholarship ?? 'Top Class Scholarship',
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
-                                  color: Color(0xFF36151C),
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                l10n?.ay202425HigherEd ?? 'AY 2024–25 • Higher Education',
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  color: Color(0xFF4B2127),
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF3E8DF),
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Text(
-                            l10n?.draft ?? 'Draft',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: primaryBrown,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    
-                    // Draft Info Box
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFCF4F0),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(Icons.edit_note, color: primaryBrown, size: 20),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  l10n?.pausedAtStep3 ?? 'Paused at Step 3 of 4: Course Details',
-                                  style: const TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w700,
-                                    color: Color(0xFF36151C),
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  l10n?.infoSavedSafely ?? 'Your entered information is saved safely.',
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    color: Color(0xFF4B2127),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    
-                    // Continue Button
                     SizedBox(
                       width: double.infinity,
-                      height: 44,
+                      height: 50,
                       child: ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () async {
+                          await Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => const NewApplicationScreen()),
+                          );
+                          _loadApplications();
+                        },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: primaryBrown,
+                          backgroundColor: _primaryBrown,
                           foregroundColor: Colors.white,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
+                            const Icon(Icons.add, size: 20),
+                            const SizedBox(width: 8),
                             Text(
-                              l10n?.continueApplication ?? 'Continue Application',
+                              l10n?.newApplication ?? 'New Application',
                               style: const TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ],
                         ),
                       ),
                     ),
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n?.startApplyingForNew ?? 'Start applying for a new scholarship scheme',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: _textMid,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                   ],
                 ),
-              ),
-              
-              const SizedBox(height: 20), // Padding for bottom nav
-            ],
+                const SizedBox(height: 32),
+
+                // My Applications Section Header
+                Row(
+                  children: [
+                    Text(
+                      l10n?.myApplications ?? 'My Applications',
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                        color: _textDark,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: _softPeach,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Text(
+                        '${_applications.length} Active',
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: _primaryBrown,
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    const Text(
+                      'Live Synced',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF2E7D32),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+
+                // Applications List
+                if (_isLoading)
+                  const Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 40),
+                      child: CircularProgressIndicator(color: _primaryBrown),
+                    ),
+                  )
+                else if (_applications.isEmpty)
+                  _buildEmptyState(context, l10n)
+                else
+                  ..._applications.map((app) => _buildApplicationCard(context, app, l10n)),
+
+                const SizedBox(height: 24),
+              ],
+            ),
           ),
         ),
       ),
       bottomNavigationBar: _buildBottomNav(l10n),
     );
   }
-  
+
+  Widget _buildEmptyState(BuildContext context, AppLocalizations? l10n) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _borderColor),
+      ),
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: const BoxDecoration(
+              color: _softPeach,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.folder_open, color: _primaryBrown, size: 36),
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            'No Active Applications',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: _textDark,
+            ),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'You have not submitted any scholarship application yet. Tap "New Application" above to begin your scholarship application process.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 13,
+              color: _textMid,
+              height: 1.4,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildApplicationCard(BuildContext context, ApplicationModel app, AppLocalizations? l10n) {
+    final statusLower = app.status.toLowerCase();
+    Color statusBg = _softPeach;
+    Color statusColor = _primaryBrown;
+
+    if (statusLower == 'disbursed') {
+      statusBg = const Color(0xFFE8F5E9);
+      statusColor = const Color(0xFF2E7D32);
+    } else if (statusLower == 'sanctioned') {
+      statusBg = const Color(0xFFFFF3E0);
+      statusColor = const Color(0xFFE65100);
+    } else if (statusLower.contains('exception') || statusLower == 'rejected') {
+      statusBg = const Color(0xFFFFEBEE);
+      statusColor = const Color(0xFFC62828);
+    }
+
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _borderColor),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      app.courseName ?? 'Post-Matric Scholarship',
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: _textDark,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${app.academicYear ?? "AY 2024–25"} • MoTA Scheme',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: _textMid,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: statusBg,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Text(
+                  app.status,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: statusColor,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+
+          // Stepper
+          _buildAppStepper(app, l10n),
+          const SizedBox(height: 24),
+
+          // Details Box
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFCF4F0),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      l10n?.applicationId ?? 'Application ID',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: _textMid,
+                      ),
+                    ),
+                    Text(
+                      app.id,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: _textDark,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      l10n?.submittedOn ?? 'Submitted on',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: _textMid,
+                      ),
+                    ),
+                    Text(
+                      _formatDate(app.submittedAt),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: _textDark,
+                      ),
+                    ),
+                  ],
+                ),
+                if (app.sanctionedAmount > 0) ...[
+                  const SizedBox(height: 8),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Sanctioned Amount',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: _textMid,
+                        ),
+                      ),
+                      Text(
+                        '₹${app.sanctionedAmount.toInt()}',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: Color(0xFF2E7D32),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+
+          // View Button
+          SizedBox(
+            width: double.infinity,
+            height: 44,
+            child: OutlinedButton(
+              onPressed: () async {
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ApplicationDetailsScreen(applicationId: app.id),
+                  ),
+                );
+                _loadApplications();
+              },
+              style: OutlinedButton.styleFrom(
+                foregroundColor: _primaryBrown,
+                side: const BorderSide(color: _primaryBrown, width: 1.5),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    l10n?.viewApplicationDetails ?? 'View Application Details',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  const Icon(Icons.arrow_forward, size: 16),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAppStepper(ApplicationModel app, AppLocalizations? l10n) {
+    final status = app.status.toLowerCase();
+    final stage = app.currentStage;
+
+    StepState subState = StepState.completed;
+    StepState verState = StepState.current;
+    StepState sancState = StepState.pending;
+    StepState payState = StepState.pending;
+
+    if (status == 'disbursed' || stage >= 7) {
+      subState = StepState.completed;
+      verState = StepState.completed;
+      sancState = StepState.completed;
+      payState = StepState.completed;
+    } else if (status == 'sanctioned' || stage >= 5) {
+      subState = StepState.completed;
+      verState = StepState.completed;
+      sancState = StepState.completed;
+      payState = StepState.current;
+    } else if (stage >= 2) {
+      subState = StepState.completed;
+      verState = StepState.current;
+      sancState = StepState.pending;
+      payState = StepState.pending;
+    }
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildStep(l10n?.stepSubmitted ?? 'Submitted', state: subState, isFirst: true),
+        Expanded(child: _buildLine(subState == StepState.completed && verState != StepState.pending)),
+        _buildStep(l10n?.stepVerification ?? 'Verification', state: verState),
+        Expanded(child: _buildLine(verState == StepState.completed && sancState != StepState.pending)),
+        _buildStep(l10n?.stepSanction ?? 'Sanction', state: sancState),
+        Expanded(child: _buildLine(sancState == StepState.completed && payState != StepState.pending)),
+        _buildStep(l10n?.stepPayment ?? 'Payment', state: payState, isLast: true),
+      ],
+    );
+  }
+
+  Widget _buildLine(bool isCompleted) {
+    return Container(
+      height: 2,
+      margin: const EdgeInsets.only(top: 12),
+      color: isCompleted ? _primaryBrown : _borderColor,
+    );
+  }
+
+  Widget _buildStep(String label, {required StepState state, bool isFirst = false, bool isLast = false}) {
+    Widget circle;
+    if (state == StepState.completed) {
+      circle = Container(
+        width: 24,
+        height: 24,
+        decoration: const BoxDecoration(
+          color: Color(0xFF378759),
+          shape: BoxShape.circle,
+        ),
+        child: const Icon(Icons.check, size: 16, color: Colors.white),
+      );
+    } else if (state == StepState.current) {
+      circle = Container(
+        width: 24,
+        height: 24,
+        decoration: BoxDecoration(
+          color: _primaryBrown,
+          shape: BoxShape.circle,
+          border: Border.all(color: _softPeach, width: 4),
+        ),
+      );
+    } else {
+      circle = Container(
+        width: 24,
+        height: 24,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          shape: BoxShape.circle,
+          border: Border.all(color: _borderColor, width: 2),
+        ),
+        child: Center(
+          child: Container(
+            width: 6,
+            height: 6,
+            decoration: const BoxDecoration(
+              color: _borderColor,
+              shape: BoxShape.circle,
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      children: [
+        circle,
+        const SizedBox(height: 8),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 10,
+            fontWeight: state != StepState.pending ? FontWeight.w700 : FontWeight.w500,
+            color: state != StepState.pending ? _primaryBrown : _textMid,
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildBottomNav(AppLocalizations? l10n) {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFE5D5D8))),
+        border: Border(top: BorderSide(color: _borderColor)),
       ),
       child: BottomNavigationBar(
-        currentIndex: 1, // Applications tab is index 1
-        onTap: onNavigate,
+        currentIndex: 1,
+        onTap: widget.onNavigate,
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF7A3E48),
-        unselectedItemColor: const Color(0xFF4B2127),
+        selectedItemColor: _primaryBrown,
+        unselectedItemColor: _textMid,
         selectedFontSize: 10,
         unselectedFontSize: 10,
         elevation: 0,
@@ -552,91 +684,6 @@ class ApplicationsScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildStepper(AppLocalizations? l10n) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildStep(l10n?.stepSubmitted ?? 'Submitted', state: StepState.completed, isFirst: true),
-        Expanded(child: _buildLine(true)),
-        _buildStep(l10n?.stepVerification ?? 'Verification', state: StepState.current),
-        Expanded(child: _buildLine(false)),
-        _buildStep(l10n?.stepSanction ?? 'Sanction', state: StepState.pending),
-        Expanded(child: _buildLine(false)),
-        _buildStep(l10n?.stepPayment ?? 'Payment', state: StepState.pending, isLast: true),
-      ],
-    );
-  }
-
-  Widget _buildLine(bool isCompleted) {
-    return Container(
-      height: 2,
-      margin: const EdgeInsets.only(top: 12),
-      color: isCompleted ? const Color(0xFF7A3E48) : const Color(0xFFE5D5D8),
-    );
-  }
-
-  Widget _buildStep(String label, {required StepState state, bool isFirst = false, bool isLast = false}) {
-    final primaryBrown = const Color(0xFF7A3E48);
-    
-    Widget circle;
-    if (state == StepState.completed) {
-      circle = Container(
-        width: 24,
-        height: 24,
-        decoration: const BoxDecoration(
-          color: Color(0xFF378759), // Green checkmark
-          shape: BoxShape.circle,
-        ),
-        child: const Icon(Icons.check, size: 16, color: Colors.white),
-      );
-    } else if (state == StepState.current) {
-      circle = Container(
-        width: 24,
-        height: 24,
-        decoration: BoxDecoration(
-          color: primaryBrown,
-          shape: BoxShape.circle,
-          border: Border.all(color: const Color(0xFFF3E8DF), width: 4), // Outer light brown ring
-        ),
-      );
-    } else {
-      circle = Container(
-        width: 24,
-        height: 24,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          shape: BoxShape.circle,
-          border: Border.all(color: const Color(0xFFE5D5D8), width: 2),
-        ),
-        child: Center(
-          child: Container(
-            width: 6,
-            height: 6,
-            decoration: const BoxDecoration(
-              color: Color(0xFFE5D5D8),
-              shape: BoxShape.circle,
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Column(
-      children: [
-        circle,
-        const SizedBox(height: 8),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 10,
-            fontWeight: state != StepState.pending ? FontWeight.w700 : FontWeight.w500,
-            color: state != StepState.pending ? primaryBrown : const Color(0xFF4B2127),
-          ),
-        ),
-      ],
     );
   }
 }

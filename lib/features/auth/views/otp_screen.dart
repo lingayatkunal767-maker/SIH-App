@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sih_app/features/home/views/home_screen.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
+import 'package:sih_app/core/services/supabase_service.dart';
 
 class OtpScreen extends StatefulWidget {
   final String mobileNumber;
@@ -325,12 +326,15 @@ class _OtpScreenState extends State<OtpScreen> {
                       width: double.infinity,
                       height: 52,
                       child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.pushAndRemoveUntil(
-                            context,
-                            MaterialPageRoute(builder: (context) => const HomeScreen()),
-                            (route) => false,
-                          );
+                        onPressed: () async {
+                          await SupabaseService.loginWithMobile(widget.mobileNumber);
+                          if (context.mounted) {
+                            Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(builder: (context) => const HomeScreen()),
+                              (route) => false,
+                            );
+                          }
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF7A3E48),

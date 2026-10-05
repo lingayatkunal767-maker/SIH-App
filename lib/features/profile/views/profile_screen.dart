@@ -1,7 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:sih_app/core/providers/locale_provider.dart';
-import 'package:sih_app/features/auth/views/eligibility_screen.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/profile/views/family_scholarships_screen.dart';
 import 'package:sih_app/features/profile/views/verification_status_screen.dart';
@@ -19,7 +16,6 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   StudentModel? _student;
-  bool _isLoading = true;
 
   @override
   void initState() {
@@ -33,12 +29,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (mounted) {
         setState(() {
           _student = s;
-          _isLoading = false;
         });
       }
-    } catch (e) {
-      if (mounted) setState(() => _isLoading = false);
-    }
+    } catch (_) {}
   }
 
   @override
@@ -129,7 +122,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final name = _student?.fullName ?? 'Rahul Gavit';
     final initial = _student?.initials ?? 'R';
     final phone = _student?.phone ?? '+91 98765 43210';
-    final category = _student?.tribeCommunity ?? 'Bhil/Gavit';
 
     return Container(
       padding: const EdgeInsets.all(16),

@@ -10,12 +10,16 @@ class SchemeModel {
   final bool requiresForeignAdmit;
   final double estimatedBenefitMin;
   final double estimatedBenefitMax;
+  final String? description;
+  final String? targetEducationLevel;
   final String legacySource;
   final bool isActive;
 
   const SchemeModel({
     required this.code,
     required this.name,
+    this.description,
+    this.targetEducationLevel,
     this.maxIncomeLimit,
     this.requiresNetJrf = false,
     this.requiresTopInstitute = false,
@@ -30,6 +34,8 @@ class SchemeModel {
     return SchemeModel(
       code: json['code'] as String? ?? '',
       name: json['name'] as String? ?? '',
+      description: json['description'] as String?,
+      targetEducationLevel: json['target_education_level'] as String?,
       maxIncomeLimit: (json['max_income_limit'] as num?)?.toDouble(),
       requiresNetJrf: json['requires_net_jrf'] as bool? ?? false,
       requiresTopInstitute: json['requires_top_institute'] as bool? ?? false,
@@ -45,6 +51,8 @@ class SchemeModel {
     return {
       'code': code,
       'name': name,
+      if (description != null) 'description': description,
+      if (targetEducationLevel != null) 'target_education_level': targetEducationLevel,
       'max_income_limit': maxIncomeLimit,
       'requires_net_jrf': requiresNetJrf,
       'requires_top_institute': requiresTopInstitute,
@@ -65,3 +73,7 @@ class SchemeModel {
     return 'Full Financial Assistance';
   }
 }
+
+/// Backward compatibility alias
+typedef ScholarshipModel = SchemeModel;
+

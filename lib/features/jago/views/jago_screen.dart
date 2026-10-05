@@ -102,20 +102,310 @@ class _JagoScreenState extends State<JagoScreen> {
     );
   }
 
-  void _handleVoiceInput() async {
+  void _handleVoiceInput() {
     final lang = _viewModel.currentLanguage;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(JagoStrings.get('listeningPrompt', lang)),
-        duration: const Duration(seconds: 2),
-        backgroundColor: _brown,
-      ),
-    );
-
-    final speechText = await _viewModel.voiceService.listenForQuery();
-    if (speechText != null && speechText.isNotEmpty && mounted) {
-      _handleSend(speechText);
+    String defaultQuery = "What is the status of my Post-Matric Scholarship application?";
+    if (lang == 'HI') {
+      defaultQuery = "मेरे पोस्ट-मैट्रिक छात्रवृत्ति आवेदन की स्थिति क्या है?";
+    } else if (lang == 'MR') {
+      defaultQuery = "माझ्या पोस्ट-मॅट्रिक शिष्यवृत्ती अर्जाची स्थिती काय आहे?";
     }
+
+    String recognizedSpeech = '';
+    bool isListening = true;
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (modalContext, setSheetState) {
+            // Helper to start real speech recognition
+            void startListeningInternal() async {
+              setSheetState(() => isListening = true);
+              await _viewModel.voiceService.startListening(
+                languageCode: lang,
+                onResult: (text, isFinal) {
+                  if (modalContext.mounted) {
+                    setSheetState(() {
+                      recognizedSpeech = text;
+                      if (isFinal) {
+                        isListening = false;
+                      }
+                    });
+                  }
+                },
+              );
+            }
+
+            // Start listening when modal opens if not already started
+            if (!_viewModel.voiceService.isListening && isListening && recognizedSpeech.isEmpty) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                startListeningInternal();
+              });
+            }
+
+            return SafeArea(
+              child: SingleChildScrollView(
+                physics: const ClampingScrollPhysics(),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Handle bar
+                      Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade300,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Header
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(6),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFFBE9EB),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: const Icon(Icons.record_voice_over, color: Color(0xFF7A3E48), size: 18),
+                              ),
+                              const SizedBox(width: 8),
+                              const Text(
+                                'JAGO Voice Assistant',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF36151C),
+                                ),
+                              ),
+                            ],
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFBE9EB),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              lang,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF7A3E48),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+
+                      // Interactive Animated Mic
+                      GestureDetector(
+                        onTap: () {
+                          if (_viewModel.voiceService.isListening) {
+                            _viewModel.voiceService.stopListening();
+                            setSheetState(() => isListening = false);
+                          } else {
+                            startListeningInternal();
+                          }
+                        },
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 300),
+                          width: isListening ? 84 : 76,
+                          height: isListening ? 84 : 76,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: isListening ? const Color(0xFF7A3E48) : Colors.grey.shade700,
+                            boxShadow: isListening
+                                ? [
+                                    BoxShadow(
+                                      color: const Color(0xFF7A3E48).withValues(alpha: 0.4),
+                                      blurRadius: 22,
+                                      spreadRadius: 8,
+                                    ),
+                                  ]
+                                : [],
+                          ),
+                          child: Center(
+                            child: Icon(
+                              isListening ? Icons.mic : Icons.mic_none,
+                              color: Colors.white,
+                              size: 38,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+
+                      Text(
+                        isListening
+                            ? (lang == 'HI'
+                                ? 'बोलिए, जागो सुन रहा है...'
+                                : (lang == 'MR'
+                                    ? 'बोला, जागो ऐकत आहे...'
+                                    : 'Listening... Speak your query clearly'))
+                            : (lang == 'HI'
+                                ? 'माइक पर टैप करके फिर से बोलें'
+                                : 'Tap mic to record voice command'),
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: isListening ? const Color(0xFF7A3E48) : Colors.grey.shade700,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 12),
+
+                      // Live Transcribed Text Box
+                      Container(
+                        width: double.infinity,
+                        constraints: const BoxConstraints(minHeight: 60),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        decoration: BoxDecoration(
+                          color: recognizedSpeech.isNotEmpty
+                              ? const Color(0xFFFBE9EB)
+                              : const Color(0xFFF9F9F9),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: recognizedSpeech.isNotEmpty
+                                ? const Color(0xFF7A3E48).withValues(alpha: 0.3)
+                                : Colors.grey.shade300,
+                          ),
+                        ),
+                        child: Center(
+                          child: Text(
+                            recognizedSpeech.isNotEmpty
+                                ? '"$recognizedSpeech"'
+                                : (isListening
+                                    ? (lang == 'HI'
+                                        ? 'आपकी आवाज़ यहाँ दिखाई देगी...'
+                                        : 'Your voice will transcribe here...')
+                                    : (lang == 'HI'
+                                        ? 'कोई आवाज़ दर्ज नहीं हुई। बोलें या नीचे चुनें।'
+                                        : 'No speech detected yet. Speak or tap a quick query below.')),
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: recognizedSpeech.isNotEmpty ? FontWeight.w600 : FontWeight.normal,
+                              color: recognizedSpeech.isNotEmpty ? const Color(0xFF36151C) : Colors.grey.shade500,
+                              fontStyle: recognizedSpeech.isNotEmpty ? FontStyle.italic : FontStyle.normal,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+
+                      Text(
+                        lang == 'HI' ? 'त्वरित प्रश्न विकल्प:' : 'Or tap a quick command:',
+                        style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                      ),
+                      const SizedBox(height: 10),
+
+                      // Quick Command Chips
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        alignment: WrapAlignment.center,
+                        children: [
+                          ActionChip(
+                            avatar: const Icon(Icons.insights, size: 14, color: Color(0xFF7A3E48)),
+                            label: Text(
+                              lang == 'HI' ? 'आवेदन की स्थिति' : (lang == 'MR' ? 'अर्जाची स्थिती' : 'Application Status'),
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF7A3E48)),
+                            ),
+                            backgroundColor: const Color(0xFFFDF7F2),
+                            side: const BorderSide(color: Color(0xFFE8D5CE)),
+                            onPressed: () {
+                              _viewModel.voiceService.stopListening();
+                              Navigator.pop(ctx);
+                              _handleSend(defaultQuery);
+                            },
+                          ),
+                          ActionChip(
+                            avatar: const Icon(Icons.description, size: 14, color: Color(0xFF7A3E48)),
+                            label: Text(
+                              lang == 'HI' ? 'आवश्यक दस्तावेज़' : (lang == 'MR' ? 'आवश्यक कागदपत्रे' : 'Required Documents'),
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF7A3E48)),
+                            ),
+                            backgroundColor: const Color(0xFFFDF7F2),
+                            side: const BorderSide(color: Color(0xFFE8D5CE)),
+                            onPressed: () {
+                              _viewModel.voiceService.stopListening();
+                              Navigator.pop(ctx);
+                              _handleSend(lang == 'HI' ? "छात्रवृत्ति के लिए कौन से दस्तावेज़ आवश्यक हैं?" : "What documents are required for my scholarship?");
+                            },
+                          ),
+                          ActionChip(
+                            avatar: const Icon(Icons.account_balance, size: 14, color: Color(0xFF7A3E48)),
+                            label: Text(
+                              lang == 'HI' ? 'डीबीटी बैंक स्थिति' : (lang == 'MR' ? 'डीबीटी बँक स्थिती' : 'DBT Bank Status'),
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF7A3E48)),
+                            ),
+                            backgroundColor: const Color(0xFFFDF7F2),
+                            side: const BorderSide(color: Color(0xFFE8D5CE)),
+                            onPressed: () {
+                              _viewModel.voiceService.stopListening();
+                              Navigator.pop(ctx);
+                              _handleSend(lang == 'HI' ? "मेरा डीबीटी बैंक खाता स्टेटस क्या है?" : "What is my DBT bank account status?");
+                            },
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+
+                      // Send recognized query button
+                      SizedBox(
+                        width: double.infinity,
+                        height: 48,
+                        child: ElevatedButton.icon(
+                          onPressed: () {
+                            _viewModel.voiceService.stopListening();
+                            Navigator.pop(ctx);
+                            final queryToSend = recognizedSpeech.trim().isNotEmpty
+                                ? recognizedSpeech.trim()
+                                : defaultQuery;
+                            _handleSend(queryToSend);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF7A3E48),
+                            foregroundColor: Colors.white,
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          ),
+                          icon: const Icon(Icons.send_rounded, size: 18),
+                          label: Text(
+                            recognizedSpeech.trim().isNotEmpty
+                                ? (lang == 'HI' ? 'यह आवाज़ आदेश भेजें' : 'Send Recorded Voice Command')
+                                : (lang == 'HI' ? 'जागो से पूछें (Voice Query)' : 'Send Voice Command'),
+                            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: MediaQuery.of(context).viewInsets.bottom),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+      },
+    ).whenComplete(() {
+      _viewModel.voiceService.stopListening();
+    });
   }
 
   void _showLanguageSelector() {
@@ -123,6 +413,8 @@ class _JagoScreenState extends State<JagoScreen> {
 
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -135,46 +427,50 @@ class _JagoScreenState extends State<JagoScreen> {
           {'code': 'TA', 'name': 'தமிழ் (Tamil)'},
         ];
 
-        return Container(
-          padding: const EdgeInsets.symmetric(vertical: 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                JagoStrings.get('selectLang', lang),
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: _darkBrown,
-                ),
-              ),
-              const SizedBox(height: 12),
-              ...languages.map((l) {
-                final isSelected = _viewModel.currentLanguage == l['code'];
-                return ListTile(
-                  title: Text(
-                    l['name']!,
-                    style: TextStyle(
-                      fontWeight:
-                          isSelected ? FontWeight.bold : FontWeight.normal,
-                      color: isSelected ? _brown : _textDark,
+        return SafeArea(
+          child: SingleChildScrollView(
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    JagoStrings.get('selectLang', lang),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: _darkBrown,
                     ),
                   ),
-                  trailing: isSelected
-                      ? const Icon(Icons.check, color: _brown)
-                      : null,
-                  onTap: () {
-                    final code = l['code']!;
-                    _viewModel.setLanguage(code);
-                    try {
-                      Provider.of<LocaleProvider>(context, listen: false)
-                          .setLocale(Locale(code.toLowerCase()));
-                    } catch (_) {}
-                    Navigator.pop(context);
-                  },
-                );
-              }),
-            ],
+                  const SizedBox(height: 12),
+                  ...languages.map((l) {
+                    final isSelected = _viewModel.currentLanguage == l['code'];
+                    return ListTile(
+                      title: Text(
+                        l['name']!,
+                        style: TextStyle(
+                          fontWeight:
+                              isSelected ? FontWeight.bold : FontWeight.normal,
+                          color: isSelected ? _brown : _textDark,
+                        ),
+                      ),
+                      trailing: isSelected
+                          ? const Icon(Icons.check, color: _brown)
+                          : null,
+                      onTap: () {
+                        final code = l['code']!;
+                        _viewModel.setLanguage(code);
+                        try {
+                          Provider.of<LocaleProvider>(context, listen: false)
+                              .setLocale(Locale(code.toLowerCase()));
+                        } catch (_) {}
+                        Navigator.pop(context);
+                      },
+                    );
+                  }),
+                ],
+              ),
+            ),
           ),
         );
       },
@@ -266,8 +562,19 @@ class _JagoScreenState extends State<JagoScreen> {
       actions: [
         IconButton(
           icon: const Icon(Icons.refresh, color: _textDark, size: 20),
-          tooltip: JagoStrings.get('resetConversation', lang),
-          onPressed: () => _viewModel.clearConversation(),
+          tooltip: 'Refresh Status from MoTA Database',
+          onPressed: () {
+            _viewModel.refreshAndCheckStatus(
+              onReviewIncome: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const ApplicationDetailsScreen(),
+                  ),
+                );
+              },
+            );
+          },
         ),
         Padding(
           padding: const EdgeInsets.only(right: 16.0),

@@ -15,6 +15,11 @@ class StudentModel {
   final bool hasNetJrf;
   final String disabilityStatus;
   final String phone;
+  final DateTime? dob;
+  final String? email;
+  final String? district;
+  final String? address;
+  final double? annualIncome;
   final DateTime? createdAt;
 
   const StudentModel({
@@ -31,6 +36,11 @@ class StudentModel {
     this.hasNetJrf = false,
     this.disabilityStatus = 'None',
     required this.phone,
+    this.dob,
+    this.email,
+    this.district,
+    this.address,
+    this.annualIncome,
     this.createdAt,
   });
 
@@ -49,6 +59,13 @@ class StudentModel {
       hasNetJrf: json['has_net_jrf'] as bool? ?? false,
       disabilityStatus: json['disability_status'] as String? ?? 'None',
       phone: json['phone'] as String? ?? '',
+      dob: json['dob'] != null
+          ? DateTime.tryParse(json['dob'].toString())
+          : null,
+      email: json['email'] as String?,
+      district: json['district'] as String?,
+      address: json['address'] as String?,
+      annualIncome: (json['annual_income'] as num?)?.toDouble(),
       createdAt: json['created_at'] != null
           ? DateTime.tryParse(json['created_at'] as String)
           : null,
@@ -70,6 +87,11 @@ class StudentModel {
       'has_net_jrf': hasNetJrf,
       'disability_status': disabilityStatus,
       'phone': phone,
+      if (dob != null) 'dob': dob!.toIso8601String(),
+      if (email != null) 'email': email,
+      if (district != null) 'district': district,
+      if (address != null) 'address': address,
+      if (annualIncome != null) 'annual_income': annualIncome,
     };
   }
 
@@ -82,4 +104,9 @@ class StudentModel {
     }
     return 'ST';
   }
+
+  String get state => domicileState;
+  String get casteTribe => tribeCommunity;
+  String get gender => 'Female';
+  String get collegeName => currentInstituteId ?? 'Government Higher Secondary School';
 }
