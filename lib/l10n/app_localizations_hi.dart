@@ -1477,113 +1477,114 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dhritiMota => 'DHRITI • MOTA';
 
   @override
-  String get documentVerificationTitle => 'Document Verification';
+  String get documentVerificationTitle => 'दस्तावेज़ सत्यापन';
 
   @override
-  String get verifyYourDocuments => 'Verify Your Documents';
+  String get verifyYourDocuments => 'अपने दस्तावेज़ सत्यापित करें';
 
   @override
   String get connectDigilockerDesc =>
-      'Connect with DigiLocker to securely verify your ST and income certificates.';
+      'अपने एसटी और आय प्रमाण पत्रों को सुरक्षित रूप से सत्यापित करने के लिए डिजिलॉकर से कनेक्ट करें।';
 
   @override
-  String get stCertificateTitle => 'ST Certificate';
+  String get stCertificateTitle => 'अनुसूचित जनजाति (एसटी) प्रमाण पत्र';
 
   @override
-  String get stCertificateDesc => 'Required for ST category verification';
+  String get stCertificateDesc => 'एसटी श्रेणी सत्यापन के लिए आवश्यक';
 
   @override
-  String get notVerified => 'NOT VERIFIED';
+  String get notVerified => 'असत्यापित';
 
   @override
-  String get verified => 'VERIFIED';
+  String get verified => 'सत्यापित';
 
   @override
-  String get verifyWithDigilocker => 'Verify with DigiLocker';
+  String get verifyWithDigilocker => 'डिजिलॉकर से सत्यापित करें';
 
   @override
-  String get incomeCertificateDesc => 'Required for scholarship eligibility';
+  String get incomeCertificateDesc => 'छात्रवृत्ति पात्रता के लिए आवश्यक';
 
   @override
   String get directlyAuthenticatedInfo =>
-      'Directly authenticated via Government of India DigiLocker API';
+      'भारत सरकार के डिजिलॉकर एपीआई द्वारा सीधे प्रमाणित';
 
   @override
   String get reusedDocumentsInfo =>
-      'Your verified documents can be reused in DHRITI where permitted.';
+      'आपके सत्यापित दस्तावेज़ अनुमति होने पर DHRITI में पुन: उपयोग किए जा सकते हैं।';
 
   @override
   String get protectedNspProtocol =>
-      'PROTECTED BY NATIONAL SCHOLARSHIP PORTAL (NSP) PROTOCOL';
+      'राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) प्रोटोकॉल द्वारा संरक्षित';
 
   @override
-  String get uploadFromMobile => 'Upload from Mobile Drive';
+  String get uploadFromMobile => 'मोबाइल ड्राइव से अपलोड करें';
 
   @override
-  String get fetchFromDigilocker => 'Fetch from DigiLocker';
+  String get fetchFromDigilocker => 'डिजिलॉकर से प्राप्त करें';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'रद्द करें';
 
   @override
-  String get chooseUploadSource => 'Choose Upload Source';
+  String get chooseUploadSource => 'अपलोड स्रोत चुनें';
 
   @override
-  String get scholarIdentity => 'Scholar Identity';
+  String get scholarIdentity => 'छात्र पहचान';
 
   @override
-  String get createYourProfileTitle => 'Create Your Profile';
+  String get createYourProfileTitle => 'अपना प्रोफ़ाइल बनाएं';
 
   @override
-  String get enterBasicDetails => 'Enter your basic details to continue.';
+  String get enterBasicDetails =>
+      'जारी रखने के लिए अपने बुनियादी विवरण दर्ज करें।';
 
   @override
-  String get eKycPrePopulated => 'e-KYC Pre-Populated';
+  String get eKycPrePopulated => 'e-KYC द्वारा पहले से भरा हुआ';
 
   @override
   String get identityVerifiedDesc =>
-      'Identity verified via DigiLocker Tribal Scholar Registry. Verified fields are secured.';
+      'डिजिलॉकर जनजातीय छात्र रजिस्ट्री के माध्यम से पहचान सत्यापित की गई। सत्यापित फ़ील्ड सुरक्षित हैं।';
 
   @override
-  String get asInAadhaar => 'As in Aadhaar / Caste Certificate';
+  String get asInAadhaar => 'आधार / जाति प्रमाण पत्र के अनुसार';
 
   @override
-  String get autoFilledFromVerification => 'Auto-filled from verification';
+  String get autoFilledFromVerification => 'सत्यापन से स्वतः भरा गया';
 
   @override
-  String get stScheduledTribe => 'ST (Scheduled Tribe)';
+  String get stScheduledTribe => 'एसटी (अनुसूचित जनजाति)';
 
   @override
-  String get verifiedViaOtp => 'Verified via OTP';
+  String get verifiedViaOtp => 'ओटीपी द्वारा सत्यापित';
 
   @override
-  String get verifyViaOtp => 'Verify via OTP';
+  String get verifyViaOtp => 'ओटीपी द्वारा सत्यापित करें';
 
   @override
-  String get forNotifications => 'For notifications';
+  String get forNotifications => 'सूचनाओं के लिए';
 
   @override
-  String get addressTitle => 'Address';
+  String get addressTitle => 'पता';
 
   @override
-  String get saveAndContinue => 'Save & Continue';
+  String get saveAndContinue => 'सहेजें और जारी रखें';
 
   @override
   String get personalizeExperienceDesc =>
-      'Your profile details help us personalize your DHRITI experience.';
+      'आपके प्रोफ़ाइल विवरण आपके DHRITI अनुभव को वैयक्तिकृत करने में मदद करते हैं।';
 
   @override
-  String get enterOtpTitle => 'Enter OTP';
+  String get enterOtpTitle => 'ओटीपी दर्ज करें';
 
   @override
   String get enterOtpDesc =>
-      'Please enter the 4-digit OTP sent to your device.';
+      'कृपया अपने डिवाइस पर भेजा गया 4 अंकों का ओटीपी दर्ज करें।';
 
   @override
-  String get verifyBtn => 'Verify';
+  String get verifyBtn => 'सत्यापित करें';
 
   @override
-  String get otpSentSuccess => 'OTP sent successfully!';
+  String get otpSentSuccess => 'ओटीपी सफलतापूर्वक भेजा गया!';
 
   @override
   String get mobileNumberHint => '+91 00000 00000';
@@ -1592,26 +1593,138 @@ class AppLocalizationsHi extends AppLocalizations {
   String get emailHint => 'e.g. rahul.gavit@gmail.com';
 
   @override
-  String get otpVerificationFailed => 'Invalid OTP. Please try again.';
+  String get otpVerificationFailed => 'अमान्य ओटीपी। कृपया पुन: प्रयास करें।';
 
   @override
-  String get otpVerifiedSuccess => 'Verified successfully!';
+  String get otpVerifiedSuccess => 'सफलतापूर्वक सत्यापित!';
 
   @override
-  String get docAadhar => 'Aadhaar Card';
+  String get docAadhar => 'आधार कार्ड';
 
   @override
-  String get doc10thMarksheet => '10th Marksheet';
+  String get doc10thMarksheet => '10वीं की मार्कशीट';
 
   @override
-  String get doc12thMarksheet => '12th Marksheet';
+  String get doc12thMarksheet => '12वीं की मार्कशीट';
 
   @override
-  String get docCasteValidity => 'Caste Validity';
+  String get docCasteValidity => 'जाति वैधता प्रमाण पत्र';
 
   @override
-  String get uploadPdfPng => 'Upload (PNG/PDF)';
+  String get uploadPdfPng => 'अपलोड करें (PNG/PDF)';
 
   @override
-  String get mobileDrivePreferred => 'Mobile Drive';
+  String get mobileDrivePreferred => 'मोबाइल ड्राइव';
+
+  @override
+  String get allDocumentsVerified => 'सभी दस्तावेज़ सत्यापित';
+
+  @override
+  String get allDocsVerifiedSubtitle =>
+      'आधार, एसटी जाति और आय प्रमाण पत्र प्रमाणित और डिजीवॉल्ट से सिंक किए गए हैं';
+
+  @override
+  String get resyncDigiLocker => 'पुनः सिंक करें (डिजिलॉकर)';
+
+  @override
+  String get alreadyFetchedDigiLocker => 'डिजिलॉकर से पहले ही प्राप्त';
+
+  @override
+  String get viewVerifiedCertificate => 'सत्यापित प्रमाण पत्र देखें';
+
+  @override
+  String get refetchUpdateDigiLocker => 'डिजिलॉकर से पुनः प्राप्त / अपडेट करें';
+
+  @override
+  String get digilockerVerificationBannerTitle => 'डिजिलॉकर सत्यापन';
+
+  @override
+  String get digilockerVerificationBannerSub =>
+      'एक टैप में आधार, एसटी जाति और आय सत्यापित करें';
+
+  @override
+  String get fetchAllViaDigiLocker => 'डिजिलॉकर से सभी प्राप्त करें';
+
+  @override
+  String get permanentValidity => 'स्थायी';
+
+  @override
+  String get validFY => 'वैध वि.व. 2024-25';
+
+  @override
+  String get certNoLabel => 'प्रमाण पत्र सं.';
+
+  @override
+  String get issuedDateLabel => 'जारी किया गया';
+
+  @override
+  String get directGovtApiRecommended =>
+      'प्रत्यक्ष सरकारी एपीआई सत्यापन (अनुशंसित)';
+
+  @override
+  String get processingDocument => 'दस्तावेज़ संसाधित किया जा रहा है...';
+
+  @override
+  String get documentRepository => 'दस्तावेज़ रिपॉजिटरी';
+
+  @override
+  String get manageReuseDocumentsDesc =>
+      'सत्यापित छात्रवृत्ति दस्तावेज़ प्रबंधित करें और पुन: उपयोग करें।';
+
+  @override
+  String get myDocumentsTitle => 'मेरे दस्तावेज़';
+
+  @override
+  String get syncDigiLockerBtn => 'डिजिलॉकर सिंक करें';
+
+  @override
+  String get addDocumentBtn => 'दस्तावेज़ जोड़ें';
+
+  @override
+  String get digilockerVerifiedBadge => 'डिजिलॉकर सत्यापित';
+
+  @override
+  String get uploadedFileBadge => 'अपलोड की गई फ़ाइल';
+
+  @override
+  String get vaultSecureStorageInfo =>
+      'सत्यापित दस्तावेज़ आपके राष्ट्रीय छात्रवृत्ति डिजीवॉल्ट में सुरक्षित रूप से संग्रहीत हैं।';
+
+  @override
+  String get welcomeBack => 'वापसी पर स्वागत है';
+
+  @override
+  String get otpLoginPill => 'ओटीपी लॉगिन';
+
+  @override
+  String get enterTenDigitHint => '10 अंकों का मोबाइल नंबर दर्ज करें';
+
+  @override
+  String get getOtpButton => 'ओटीपी प्राप्त करें';
+
+  @override
+  String get orDivider => 'या';
+
+  @override
+  String get protectedNspDigiLocker =>
+      'एनएसपी और डिजिलॉकर सुरक्षा द्वारा संरक्षित';
+
+  @override
+  String get identityVerification => 'पहचान सत्यापन';
+
+  @override
+  String get weSentCodeTo => 'हमने 6 अंकों का कोड भेजा है';
+
+  @override
+  String get autoDetectingSms =>
+      'एसएमएस सत्यापन स्वचालित रूप से खोजा जा रहा है...';
+
+  @override
+  String get didntReceiveCode => 'कोड नहीं मिला?';
+
+  @override
+  String get resendOtp => 'ओटीपी पुन: भेजें';
+
+  @override
+  String get securedEncryption => '256-बिट एन्क्रिप्शन द्वारा सुरक्षित';
 }

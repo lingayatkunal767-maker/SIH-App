@@ -1619,4 +1619,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mobileDrivePreferred => 'Mobile Drive';
+
+  @override
+  String get allDocumentsVerified => 'All Documents Verified';
+
+  @override
+  String get allDocsVerifiedSubtitle =>
+      'Aadhaar, ST Caste & Income are authenticated & synced with DigiVault';
+
+  @override
+  String get resyncDigiLocker => 'Re-sync DigiLocker';
+
+  @override
+  String get alreadyFetchedDigiLocker => 'Already Fetched via DigiLocker';
+
+  @override
+  String get viewVerifiedCertificate => 'View Verified Certificate';
+
+  @override
+  String get refetchUpdateDigiLocker => 'Re-fetch / Update via DigiLocker';
+
+  @override
+  String get digilockerVerificationBannerTitle => 'DigiLocker Verification';
+
+  @override
+  String get digilockerVerificationBannerSub =>
+      'Verify Aadhaar, ST Caste & Income in one tap';
+
+  @override
+  String get fetchAllViaDigiLocker => 'Fetch All via DigiLocker';
+
+  @override
+  String get permanentValidity => 'Permanent';
+
+  @override
+  String get validFY => 'Valid FY 24-25';
+
+  @override
+  String get certNoLabel => 'Cert No';
+
+  @override
+  String get issuedDateLabel => 'Issued';
+
+  @override
+  String get directGovtApiRecommended =>
+      'Direct Government API verification (Recommended)';
+
+  @override
+  String get processingDocument => 'Processing Document...';
+
+  @override
+  String get documentRepository => 'DOCUMENT REPOSITORY';
+
+  @override
+  String get manageReuseDocumentsDesc =>
+      'Manage and reuse verified scholarship documents.';
+
+  @override
+  String get myDocumentsTitle => 'My Documents';
+
+  @override
+  String get syncDigiLockerBtn => 'Sync DigiLocker';
+
+  @override
+  String get addDocumentBtn => 'Add Document';
+
+  @override
+  String get digilockerVerifiedBadge => 'DigiLocker Verified';
+
+  @override
+  String get uploadedFileBadge => 'Uploaded File';
+
+  @override
+  String get vaultSecureStorageInfo =>
+      'Verified documents stored securely in your National Scholarship DigiVault.';
+
+  @override
+  String get welcomeBack => 'Welcome Back';
+
+  @override
+  String get otpLoginPill => 'OTP Login';
+
+  @override
+  String get enterTenDigitHint => 'Enter 10-digit number';
+
+  @override
+  String get getOtpButton => 'Get OTP';
+
+  @override
+  String get orDivider => 'OR';
+
+  @override
+  String get protectedNspDigiLocker => 'Protected by NSP & DigiLocker Security';
+
+  @override
+  String get identityVerification => 'Identity Verification';
+
+  @override
+  String get weSentCodeTo => 'We sent a 6-digit code to';
+
+  @override
+  String get autoDetectingSms => 'Auto-detecting SMS verification...';
+
+  @override
+  String get didntReceiveCode => 'Didn\'t receive code?';
+
+  @override
+  String get resendOtp => 'Resend OTP';
+
+  @override
+  String get securedEncryption => 'Secured by 256-bit encryption';
 }

@@ -1,8 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:sih_app/models/student.dart';
+import 'package:sih_app/models/application.dart';
 import 'package:sih_app/features/payments/views/payment_successful_screen.dart';
 
 class SelectPaymentMethodScreen extends StatefulWidget {
-  const SelectPaymentMethodScreen({super.key});
+  final StudentModel? student;
+  final ApplicationModel? application;
+  final double? amount;
+  final String? collegeName;
+
+  const SelectPaymentMethodScreen({
+    super.key,
+    this.student,
+    this.application,
+    this.amount,
+    this.collegeName,
+  });
 
   @override
   State<SelectPaymentMethodScreen> createState() => _SelectPaymentMethodScreenState();
@@ -21,6 +34,14 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final studentName = widget.student?.fullName ?? 'Rahul Gavit';
+    final collegeName = widget.collegeName ?? widget.application?.collegeInstitute ?? 'Govt. Tribal College, Nandurbar';
+    final academicYear = widget.application?.academicYear ?? 'AY 2024–25';
+    final double amountValue = widget.amount ?? (widget.application?.sanctionedAmount ?? 20000);
+    final String amountStr = '₹${amountValue.toInt()}';
+    final bankName = widget.application?.bankName ?? 'State Bank of India';
+    final accountMasked = widget.application?.accountNumberMasked ?? '•••• 1234';
+
     return Scaffold(
       backgroundColor: _bgColor,
       body: SafeArea(
@@ -73,8 +94,10 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(color: _borderColor, width: 2),
-                        image: const DecorationImage(
-                          image: NetworkImage('https://ui-avatars.com/api/?name=Rahul+Gavit&background=random'),
+                        image: DecorationImage(
+                          image: NetworkImage(
+                            'https://ui-avatars.com/api/?name=${Uri.encodeComponent(studentName)}&background=random',
+                          ),
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -84,11 +107,11 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                 const SizedBox(height: 24),
 
                 // Title Section
-                Row(
+                const Row(
                   children: [
-                    const Icon(Icons.account_balance, color: _brown, size: 16),
-                    const SizedBox(width: 8),
-                    const Text(
+                    Icon(Icons.account_balance, color: _brown, size: 16),
+                    SizedBox(width: 8),
+                    Text(
                       'CENTRAL SANCTION MANDATE',
                       style: TextStyle(
                         fontSize: 11,
@@ -110,9 +133,9 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                   ),
                 ),
                 const SizedBox(height: 6),
-                const Text(
-                  'Choose how you want to pay ₹48,000 for college\nfees.',
-                  style: TextStyle(
+                Text(
+                  'Choose how you want to pay $amountStr for college fees.',
+                  style: const TextStyle(
                     fontSize: 14,
                     color: _textMid,
                     height: 1.4,
@@ -149,14 +172,14 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                               color: _softPeach,
                               borderRadius: BorderRadius.circular(16),
                             ),
-                            child: const Row(
+                            child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.calendar_today_outlined, size: 12, color: _textDark),
-                                SizedBox(width: 6),
+                                const Icon(Icons.calendar_today_outlined, size: 12, color: _textDark),
+                                const SizedBox(width: 6),
                                 Text(
-                                  'AY 2024–25',
-                                  style: TextStyle(
+                                  academicYear,
+                                  style: const TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
                                     color: _textDark,
@@ -168,9 +191,9 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                         ],
                       ),
                       const SizedBox(height: 16),
-                      const Text(
-                        'Govt. Tribal College, Nandurbar',
-                        style: TextStyle(
+                      Text(
+                        collegeName,
+                        style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                           color: _textDark,
@@ -207,9 +230,9 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                                   ),
                                 ),
                                 const SizedBox(height: 4),
-                                const Text(
-                                  '₹48,000',
-                                  style: TextStyle(
+                                Text(
+                                  amountStr,
+                                  style: const TextStyle(
                                     fontSize: 32,
                                     fontWeight: FontWeight.w900,
                                     color: _brown,
@@ -246,9 +269,9 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text(
-                                    'Scholarship Balance: ₹48,000',
-                                    style: TextStyle(
+                                  Text(
+                                    'Scholarship Balance: $amountStr',
+                                    style: const TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.bold,
                                       color: _textDark,
@@ -256,7 +279,7 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                                   ),
                                   const SizedBox(height: 2),
                                   const Text(
-                                    '• Fully covered by approved grant',
+                                    '• Fully covered by approved scholarship grant',
                                     style: TextStyle(
                                       fontSize: 12,
                                       color: _textMid,
@@ -294,10 +317,19 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
 
                 // Options List
                 _buildPaymentOption(
+                  id: 'bank_account',
+                  icon: Icons.account_balance,
+                  title: 'Bank Account ($accountMasked)',
+                  subtitle: 'Pay directly from linked $bankName',
+                  isDefault: true,
+                ),
+                const SizedBox(height: 12),
+
+                _buildPaymentOption(
                   id: 'upi',
                   icon: Icons.grid_view_rounded,
-                  title: 'UPI',
-                  subtitle: 'Pay using UPI',
+                  title: 'UPI Payment',
+                  subtitle: 'Google Pay, PhonePe, Paytm, or BHIM',
                 ),
                 const SizedBox(height: 12),
                 
@@ -305,16 +337,7 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                   id: 'net_banking',
                   icon: Icons.account_balance_outlined,
                   title: 'Net Banking',
-                  subtitle: 'Pay using Net Banking',
-                ),
-                const SizedBox(height: 12),
-
-                _buildPaymentOption(
-                  id: 'bank_account',
-                  icon: Icons.credit_card_outlined,
-                  title: 'Bank Account •••',
-                  subtitle: 'Pay from scholarship-linked ban...',
-                  isDefault: true,
+                  subtitle: 'Pay using $bankName Internet Banking',
                 ),
                 const SizedBox(height: 32),
 
@@ -325,7 +348,15 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                     onPressed: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => const PaymentSuccessfulScreen()),
+                        MaterialPageRoute(
+                          builder: (context) => PaymentSuccessfulScreen(
+                            student: widget.student,
+                            application: widget.application,
+                            amount: amountValue,
+                            collegeName: collegeName,
+                            paymentMethod: _selectedMethod,
+                          ),
+                        ),
                       );
                     },
                     style: ElevatedButton.styleFrom(
@@ -336,20 +367,20 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                       ),
                       elevation: 0,
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'CONTINUE TO PAY ₹48,000',
-                          style: TextStyle(
+                          'CONTINUE TO PAY $amountStr',
+                          style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
                             letterSpacing: 0.5,
                           ),
                         ),
-                        SizedBox(width: 8),
-                        Icon(Icons.arrow_forward, color: Colors.white, size: 18),
+                        const SizedBox(width: 8),
+                        const Icon(Icons.arrow_forward, color: Colors.white, size: 18),
                       ],
                     ),
                   ),
@@ -499,3 +530,4 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
     );
   }
 }
+

@@ -1,9 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/applications/views/application_details_screen.dart';
+import 'package:sih_app/models/application.dart';
 
 class ApplicationSubmittedScreen extends StatelessWidget {
-  const ApplicationSubmittedScreen({super.key});
+  final ApplicationModel? application;
+
+  const ApplicationSubmittedScreen({super.key, this.application});
+
+  static const List<String> _months = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+  ];
+
+  String _formatDate(DateTime? dt) {
+    if (dt == null) return 'Today';
+    return '${dt.day} ${_months[dt.month - 1]} ${dt.year}';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -12,6 +24,12 @@ class ApplicationSubmittedScreen extends StatelessWidget {
     final roseCopper = const Color(0xFF4B2127);
     final greenColor = const Color(0xFF4C8561);
     final textColor = const Color(0xFF2C151B);
+
+    final appId = application?.id ?? 'MOTA-PMS-2024-8921';
+    final schemeName = application?.courseName ?? 'Post-Matric Scholarship';
+    final ayYear = application?.academicYear ?? 'AY 2024–25';
+    final submittedDate = _formatDate(application?.submittedAt);
+    final statusText = application?.status ?? 'Submitted';
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -87,7 +105,7 @@ class ApplicationSubmittedScreen extends StatelessWidget {
                       
                       // Subtitle
                       Text(
-                        '${l10n?.postMatricScholarship ?? 'Post-Matric Scholarship'} • ${l10n?.ay202425Pill ?? 'AY 2024-25'}',
+                        '$schemeName • $ayYear',
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
@@ -114,24 +132,24 @@ class ApplicationSubmittedScreen extends StatelessWidget {
                           children: [
                             _buildInfoRow(
                               l10n?.applicationId ?? 'Application ID',
-                              'MOTA-PMS-2024-8921',
+                              appId,
                               isBold: true,
                               trailingIcon: Icons.copy_outlined,
                             ),
                             _buildDivider(),
                             _buildInfoRow(
                               l10n?.scholarshipLabel ?? 'Scholarship',
-                              l10n?.postMatricScholarship ?? 'Post-Matric Scholarship',
+                              schemeName,
                             ),
                             _buildDivider(),
                             _buildInfoRow(
                               l10n?.submittedOnLabel ?? 'Submitted on',
-                              '18 Oct 2024',
+                              submittedDate,
                             ),
                             _buildDivider(),
                             _buildInfoRow(
                               l10n?.statusLabel ?? 'Status',
-                              l10n?.stepSubmitted ?? 'Submitted',
+                              statusText,
                               statusColor: greenColor,
                               isLast: true,
                             ),
@@ -181,7 +199,7 @@ class ApplicationSubmittedScreen extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const ApplicationDetailsScreen(),
+                                builder: (context) => ApplicationDetailsScreen(applicationId: application?.id),
                               ),
                             );
                           },

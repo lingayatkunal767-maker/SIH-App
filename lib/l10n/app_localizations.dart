@@ -3199,6 +3199,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mobile Drive'**
   String get mobileDrivePreferred;
+
+  /// No description provided for @allDocumentsVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'All Documents Verified'**
+  String get allDocumentsVerified;
+
+  /// No description provided for @allDocsVerifiedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Aadhaar, ST Caste & Income are authenticated & synced with DigiVault'**
+  String get allDocsVerifiedSubtitle;
+
+  /// No description provided for @resyncDigiLocker.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-sync DigiLocker'**
+  String get resyncDigiLocker;
+
+  /// No description provided for @alreadyFetchedDigiLocker.
+  ///
+  /// In en, this message translates to:
+  /// **'Already Fetched via DigiLocker'**
+  String get alreadyFetchedDigiLocker;
+
+  /// No description provided for @viewVerifiedCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'View Verified Certificate'**
+  String get viewVerifiedCertificate;
+
+  /// No description provided for @refetchUpdateDigiLocker.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-fetch / Update via DigiLocker'**
+  String get refetchUpdateDigiLocker;
+
+  /// No description provided for @digilockerVerificationBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'DigiLocker Verification'**
+  String get digilockerVerificationBannerTitle;
+
+  /// No description provided for @digilockerVerificationBannerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify Aadhaar, ST Caste & Income in one tap'**
+  String get digilockerVerificationBannerSub;
+
+  /// No description provided for @fetchAllViaDigiLocker.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch All via DigiLocker'**
+  String get fetchAllViaDigiLocker;
+
+  /// No description provided for @permanentValidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent'**
+  String get permanentValidity;
+
+  /// No description provided for @validFY.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid FY 24-25'**
+  String get validFY;
+
+  /// No description provided for @certNoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cert No'**
+  String get certNoLabel;
+
+  /// No description provided for @issuedDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued'**
+  String get issuedDateLabel;
+
+  /// No description provided for @directGovtApiRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct Government API verification (Recommended)'**
+  String get directGovtApiRecommended;
+
+  /// No description provided for @processingDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing Document...'**
+  String get processingDocument;
+
+  /// No description provided for @documentRepository.
+  ///
+  /// In en, this message translates to:
+  /// **'DOCUMENT REPOSITORY'**
+  String get documentRepository;
+
+  /// No description provided for @manageReuseDocumentsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage and reuse verified scholarship documents.'**
+  String get manageReuseDocumentsDesc;
+
+  /// No description provided for @myDocumentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Documents'**
+  String get myDocumentsTitle;
+
+  /// No description provided for @syncDigiLockerBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync DigiLocker'**
+  String get syncDigiLockerBtn;
+
+  /// No description provided for @addDocumentBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Document'**
+  String get addDocumentBtn;
+
+  /// No description provided for @digilockerVerifiedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'DigiLocker Verified'**
+  String get digilockerVerifiedBadge;
+
+  /// No description provided for @uploadedFileBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded File'**
+  String get uploadedFileBadge;
+
+  /// No description provided for @vaultSecureStorageInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified documents stored securely in your National Scholarship DigiVault.'**
+  String get vaultSecureStorageInfo;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back'**
+  String get welcomeBack;
+
+  /// No description provided for @otpLoginPill.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP Login'**
+  String get otpLoginPill;
+
+  /// No description provided for @enterTenDigitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 10-digit number'**
+  String get enterTenDigitHint;
+
+  /// No description provided for @getOtpButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Get OTP'**
+  String get getOtpButton;
+
+  /// No description provided for @orDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'OR'**
+  String get orDivider;
+
+  /// No description provided for @protectedNspDigiLocker.
+  ///
+  /// In en, this message translates to:
+  /// **'Protected by NSP & DigiLocker Security'**
+  String get protectedNspDigiLocker;
+
+  /// No description provided for @identityVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity Verification'**
+  String get identityVerification;
+
+  /// No description provided for @weSentCodeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to'**
+  String get weSentCodeTo;
+
+  /// No description provided for @autoDetectingSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detecting SMS verification...'**
+  String get autoDetectingSms;
+
+  /// No description provided for @didntReceiveCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t receive code?'**
+  String get didntReceiveCode;
+
+  /// No description provided for @resendOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend OTP'**
+  String get resendOtp;
+
+  /// No description provided for @securedEncryption.
+  ///
+  /// In en, this message translates to:
+  /// **'Secured by 256-bit encryption'**
+  String get securedEncryption;
 }
 
 class _AppLocalizationsDelegate

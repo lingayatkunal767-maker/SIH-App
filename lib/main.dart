@@ -4,11 +4,15 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 
 import 'core/providers/locale_provider.dart';
+import 'core/services/supabase_service.dart';
 import 'features/auth/views/splash_screen.dart';
 
 final _navigatorKey = GlobalKey<NavigatorState>();
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SupabaseService.init();
+
   runApp(
     MultiProvider(
       providers: [

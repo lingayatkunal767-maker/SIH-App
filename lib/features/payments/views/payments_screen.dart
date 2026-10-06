@@ -2,40 +2,99 @@ import 'package:flutter/material.dart';
 import 'package:sih_app/features/payments/views/dbt_status_screen.dart';
 import 'package:sih_app/features/payments/views/pay_to_college_screen.dart';
 import 'package:sih_app/features/payments/views/payment_history_screen.dart';
+import 'package:sih_app/features/applications/views/application_details_screen.dart';
+import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/models/student.dart';
+import 'package:sih_app/models/application.dart';
+import 'package:sih_app/models/payment.dart';
 
-class PaymentsScreen extends StatelessWidget {
+class PaymentsScreen extends StatefulWidget {
   final Function(int) onNavigate;
 
   const PaymentsScreen({super.key, required this.onNavigate});
 
-  static const Color _brown = Color(0xFF5D2A33);
+  @override
+  State<PaymentsScreen> createState() => _PaymentsScreenState();
+}
+
+class _PaymentsScreenState extends State<PaymentsScreen> {
+
+  static const Color _brown = Color(0xFF5D3F2E);
   static const Color _bgColor = Color(0xFFFBF8F4);
   static const Color _cardBg = Colors.white;
-  static const Color _softPeach = Color(0xFF5D2A33);
+  static const Color _softPeach = Color(0xFFF5EBE4);
   static const Color _borderColor = Color(0xFFEDE0D6);
   static const Color _textDark = Color(0xFF1E1E1E);
-  static const Color _textMid = Color(0xFF5D2A33);
-  static const Color _textLight = Color(0xFF5D2A33);
+  static const Color _textMid = Color(0xFF555555);
   static const Color _greenText = Color(0xFF2E7D32);
   static const Color _greenBg = Color(0xFFE8F5E9);
   static const Color _orangeText = Color(0xFFE65100);
   static const Color _orangeBg = Color(0xFFFFF3E0);
 
+  StudentModel? _student;
+  ApplicationModel? _application;
+  List<DisbursementModel> _disbursements = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPaymentData();
+  }
+
+  Future<void> _loadPaymentData() async {
+    try {
+      final s = await SupabaseService.fetchStudent();
+      final apps = await SupabaseService.fetchApplications(studentId: s?.id);
+      final appId = apps.isNotEmpty ? apps.first.id : null;
+      final disb = await SupabaseService.fetchDisbursements(appId);
+      if (mounted) {
+        setState(() {
+          _student = s;
+          if (apps.isNotEmpty) _application = apps.first;
+          _disbursements = disb;
+        });
+      }
+    } catch (e) {
+      debugPrint('Payments data error: $e');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final studentName = _student?.fullName ?? 'Student';
+    final appStatus = _application?.status ?? 'Active';
+    final isDisbursed = appStatus.toLowerCase() == 'disbursed' || _disbursements.isNotEmpty;
+    final isSanctioned = appStatus.toLowerCase() == 'sanctioned';
+
+    Color appBadgeBg = _greenBg;
+    Color appBadgeText = _greenText;
+    if (isDisbursed) {
+      appBadgeBg = const Color(0xFFE8F5E9);
+      appBadgeText = const Color(0xFF2E7D32);
+    } else if (isSanctioned) {
+      appBadgeBg = const Color(0xFFFFF3E0);
+      appBadgeText = const Color(0xFFE65100);
+    } else {
+      appBadgeBg = const Color(0xFFEFE8E2);
+      appBadgeText = _brown;
+    }
+
     return Scaffold(
       backgroundColor: _bgColor,
       body: SafeArea(
-        child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Back to Home
-                GestureDetector(
-                  onTap: () => onNavigate(0),
+        child: RefreshIndicator(
+          color: _brown,
+          onRefresh: _loadPaymentData,
+          child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Back to Home
+                  GestureDetector(
+                    onTap: () => widget.onNavigate(0),
                   child: const Row(
                     children: [
                       Icon(Icons.arrow_back, color: _brown, size: 18),
@@ -90,8 +149,8 @@ class PaymentsScreen extends StatelessWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(color: _borderColor, width: 2),
-                            image: const DecorationImage(
-                              image: NetworkImage('https://ui-avatars.com/api/?name=Rahul+Gavit&background=random'),
+                            image: DecorationImage(
+                              image: NetworkImage('https://ui-avatars.com/api/?name=${Uri.encodeComponent(studentName)}&background=random'),
                               fit: BoxFit.cover,
                             ),
                           ),
@@ -135,7 +194,7 @@ class PaymentsScreen extends StatelessWidget {
                               color: _softPeach,
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Icon(Icons.school_outlined, color: Colors.white, size: 24),
+                            child: const Icon(Icons.school_outlined, color: _brown, size: 24),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -152,18 +211,18 @@ class PaymentsScreen extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(height: 4),
-                                const Text(
-                                  'Unified Scholarship',
-                                  style: TextStyle(
+                                Text(
+                                  _application?.courseName ?? 'Post-Matric Scholarship for ST Students',
+                                  style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
                                     color: _textDark,
                                   ),
                                 ),
                                 const SizedBox(height: 2),
-                                const Text(
-                                  'Academic Year 2024–25',
-                                  style: TextStyle(
+                                Text(
+                                  _application?.academicYear ?? 'Academic Year 2024–25',
+                                  style: const TextStyle(
                                     fontSize: 12,
                                     color: _textMid,
                                   ),
@@ -174,7 +233,7 @@ class PaymentsScreen extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(
-                              color: _greenBg,
+                              color: appBadgeBg,
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: Row(
@@ -183,18 +242,18 @@ class PaymentsScreen extends StatelessWidget {
                                 Container(
                                   width: 6,
                                   height: 6,
-                                  decoration: const BoxDecoration(
-                                    color: _greenText,
+                                  decoration: BoxDecoration(
+                                    color: appBadgeText,
                                     shape: BoxShape.circle,
                                   ),
                                 ),
                                 const SizedBox(width: 4),
-                                const Text(
-                                  'ACTIVE',
+                                Text(
+                                  appStatus.toUpperCase(),
                                   style: TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.bold,
-                                    color: _greenText,
+                                    color: appBadgeText,
                                   ),
                                 ),
                               ],
@@ -208,10 +267,10 @@ class PaymentsScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Column(
+                          Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
+                              const Text(
                                 'APPLICATION ID',
                                 style: TextStyle(
                                   fontSize: 10,
@@ -221,9 +280,9 @@ class PaymentsScreen extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(height: 2),
-                              const Text(
-                                'ST2024001234',
-                                style: TextStyle(
+                              Text(
+                                _application?.id ?? 'MOTA-2024-08172',
+                                style: const TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.bold,
                                   color: _textDark,
@@ -231,25 +290,38 @@ class PaymentsScreen extends StatelessWidget {
                               ),
                             ],
                           ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: _softPeach,
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: const Row(
-                              children: [
-                                Text(
-                                  'View Details',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
+                          InkWell(
+                            onTap: () {
+                              if (_application != null) {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => ApplicationDetailsScreen(applicationId: _application!.id),
                                   ),
-                                ),
-                                SizedBox(width: 4),
-                                Icon(Icons.arrow_forward, size: 14, color: Colors.white),
-                              ],
+                                );
+                              }
+                            },
+                            borderRadius: BorderRadius.circular(6),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: _softPeach,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: const Row(
+                                children: [
+                                  Text(
+                                    'View Details',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                      color: _brown,
+                                    ),
+                                  ),
+                                  SizedBox(width: 4),
+                                  Icon(Icons.arrow_forward, size: 14, color: _brown),
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -282,30 +354,40 @@ class PaymentsScreen extends StatelessWidget {
                 _buildOptionTile(
                   icon: Icons.account_balance_outlined,
                   title: 'DBT Status',
-                  subtitle: 'Check your Direct Benefit Transfer status',
+                  subtitle: isDisbursed
+                      ? 'Scholarship of ₹${(_disbursements.isNotEmpty ? _disbursements.first.amount : (_application?.sanctionedAmount ?? 20000)).toInt()} credited to ${_application?.bankName ?? "Bank"}'
+                      : (_application?.accountNumberMasked != null
+                          ? 'Linked to ${_application!.bankName ?? "Bank"} (${_application!.accountNumberMasked})'
+                          : 'Check your Direct Benefit Transfer status'),
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const DbtStatusScreen()),
+                      MaterialPageRoute(
+                        builder: (context) => DbtStatusScreen(
+                          student: _student,
+                          application: _application,
+                          disbursements: _disbursements,
+                        ),
+                      ),
                     );
                   },
                   trailing: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: _greenBg,
+                      color: isDisbursed ? const Color(0xFFE8F5E9) : (isSanctioned ? const Color(0xFFFFF3E0) : _greenBg),
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.check, size: 12, color: _greenText),
-                        SizedBox(width: 4),
+                        Icon(Icons.check, size: 12, color: isDisbursed ? const Color(0xFF2E7D32) : (isSanctioned ? const Color(0xFFE65100) : _greenText)),
+                        const SizedBox(width: 4),
                         Text(
-                          'Linked',
+                          isDisbursed ? 'Credited' : (isSanctioned ? 'Sanctioned' : 'Linked'),
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
-                            color: _greenText,
+                            color: isDisbursed ? const Color(0xFF2E7D32) : (isSanctioned ? const Color(0xFFE65100) : _greenText),
                           ),
                         ),
                       ],
@@ -317,25 +399,33 @@ class PaymentsScreen extends StatelessWidget {
                 _buildOptionTile(
                   icon: Icons.currency_rupee_outlined,
                   title: 'Pay the Scholarship',
-                  subtitle: 'Once you receive the scholarship amount, pay directly to your college',
+                  subtitle: isDisbursed
+                      ? 'Scholarship amount ₹${(_disbursements.isNotEmpty ? _disbursements.first.amount : (_application?.sanctionedAmount ?? 20000)).toInt()} received. Pay directly to college'
+                      : 'Once scholarship is disbursed via DBT, pay directly to your college',
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const PayToCollegeScreen()),
+                      MaterialPageRoute(
+                        builder: (context) => PayToCollegeScreen(
+                          student: _student,
+                          application: _application,
+                          disbursements: _disbursements,
+                        ),
+                      ),
                     );
                   },
                   trailing: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: _orangeBg,
+                      color: isDisbursed ? const Color(0xFFE8F5E9) : _orangeBg,
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: const Text(
-                      'PENDING',
+                    child: Text(
+                      isDisbursed ? 'READY TO PAY' : 'PENDING',
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
-                        color: _orangeText,
+                        color: isDisbursed ? const Color(0xFF2E7D32) : _orangeText,
                       ),
                     ),
                   ),
@@ -345,11 +435,19 @@ class PaymentsScreen extends StatelessWidget {
                 _buildOptionTile(
                   icon: Icons.receipt_long_outlined,
                   title: 'Payment History',
-                  subtitle: 'View your past scholarship payments, receipts',
+                  subtitle: _disbursements.isNotEmpty
+                      ? '${_disbursements.length} disbursement record(s) and receipts'
+                      : 'View your past scholarship payments, receipts',
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const PaymentHistoryScreen()),
+                      MaterialPageRoute(
+                        builder: (context) => PaymentHistoryScreen(
+                          student: _student,
+                          application: _application,
+                          disbursements: _disbursements,
+                        ),
+                      ),
                     );
                   },
                 ),
@@ -372,7 +470,7 @@ class PaymentsScreen extends StatelessWidget {
                           color: _softPeach,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.info_outline, color: Colors.white, size: 24),
+                        child: const Icon(Icons.info_outline, color: _brown, size: 24),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
@@ -451,8 +549,9 @@ class PaymentsScreen extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget _buildOptionTile({
     required IconData icon,
@@ -483,7 +582,7 @@ class PaymentsScreen extends StatelessWidget {
                     color: _softPeach,
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: Icon(icon, color: Colors.white, size: 22),
+                  child: Icon(icon, color: _brown, size: 22),
                 ),
                 const SizedBox(width: 12),
                 Expanded(

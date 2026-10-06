@@ -22,7 +22,6 @@ class _MissingDocumentsScreenState extends State<MissingDocumentsScreen> {
     final textMid = const Color(0xFF7A5C61);
     final greenColor = const Color(0xFF4C8561);
     final missingColor = const Color(0xFFD67367); // Soft red/orange for missing
-    final disabledColor = const Color(0xFFEAD9DB);
     
     final int pendingCount = (_incomeAdded ? 0 : 1) + (_bankAdded ? 0 : 1);
     final int attachedCount = 1 + (_incomeAdded ? 1 : 0) + (_bankAdded ? 1 : 0);
@@ -79,7 +78,7 @@ class _MissingDocumentsScreenState extends State<MissingDocumentsScreen> {
               const SizedBox(height: 16),
               // Header
               Text(
-                '${l10n?.ministryOfTribalAffairsSubtitle ?? "MINISTRY OF TRIBAL AFFAIRS"} • ${l10n?.postMatricScholarship?.toUpperCase() ?? "POST-MATRIC SCHOLARSHIP"}',
+                '${l10n?.ministryOfTribalAffairsSubtitle ?? "MINISTRY OF TRIBAL AFFAIRS"} • ${l10n?.postMatricScholarship.toUpperCase() ?? "POST-MATRIC SCHOLARSHIP"}',
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w800,

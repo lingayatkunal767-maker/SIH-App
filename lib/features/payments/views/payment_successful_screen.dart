@@ -1,9 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:sih_app/models/student.dart';
+import 'package:sih_app/models/application.dart';
 import 'package:sih_app/features/payments/views/receipt_screen.dart';
 
 class PaymentSuccessfulScreen extends StatelessWidget {
-  const PaymentSuccessfulScreen({super.key});
+  final StudentModel? student;
+  final ApplicationModel? application;
+  final double? amount;
+  final String? collegeName;
+  final String? paymentMethod;
+  final String? transactionId;
+
+  const PaymentSuccessfulScreen({
+    super.key,
+    this.student,
+    this.application,
+    this.amount,
+    this.collegeName,
+    this.paymentMethod,
+    this.transactionId,
+  });
 
   static const Color _brown = Color(0xFF5D3F2E);
   static const Color _bgColor = Color(0xFFFBF8F4);
@@ -15,8 +32,35 @@ class PaymentSuccessfulScreen extends StatelessWidget {
   static const Color _green = Color(0xFF10B981);
   static const Color _lightGreen = Color(0xFFD1FAE5);
 
+  String _getMonthName(int month) {
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return months[month - 1];
+  }
+
   @override
   Widget build(BuildContext context) {
+    final studentName = student?.fullName ?? 'Rahul Gavit';
+    final double amountValue = amount ?? (application?.sanctionedAmount ?? 20000);
+    final String amountStr = '₹${amountValue.toInt()}';
+    final academicYear = application?.academicYear ?? 'AY 2024–25';
+    final resolvedCollegeName = collegeName ?? application?.collegeInstitute ?? 'Govt. Tribal College, Nandurbar';
+    final txnId = transactionId ?? 'TXN${DateTime.now().millisecondsSinceEpoch.toString().substring(4)}';
+
+    final now = DateTime.now();
+    final paymentDateStr = '${now.day} ${_getMonthName(now.month)} ${now.year}';
+    final formattedTime = TimeOfDay.now().format(context);
+
+    String methodBadge = 'DBT DIRECT';
+    String methodDetail = 'A/C ${application?.accountNumberMasked ?? "•••• 1234"} (${application?.bankName ?? "SBI"})';
+
+    if (paymentMethod == 'upi') {
+      methodBadge = 'UPI';
+      methodDetail = student?.email ?? 'rahulgavit@okhdfcbank';
+    } else if (paymentMethod == 'net_banking') {
+      methodBadge = 'NET BANKING';
+      methodDetail = '${application?.bankName ?? "State Bank of India"} Net Banking';
+    }
+
     return Scaffold(
       backgroundColor: _bgColor,
       body: SafeArea(
@@ -69,8 +113,10 @@ class PaymentSuccessfulScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(color: _borderColor, width: 2),
-                        image: const DecorationImage(
-                          image: NetworkImage('https://ui-avatars.com/api/?name=Rahul+Gavit&background=random'),
+                        image: DecorationImage(
+                          image: NetworkImage(
+                            'https://ui-avatars.com/api/?name=${Uri.encodeComponent(studentName)}&background=random',
+                          ),
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -184,9 +230,9 @@ class PaymentSuccessfulScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          const Text(
-                            '₹48,000',
-                            style: TextStyle(
+                          Text(
+                            amountStr,
+                            style: const TextStyle(
                               fontSize: 36,
                               fontWeight: FontWeight.w900,
                               color: _brown,
@@ -200,9 +246,9 @@ class PaymentSuccessfulScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(color: _borderColor),
                             ),
-                            child: const Text(
-                              'AY 2024–25',
-                              style: TextStyle(
+                            child: Text(
+                              academicYear,
+                              style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
                                 color: _textDark,
@@ -214,15 +260,15 @@ class PaymentSuccessfulScreen extends StatelessWidget {
                       const SizedBox(height: 24),
                       
                       // Details List
-                      _buildDetailRow('College Name', 'Govt. Tribal College, Nandurbar'),
+                      _buildDetailRow('College Name', resolvedCollegeName),
                       const SizedBox(height: 16),
-                      _buildDetailRow('Student Name', 'Rahul Gavit'),
+                      _buildDetailRow('Student Name', studentName),
                       const SizedBox(height: 16),
-                      _buildDetailRow('Payment Date', '29 Sep 2026'),
+                      _buildDetailRow('Payment Date', paymentDateStr),
                       const SizedBox(height: 16),
                       _buildDetailRow(
                         'Payment Method',
-                        'rahulgavit@okhdfcbank',
+                        methodDetail,
                         prefixWidget: Container(
                           margin: const EdgeInsets.only(right: 8),
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -231,9 +277,9 @@ class PaymentSuccessfulScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(4),
                             border: Border.all(color: _borderColor),
                           ),
-                          child: const Text(
-                            'UPI',
-                            style: TextStyle(
+                          child: Text(
+                            methodBadge,
+                            style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
                               color: _brown,
@@ -244,7 +290,7 @@ class PaymentSuccessfulScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                       _buildDetailRow(
                         'Transaction ID',
-                        'TXN240929001',
+                        txnId,
                         isCopyable: true,
                         context: context,
                       ),
@@ -307,7 +353,17 @@ class PaymentSuccessfulScreen extends StatelessWidget {
                     onPressed: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => const ReceiptScreen()),
+                        MaterialPageRoute(
+                          builder: (context) => ReceiptScreen(
+                            student: student,
+                            application: application,
+                            amount: amountValue,
+                            collegeName: resolvedCollegeName,
+                            paymentMethod: '$methodBadge ($methodDetail)',
+                            transactionId: txnId,
+                            paymentDate: '$paymentDateStr, $formattedTime',
+                          ),
+                        ),
                       );
                     },
                     style: ElevatedButton.styleFrom(
@@ -449,3 +505,4 @@ class PaymentSuccessfulScreen extends StatelessWidget {
     );
   }
 }
+

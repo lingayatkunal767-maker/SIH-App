@@ -63,7 +63,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Icon(Icons.account_balance, color: Colors.white.withOpacity(0.9), size: 14),
                         const SizedBox(width: 8),
                         Text(
-                          'MOTA · DHRITI PORTAL',
+                          l10n?.dhritiMota ?? 'MOTA · DHRITI PORTAL',
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
@@ -104,7 +104,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   
                   // Sub Header MOTA DHRITI PORTAL
                   Text(
-                    'MOTA · DHRITI PORTAL',
+                    l10n?.dhritiMota ?? 'MOTA · DHRITI PORTAL',
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
@@ -168,13 +168,13 @@ class _LoginScreenState extends State<LoginScreen> {
                               l10n?.mobileNumber ?? 'MOBILE NUMBER',
                               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF4A4A4A)),
                             ),
-                            const Row(
+                            Row(
                               children: [
-                                Icon(Icons.check_circle_outline, size: 14, color: Color(0xFF8C4A57)),
-                                SizedBox(width: 4),
+                                const Icon(Icons.check_circle_outline, size: 14, color: Color(0xFF8C4A57)),
+                                const SizedBox(width: 4),
                                 Text(
-                                  'OTP Login',
-                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF8C4A57)),
+                                  l10n?.otpLoginPill ?? 'OTP Login',
+                                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF8C4A57)),
                                 ),
                               ],
                             ),
@@ -226,7 +226,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ],
                                   style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Color(0xFF36151C)),
                                   decoration: InputDecoration(
-                                    hintText: 'Enter 10-digit number',
+                                    hintText: l10n?.enterTenDigitHint ?? 'Enter 10-digit number',
                                     hintStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w400, color: Color(0xFF9E9E9E)),
                                     border: InputBorder.none,
                                   ),
@@ -262,11 +262,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           height: 50,
                           child: ElevatedButton(
                             onPressed: () {
+                              final text = _mobileController.text.trim();
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
                                   builder: (context) => OtpScreen(
-                                    mobileNumber: _mobileController.text.isEmpty ? '9876543210' : _mobileController.text,
+                                    mobileNumber: text.isEmpty ? '9876543210' : text,
                                   ),
                                 ),
                               );
@@ -277,7 +278,138 @@ class _LoginScreenState extends State<LoginScreen> {
                               elevation: 0,
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                             ),
-                            child: const Text('Get OTP', style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                            child: Text(l10n?.getOtpButton ?? 'Get OTP', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Quick Persona Selection for Testing
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFDF7F2),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: const Color(0xFFE8D5CE)),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Row(
+                                children: [
+                                  Icon(Icons.switch_account_outlined, size: 14, color: Color(0xFF7A3E48)),
+                                  SizedBox(width: 6),
+                                  Text(
+                                    'SELECT DEMO STUDENT',
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 0.8,
+                                      color: Color(0xFF7A3E48),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        setState(() {
+                                          _mobileController.text = '9876543210';
+                                        });
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                                        decoration: BoxDecoration(
+                                          color: _mobileController.text == '9876543210'
+                                              ? const Color(0xFF7A3E48)
+                                              : Colors.white,
+                                          borderRadius: BorderRadius.circular(8),
+                                          border: Border.all(
+                                            color: _mobileController.text == '9876543210'
+                                                ? const Color(0xFF7A3E48)
+                                                : Colors.grey.shade300,
+                                          ),
+                                        ),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'Rahul Gavit',
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.bold,
+                                                color: _mobileController.text == '9876543210'
+                                                    ? Colors.white
+                                                    : const Color(0xFF36151C),
+                                              ),
+                                            ),
+                                            Text(
+                                              '98765-43210',
+                                              style: TextStyle(
+                                                fontSize: 10,
+                                                color: _mobileController.text == '9876543210'
+                                                    ? Colors.white.withValues(alpha: 0.85)
+                                                    : const Color(0xFF757575),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        setState(() {
+                                          _mobileController.text = '9876543211';
+                                        });
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                                        decoration: BoxDecoration(
+                                          color: _mobileController.text == '9876543211'
+                                              ? const Color(0xFF7A3E48)
+                                              : Colors.white,
+                                          borderRadius: BorderRadius.circular(8),
+                                          border: Border.all(
+                                            color: _mobileController.text == '9876543211'
+                                                ? const Color(0xFF7A3E48)
+                                                : Colors.grey.shade300,
+                                          ),
+                                        ),
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'Ananya Munda',
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.bold,
+                                                color: _mobileController.text == '9876543211'
+                                                    ? Colors.white
+                                                    : const Color(0xFF36151C),
+                                              ),
+                                            ),
+                                            Text(
+                                              '98765-43211',
+                                              style: TextStyle(
+                                                fontSize: 10,
+                                                color: _mobileController.text == '9876543211'
+                                                    ? Colors.white.withValues(alpha: 0.85)
+                                                    : const Color(0xFF757575),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -354,14 +486,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       color: const Color(0xFFFBE9EB),
                       borderRadius: BorderRadius.circular(16),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.lock_outline, size: 12, color: Color(0xFF7A3E48)),
-                        SizedBox(width: 6),
+                        const Icon(Icons.lock_outline, size: 12, color: Color(0xFF7A3E48)),
+                        const SizedBox(width: 6),
                         Text(
-                          'Protected by NSP & DigiLocker Security',
-                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF7A3E48)),
+                          l10n?.protectedNspDigiLocker ?? 'Protected by NSP & DigiLocker Security',
+                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF7A3E48)),
                         ),
                       ],
                     ),

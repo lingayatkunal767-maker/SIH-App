@@ -6,16 +6,15 @@ import 'package:sih_app/features/applications/views/applications_screen.dart';
 import 'package:sih_app/features/applications/views/new_application_screen.dart';
 import 'package:sih_app/features/applications/views/application_details_screen.dart';
 import 'package:sih_app/features/applications/views/check_scholarship_status_screen.dart';
-import 'package:sih_app/features/documents/views/document_provisioning_screen.dart';
 import 'package:sih_app/features/documents/views/digivault_screen.dart';
 import 'package:sih_app/features/profile/views/notifications_screen.dart';
 import 'package:sih_app/features/payments/views/payments_screen.dart';
 import 'package:sih_app/features/jago/views/jago_screen.dart';
 import 'package:sih_app/features/eligibility/views/check_eligibility_screen.dart';
-import 'package:sih_app/features/applications/views/scholarship_details_screen.dart';
-import 'package:sih_app/features/applications/views/top_class_scholarship_details_screen.dart';
-import 'package:sih_app/features/applications/views/national_fellowship_details_screen.dart';
-import 'package:sih_app/features/applications/views/national_overseas_scholarship_details_screen.dart';
+import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/models/student.dart';
+import 'package:sih_app/models/application.dart';
+import 'package:sih_app/models/scholarship.dart';
 
 class HomeScreen extends StatefulWidget {
   final int initialIndex;
@@ -28,30 +27,69 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late int _selectedIndex;
 
-  static const Color _primaryRed = Color(0xFF5D2A33);
+  static const Color _primaryRed = Color(0xFF4B2127);
   static const Color _bgColor = Color(0xFFFFF5F6);
   static const Color _cardBg = Colors.white;
   static const Color _softPink = Color(0xFFFBE9EB);
   static const Color _borderColor = Color(0xFFE5D5D8);
   static const Color _textDark = Color(0xFF36151C);
-  static const Color _textMid = Color(0xFF5D2A33);
+  static const Color _textMid = Color(0xFF4B2127);
   static const Color _textLight = Color(0xFF9E9E9E);
   static const Color _green = Color(0xFF2E7D32);
   static const Color _greenBg = Color(0xFFE8F5E9);
   
-  Offset _jagoPosition = const Offset(180, 600);
+  static const double _kFabWidth = 142.0;
+  static const double _kFabHeight = 50.0;
+  
+  Offset? _jagoPosition;
   bool _isDraggingJago = false;
-  bool _hasAppliedForScholarship = false;
+  bool _hasAppliedForScholarship = true;
+  StudentModel? _activeStudent;
+  ApplicationModel? _activeApplication;
+  List<ScholarshipModel> _dynamicSchemes = [];
 
   @override
   void initState() {
     super.initState();
     _selectedIndex = widget.initialIndex;
+    _loadDynamicHomeData();
+  }
+
+  Future<void> _loadDynamicHomeData() async {
+    try {
+      final student = await SupabaseService.fetchStudent();
+      final apps = await SupabaseService.fetchApplications(studentId: student?.id);
+      final schemes = await SupabaseService.fetchSchemes();
+      if (mounted) {
+        setState(() {
+          _activeStudent = student;
+          if (apps.isNotEmpty) {
+            _activeApplication = apps.first;
+            _hasAppliedForScholarship = true;
+          }
+          if (schemes.isNotEmpty) {
+            _dynamicSchemes = schemes;
+          }
+        });
+      }
+    } catch (e) {
+      debugPrint('Error loading dynamic home data: $e');
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final screenSize = MediaQuery.of(context).size;
+    final double rightSnapX = screenSize.width - _kFabWidth - 18.0;
+    final double defaultY = screenSize.height - kBottomNavigationBarHeight - 96.0;
+
+    final currentPos = _jagoPosition ?? Offset(rightSnapX, defaultY);
+    final clampedX = currentPos.dx.clamp(16.0, rightSnapX);
+    final clampedY = currentPos.dy.clamp(
+      kToolbarHeight + 10,
+      screenSize.height - kBottomNavigationBarHeight - _kFabHeight - 20,
+    );
 
     if (_selectedIndex == 1) {
       return ApplicationsScreen(
@@ -77,29 +115,24 @@ class _HomeScreenState extends State<HomeScreen> {
             AnimatedPositioned(
               duration: _isDraggingJago ? Duration.zero : const Duration(milliseconds: 300),
               curve: Curves.easeOutBack,
-              left: _jagoPosition.dx,
-              top: _jagoPosition.dy,
+              left: clampedX,
+              top: clampedY,
               child: GestureDetector(
                 onPanStart: (_) => setState(() => _isDraggingJago = true),
                 onPanUpdate: (details) {
                   setState(() {
                     _jagoPosition = Offset(
-                      _jagoPosition.dx + details.delta.dx,
-                      _jagoPosition.dy + details.delta.dy,
+                      clampedX + details.delta.dx,
+                      clampedY + details.delta.dy,
                     );
                   });
                 },
                 onPanEnd: (details) {
-                  final size = MediaQuery.of(context).size;
-                  double targetX = _jagoPosition.dx;
-                  if (_jagoPosition.dx < size.width / 2) {
-                    targetX = 16.0; // Snap left
-                  } else {
-                    targetX = size.width - 160.0; // Snap right
-                  }
-                  
-                  double targetY = _jagoPosition.dy.clamp(kToolbarHeight, size.height - kBottomNavigationBarHeight - 100);
-
+                  final targetX = (clampedX < screenSize.width / 2) ? 16.0 : rightSnapX;
+                  final targetY = clampedY.clamp(
+                    kToolbarHeight + 10,
+                    screenSize.height - kBottomNavigationBarHeight - _kFabHeight - 20,
+                  );
                   setState(() {
                     _isDraggingJago = false;
                     _jagoPosition = Offset(targetX, targetY);
@@ -121,40 +154,51 @@ class _HomeScreenState extends State<HomeScreen> {
       child: AnimatedScale(
         scale: _isDraggingJago ? 1.05 : 1.0,
         duration: const Duration(milliseconds: 150),
-        child: Material(
-          type: MaterialType.transparency,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-            decoration: BoxDecoration(
-              color: _primaryRed, // Use exact color
-              borderRadius: BorderRadius.circular(30),
-              boxShadow: [
-                BoxShadow(
-                  color: _primaryRed.withOpacity(0.6),
-                  blurRadius: 16,
-                  spreadRadius: 4,
-                  offset: const Offset(0, 8),
-                ),
-                const BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 8,
-                  spreadRadius: 0,
-                  offset: Offset(0, 4),
-                ),
-              ],
-              border: Border.all(
-                color: Colors.white,
-                width: 2.5, // Thicker white border for contrast
+        child: Container(
+          width: _kFabWidth,
+          height: _kFabHeight,
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              colors: [Color(0xFF8C3848), Color(0xFF4A1821)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(26),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF4A1821).withValues(alpha: 0.45),
+                blurRadius: 14,
+                spreadRadius: 1,
+                offset: const Offset(0, 6),
               ),
+              const BoxShadow(
+                color: Color(0x26000000),
+                blurRadius: 6,
+                offset: Offset(0, 2),
+              ),
+            ],
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.35),
+              width: 1.5,
             ),
-            child: const Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.mic, color: Colors.white, size: 24),
-                SizedBox(width: 8),
-                Text('ASK JAGO', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 15, letterSpacing: 1.0, decoration: TextDecoration.none)),
-              ],
-            ),
+          ),
+          child: const Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.mic, color: Colors.white, size: 20),
+              SizedBox(width: 6),
+              Text(
+                'JAGO',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 14,
+                  letterSpacing: 0.8,
+                ),
+              ),
+              SizedBox(width: 6),
+              Icon(Icons.auto_awesome, color: Color(0xFFFFD54F), size: 16),
+            ],
           ),
         ),
       ),
@@ -173,11 +217,14 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildHomeTab(AppLocalizations? l10n) {
-    return SingleChildScrollView(
-      physics: const BouncingScrollPhysics(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+    return RefreshIndicator(
+      color: _primaryRed,
+      onRefresh: _loadDynamicHomeData,
+      child: SingleChildScrollView(
+        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
           _buildTopBar(l10n),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -233,7 +280,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 // Available Scholarships
                 _buildSectionHeader(
                   l10n?.availableScholarships ?? 'Available Scholarships',
-                  trailing: _buildPill(l10n?.schemesCount ?? '5 Schemes', _softPink, _primaryRed),
+                  trailing: _buildPill(
+                    _dynamicSchemes.isNotEmpty
+                        ? '${_dynamicSchemes.length} Schemes'
+                        : (l10n?.schemesCount ?? '5 Schemes'),
+                    _softPink,
+                    _primaryRed,
+                  ),
                   action: _buildTextAction(l10n?.viewAll ?? 'View All', () {}),
                 ),
                 const SizedBox(height: 12),
@@ -284,8 +337,9 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget _buildTopBar(AppLocalizations? l10n) {
     return Container(
@@ -301,10 +355,10 @@ class _HomeScreenState extends State<HomeScreen> {
               color: _primaryRed,
               shape: BoxShape.circle,
             ),
-            child: const Center(
+            child: Center(
               child: Text(
-                'RG',
-                style: TextStyle(
+                _activeStudent?.initials ?? 'RG',
+                style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
@@ -317,9 +371,9 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Rahul Gavit',
-                  style: TextStyle(
+                Text(
+                  _activeStudent?.fullName ?? 'Rahul Gavit',
+                  style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                     color: _textDark,
@@ -330,7 +384,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     const Icon(Icons.check_circle, size: 12, color: _green),
                     const SizedBox(width: 4),
                     Text(
-                      l10n?.motaScholar ?? 'MoTA Scholar',
+                      _activeStudent?.isPvtg == true ? 'PVTG Tribal Scholar' : (l10n?.motaScholar ?? 'MoTA Scholar'),
                       style: const TextStyle(fontSize: 11, color: _textMid, fontWeight: FontWeight.w500),
                     ),
                   ],
@@ -535,68 +589,85 @@ class _HomeScreenState extends State<HomeScreen> {
   // ─── SCHOLARSHIP CAROUSEL ─────────────────────────────────────────────────
 
   Widget _buildScholarshipCarousel(AppLocalizations? l10n) {
-    final scholarships = [
-      _ScholarshipData(
-        title: l10n?.preMatricScholarship ?? 'Pre-Matric Scholarship',
-        subtitle: l10n?.class9and10 ?? 'Class 9 & 10',
-        badge: l10n?.potentiallyEligible ?? 'Potentially Eligible',
-        badgeColor: _greenBg,
-        badgeTextColor: _green,
-        icon: Icons.school_outlined,
-        actionText: l10n?.apply ?? 'Apply',
-        onAction: () {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const ScholarshipDetailsScreen()));
-        },
-      ),
-      _ScholarshipData(
-        title: l10n?.postMatricScholarship ?? 'Post-Matric Scholarship',
-        subtitle: l10n?.class11and12 ?? 'Class 11, 12 & Degree',
-        badge: l10n?.underVerification ?? 'Under Verification',
-        badgeColor: _softPink,
-        badgeTextColor: _primaryRed,
-        icon: Icons.description_outlined,
-        actionText: l10n?.track ?? 'Track',
-        onAction: () {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()));
-        },
-      ),
-      _ScholarshipData(
-        title: l10n?.topClassScholarship ?? 'Top Class Scholarship',
-        subtitle: l10n?.higherEducation ?? 'Higher Education',
-        badge: l10n?.potentiallyEligible ?? 'Potentially Eligible',
-        badgeColor: _greenBg,
-        badgeTextColor: _green,
-        icon: Icons.star_border_outlined,
-        actionText: l10n?.apply ?? 'Apply',
-        onAction: () {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const TopClassScholarshipDetailsScreen()));
-        },
-      ),
-      _ScholarshipData(
-        title: l10n?.nfstScholarship ?? 'National Fellowship (NFST)',
-        subtitle: l10n?.researchScholars ?? 'Research Scholars',
-        badge: l10n?.potentiallyEligible ?? 'Potentially Eligible',
-        badgeColor: _greenBg,
-        badgeTextColor: _green,
-        icon: Icons.science_outlined,
-        actionText: l10n?.apply ?? 'Apply',
-        onAction: () {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const NationalFellowshipDetailsScreen()));
-        },
-      ),
-      _ScholarshipData(
-        title: l10n?.nosScholarship ?? 'National Overseas Scholarship',
-        subtitle: l10n?.studyAbroad ?? 'Study Abroad',
-        badge: l10n?.potentiallyEligible ?? 'Potentially Eligible',
-        badgeColor: _greenBg,
-        badgeTextColor: _green,
-        icon: Icons.flight_takeoff_outlined,
-        actionText: l10n?.apply ?? 'Apply',
-        onAction: () {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const NationalOverseasScholarshipDetailsScreen()));
-        },
-      ),
-    ];
+    final List<_ScholarshipData> scholarships = _dynamicSchemes.isNotEmpty
+        ? _dynamicSchemes.map((s) {
+            return _ScholarshipData(
+              title: s.name,
+              subtitle: s.targetEducationLevel ?? s.description ?? 'ST Education Grant',
+              badge: s.maxIncomeLimit != null
+                  ? 'Limit < ₹${(s.maxIncomeLimit! / 100000).toStringAsFixed(1)}L'
+                  : 'Merit Fellowship',
+              badgeColor: _greenBg,
+              badgeTextColor: _green,
+              icon: Icons.school_outlined,
+              actionText: l10n?.apply ?? 'Apply',
+              onAction: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const NewApplicationScreen()));
+              },
+            );
+          }).toList()
+        : [
+            _ScholarshipData(
+              title: l10n?.preMatricScholarship ?? 'Pre-Matric Scholarship',
+              subtitle: l10n?.class9and10 ?? 'Class 9 & 10',
+              badge: l10n?.potentiallyEligible ?? 'Potentially Eligible',
+              badgeColor: _greenBg,
+              badgeTextColor: _green,
+              icon: Icons.school_outlined,
+              actionText: l10n?.apply ?? 'Apply',
+              onAction: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const NewApplicationScreen()));
+              },
+            ),
+            _ScholarshipData(
+              title: l10n?.postMatricScholarship ?? 'Post-Matric Scholarship',
+              subtitle: l10n?.class11and12 ?? 'Class 11, 12 & Degree',
+              badge: l10n?.underVerification ?? 'Under Verification',
+              badgeColor: _softPink,
+              badgeTextColor: _primaryRed,
+              icon: Icons.description_outlined,
+              actionText: l10n?.track ?? 'Track',
+              onAction: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()));
+              },
+            ),
+            _ScholarshipData(
+              title: l10n?.topClassScholarship ?? 'Top Class Scholarship',
+              subtitle: l10n?.higherEducation ?? 'Higher Education',
+              badge: l10n?.potentiallyEligible ?? 'Potentially Eligible',
+              badgeColor: _greenBg,
+              badgeTextColor: _green,
+              icon: Icons.star_border_outlined,
+              actionText: l10n?.apply ?? 'Apply',
+              onAction: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const NewApplicationScreen()));
+              },
+            ),
+            _ScholarshipData(
+              title: l10n?.nfstScholarship ?? 'National Fellowship (NFST)',
+              subtitle: l10n?.researchScholars ?? 'Research Scholars',
+              badge: l10n?.potentiallyEligible ?? 'Potentially Eligible',
+              badgeColor: _greenBg,
+              badgeTextColor: _green,
+              icon: Icons.science_outlined,
+              actionText: l10n?.apply ?? 'Apply',
+              onAction: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const NewApplicationScreen()));
+              },
+            ),
+            _ScholarshipData(
+              title: l10n?.nosScholarship ?? 'National Overseas Scholarship',
+              subtitle: l10n?.studyAbroad ?? 'Study Abroad',
+              badge: l10n?.potentiallyEligible ?? 'Potentially Eligible',
+              badgeColor: _greenBg,
+              badgeTextColor: _green,
+              icon: Icons.flight_takeoff_outlined,
+              actionText: l10n?.apply ?? 'Apply',
+              onAction: () {
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const NewApplicationScreen()));
+              },
+            ),
+          ];
 
     return SizedBox(
       height: 170,
@@ -614,6 +685,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildTrackingCard(AppLocalizations? l10n) {
+    final appId = _activeApplication?.id ?? 'MOTA-24-08172';
+    final schemeName = _activeApplication?.courseName ?? 'Post-Matric Scholarship';
+    final status = _activeApplication?.status ?? 'Under Verification';
+    final stage = _activeApplication?.currentStage ?? 3;
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -627,9 +703,9 @@ class _HomeScreenState extends State<HomeScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'APPLICATION #MOTA-24-08172',
-                style: TextStyle(
+              Text(
+                'APPLICATION #$appId',
+                style: const TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.5,
@@ -643,9 +719,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: _borderColor),
                 ),
-                child: const Text(
-                  'On track',
-                  style: TextStyle(
+                child: Text(
+                  status,
+                  style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
                     color: _textDark,
@@ -655,9 +731,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          const Text(
-            'Post-Matric Scholarship',
-            style: TextStyle(
+          Text(
+            schemeName,
+            style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
               fontFamily: 'serif',
@@ -665,9 +741,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           const SizedBox(height: 4),
-          const Text(
-            'Attested by District Nodal Officer · awaiting sanction',
-            style: TextStyle(
+          Text(
+            'Stage $stage of 5 · Health Score ${_activeApplication?.healthScore ?? 90}%',
+            style: const TextStyle(
               fontSize: 12,
               color: _textMid,
             ),
@@ -676,11 +752,11 @@ class _HomeScreenState extends State<HomeScreen> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildTrackerStep('Applied', 'completed', hasLeftLine: false, hasRightLine: true, isLeftCompleted: false, isRightCompleted: true),
-              _buildTrackerStep('School\nverified', 'completed', hasLeftLine: true, hasRightLine: true, isLeftCompleted: true, isRightCompleted: true),
-              _buildTrackerStep('District\nattested', 'completed', hasLeftLine: true, hasRightLine: true, isLeftCompleted: true, isRightCompleted: true),
-              _buildTrackerStep('Sanction', 'active', hasLeftLine: true, hasRightLine: true, isLeftCompleted: true, isRightCompleted: false),
-              _buildTrackerStep('Paid', 'inactive', hasLeftLine: true, hasRightLine: false, isLeftCompleted: false, isRightCompleted: false),
+              _buildTrackerStep('Applied', stage >= 1 ? (stage == 1 ? 'active' : 'completed') : 'inactive', hasLeftLine: false, hasRightLine: true, isLeftCompleted: false, isRightCompleted: stage > 1),
+              _buildTrackerStep('School\nverified', stage >= 2 ? (stage == 2 ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: stage > 1, isRightCompleted: stage > 2),
+              _buildTrackerStep('District\nattested', stage >= 3 ? (stage == 3 ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: stage > 2, isRightCompleted: stage > 3),
+              _buildTrackerStep('Sanction', stage >= 4 ? (stage == 4 ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: stage > 3, isRightCompleted: stage > 4),
+              _buildTrackerStep('Paid', stage >= 5 ? 'completed' : 'inactive', hasLeftLine: true, hasRightLine: false, isLeftCompleted: stage >= 5, isRightCompleted: false),
             ],
           ),
           const SizedBox(height: 16),

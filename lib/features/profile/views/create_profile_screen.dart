@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/documents/views/document_provisioning_screen.dart';
 import 'package:intl/intl.dart';
@@ -25,6 +26,36 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
 
   bool _isMobileVerified = false;
   bool _isEmailVerified = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadDigiLockerProfile();
+  }
+
+  Future<void> _loadDigiLockerProfile() async {
+    final prefs = await SharedPreferences.getInstance();
+    final name = prefs.getString('student_name');
+    final dob = prefs.getString('student_dob');
+    final mobile = prefs.getString('student_mobile');
+    final state = prefs.getString('student_state');
+    final district = prefs.getString('student_district');
+    final gender = prefs.getString('student_gender');
+
+    if (mounted) {
+      setState(() {
+        if (name != null && name.isNotEmpty) _nameController.text = name;
+        if (dob != null && dob.isNotEmpty) _dobController.text = dob;
+        if (mobile != null && mobile.isNotEmpty) _mobileController.text = mobile;
+        if (state != null && state.isNotEmpty) _selectedState = state;
+        if (district != null && district.isNotEmpty) _selectedDistrict = district;
+        if (gender != null && gender.isNotEmpty) _selectedGender = gender;
+        if (prefs.getBool('is_digilocker_verified') == true) {
+          _isMobileVerified = true;
+        }
+      });
+    }
+  }
 
   @override
   void dispose() {

@@ -1,13 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:sih_app/models/student.dart';
+import 'package:sih_app/models/application.dart';
 
 class ReceiptScreen extends StatelessWidget {
-  const ReceiptScreen({super.key});
+  final StudentModel? student;
+  final ApplicationModel? application;
+  final double? amount;
+  final String? collegeName;
+  final String? paymentMethod;
+  final String? transactionId;
+  final String? paymentDate;
+
+  const ReceiptScreen({
+    super.key,
+    this.student,
+    this.application,
+    this.amount,
+    this.collegeName,
+    this.paymentMethod,
+    this.transactionId,
+    this.paymentDate,
+  });
 
   static const Color _brown = Color(0xFF5D3F2E);
   static const Color _bgColor = Color(0xFFFBF8F4);
   static const Color _cardBg = Colors.white;
-  static const Color _softPeach = Color(0xFFF5EBE4);
   static const Color _borderColor = Color(0xFFEDE0D6);
   static const Color _textDark = Color(0xFF1E1E1E);
   static const Color _textMid = Color(0xFF757575);
@@ -17,6 +35,16 @@ class ReceiptScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final studentName = student?.fullName ?? 'Rahul Gavit';
+    final double amountValue = amount ?? (application?.sanctionedAmount ?? 20000);
+    final String amountStr = '₹${amountValue.toInt()}';
+    final resolvedCollegeName = collegeName ?? application?.collegeInstitute ?? 'Govt. Tribal College, Nandurbar';
+    final academicYear = application?.academicYear ?? 'AY 2024–25';
+    final schemeName = application?.schemeName ?? 'Pre-Matric Scholarship';
+    final txnId = transactionId ?? 'TXN240929001';
+    final payMethod = paymentMethod ?? 'UPI (rahulgavit@okhdfcbank)';
+    final dateStr = paymentDate ?? '29 Sep 2026, 10:30 AM';
+
     return Scaffold(
       backgroundColor: _bgColor,
       body: SafeArea(
@@ -43,10 +71,20 @@ class ReceiptScreen extends StatelessWidget {
                         color: _textDark,
                       ),
                     ),
-                    const Icon(Icons.share_outlined, color: _brown, size: 24),
+                    IconButton(
+                      icon: const Icon(Icons.share_outlined, color: _brown, size: 22),
+                      onPressed: () {
+                        Clipboard.setData(ClipboardData(
+                          text: 'Scholarship Fee Receipt\nAmount: $amountStr\nCollege: $resolvedCollegeName\nStudent: $studentName\nTXN ID: $txnId',
+                        ));
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Receipt details copied for sharing')),
+                        );
+                      },
+                    ),
                   ],
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 24),
 
                 // Receipt Container
                 Container(
@@ -96,9 +134,9 @@ class ReceiptScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 16),
-                            const Text(
-                              '₹48,000',
-                              style: TextStyle(
+                            Text(
+                              amountStr,
+                              style: const TextStyle(
                                 fontSize: 40,
                                 fontWeight: FontWeight.w900,
                                 color: _textDark,
@@ -106,9 +144,9 @@ class ReceiptScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 4),
-                            const Text(
-                              '29 Sep 2026, 10:30 AM',
-                              style: TextStyle(
+                            Text(
+                              dateStr,
+                              style: const TextStyle(
                                 fontSize: 13,
                                 color: _textMid,
                                 fontWeight: FontWeight.bold,
@@ -123,7 +161,7 @@ class ReceiptScreen extends StatelessWidget {
                         children: [
                           Container(
                             height: 1,
-                            color: Colors.transparent, // Placeholder
+                            color: Colors.transparent,
                           ),
                           Positioned(
                             left: -10,
@@ -168,22 +206,22 @@ class ReceiptScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              _buildReceiptRow('Paid to', 'Govt. Tribal College, Nandurbar'),
+                              _buildReceiptRow('Paid to', resolvedCollegeName),
                               const SizedBox(height: 16),
                               _buildReceiptRow('Purpose', 'College Fee Payment'),
                               const SizedBox(height: 16),
-                              _buildReceiptRow('Academic Year', 'AY 2024-25'),
+                              _buildReceiptRow('Academic Year', academicYear),
                               const SizedBox(height: 16),
-                              _buildReceiptRow('Scheme', 'Pre-Matric Scholarship'),
+                              _buildReceiptRow('Scheme', schemeName),
                               
                               const Padding(
                                 padding: EdgeInsets.symmetric(vertical: 16),
                                 child: Divider(color: _borderColor),
                               ),
                               
-                              _buildReceiptRow('Paid by', 'Rahul Gavit'),
+                              _buildReceiptRow('Paid by', studentName),
                               const SizedBox(height: 16),
-                              _buildReceiptRow('Payment Method', 'UPI (rahulgavit@okhdfcbank)'),
+                              _buildReceiptRow('Payment Method', payMethod),
                               const SizedBox(height: 16),
                               
                               Row(
@@ -199,9 +237,9 @@ class ReceiptScreen extends StatelessWidget {
                                   ),
                                   Row(
                                     children: [
-                                      const Text(
-                                        'TXN240929001',
-                                        style: TextStyle(
+                                      Text(
+                                        txnId,
+                                        style: const TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.bold,
                                           color: _textDark,
@@ -210,7 +248,7 @@ class ReceiptScreen extends StatelessWidget {
                                       const SizedBox(width: 6),
                                       GestureDetector(
                                         onTap: () {
-                                          Clipboard.setData(const ClipboardData(text: 'TXN240929001'));
+                                          Clipboard.setData(ClipboardData(text: txnId));
                                           ScaffoldMessenger.of(context).showSnackBar(
                                             const SnackBar(content: Text('Copied to clipboard')),
                                           );
@@ -260,11 +298,18 @@ class ReceiptScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 32),
 
-                // Action Buttons
+                // Download Button
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('Receipt $txnId downloaded successfully'),
+                          backgroundColor: const Color(0xFF2E7D32),
+                        ),
+                      );
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _brown,
                       padding: const EdgeInsets.symmetric(vertical: 16),

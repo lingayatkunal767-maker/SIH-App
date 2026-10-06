@@ -2,9 +2,36 @@ import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/applications/views/application_details_screen.dart';
 import 'package:sih_app/features/home/views/home_screen.dart';
+import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/models/application.dart';
 
-class CheckScholarshipStatusScreen extends StatelessWidget {
+class CheckScholarshipStatusScreen extends StatefulWidget {
   const CheckScholarshipStatusScreen({super.key});
+
+  @override
+  State<CheckScholarshipStatusScreen> createState() => _CheckScholarshipStatusScreenState();
+}
+
+class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScreen> {
+  ApplicationModel? _application;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadApplication();
+  }
+
+  Future<void> _loadApplication() async {
+    try {
+      final student = SupabaseService.currentStudent;
+      final apps = await SupabaseService.fetchApplications(studentId: student?.id);
+      if (apps.isNotEmpty && mounted) {
+        setState(() => _application = apps.first);
+      }
+    } catch (e) {
+      debugPrint('Status screen load error: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,21 +69,28 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFEFE6DD),
-                      borderRadius: BorderRadius.circular(8),
+                  GestureDetector(
+                    onTap: _loadApplication,
+                    child: Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEFE6DD),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: const Icon(Icons.refresh, color: Color(0xFF4E342E), size: 20),
                     ),
-                    child: const Icon(Icons.account_balance, color: Color(0xFF4E342E), size: 20),
                   ),
                 ],
               ),
             ),
             
             Expanded(
-              child: SingleChildScrollView(
-                child: Padding(
+              child: RefreshIndicator(
+                color: primaryBrown,
+                onRefresh: _loadApplication,
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+                  child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -159,9 +193,9 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 16),
-                            const Text(
-                              'Post-Matric Scholarship for ST Students',
-                              style: TextStyle(
+                            Text(
+                              _application?.courseName ?? 'Post-Matric Scholarship for ST Students',
+                              style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700,
                                 color: Color(0xFF36151C),
@@ -170,7 +204,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              l10n?.academicYearLabel ?? 'Academic Year: AY 2024–25',
+                              '${l10n?.academicYearLabel ?? 'Academic Year'}: ${_application?.academicYear ?? 'AY 2024–25'}',
                               style: const TextStyle(
                                 fontSize: 13,
                                 color: Color(0xFF4B2127),
@@ -178,7 +212,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              l10n?.applicationIdLabel ?? 'Application ID: #MOTA-2024-88412',
+                              '${l10n?.applicationIdLabel ?? 'Application ID'}: #${_application?.id ?? 'MOTA-2024-08172'}',
                               style: const TextStyle(
                                 fontSize: 13,
                                 color: Color(0xFF4B2127),
@@ -214,7 +248,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                                       ),
                                       const SizedBox(width: 6),
                                       Text(
-                                        l10n?.underVerificationStatus ?? 'Under Verification',
+                                        _application?.status ?? (l10n?.underVerificationStatus ?? 'Under Verification'),
                                         style: TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.w700,
@@ -285,7 +319,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const ApplicationDetailsScreen(),
+                                builder: (context) => ApplicationDetailsScreen(application: _application),
                               ),
                             );
                           },
@@ -342,6 +376,7 @@ class CheckScholarshipStatusScreen extends StatelessWidget {
                 ),
               ),
             ),
+          ),
           ],
         ),
       ),

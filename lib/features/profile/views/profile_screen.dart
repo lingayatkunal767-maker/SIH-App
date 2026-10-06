@@ -1,15 +1,38 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:sih_app/core/providers/locale_provider.dart';
-import 'package:sih_app/features/auth/views/eligibility_screen.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/profile/views/family_scholarships_screen.dart';
 import 'package:sih_app/features/profile/views/verification_status_screen.dart';
 import 'package:sih_app/features/profile/views/notifications_screen.dart';
 import 'package:sih_app/features/profile/views/settings_screen.dart';
+import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/models/student.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  StudentModel? _student;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProfileData();
+  }
+
+  Future<void> _loadProfileData() async {
+    try {
+      final s = await SupabaseService.fetchStudent();
+      if (mounted) {
+        setState(() {
+          _student = s;
+        });
+      }
+    } catch (_) {}
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +80,7 @@ class ProfileScreen extends StatelessWidget {
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.2,
-                color: Color(0xFF5D2A33),
+                color: Color(0xFF5D3F2E),
               ),
             ),
             const SizedBox(height: 4),
@@ -81,12 +104,12 @@ class ProfileScreen extends StatelessWidget {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: const Color(0xFF5D2A33),
+                color: const Color(0xFFD6E2EB),
                 shape: BoxShape.circle,
                 border: Border.all(color: Colors.white, width: 2),
               ),
-              child: const Center(
-                child: Text('R', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+              child: Center(
+                child: Text(_student?.initials ?? 'R', style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF5D3F2E))),
               ),
             ),
           ],
@@ -96,6 +119,10 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildProfileCard(AppLocalizations? l10n) {
+    final name = _student?.fullName ?? 'Rahul Gavit';
+    final initial = _student?.initials ?? 'R';
+    final phone = _student?.phone ?? '+91 98765 43210';
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -118,11 +145,11 @@ class ProfileScreen extends StatelessWidget {
                 width: 80,
                 height: 80,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF5D2A33),
+                  color: const Color(0xFFD6E2EB),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Center(
-                  child: Text('R', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.white)),
+                child: Center(
+                  child: Text(initial, style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Color(0xFF5D3F2E))),
                 ),
               ),
               Positioned(
@@ -144,9 +171,9 @@ class ProfileScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Rahul Gavit',
-                  style: TextStyle(
+                Text(
+                  name,
+                  style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF1E1E1E),
@@ -154,24 +181,24 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  l10n?.motaRegisteredScholar ?? 'MOTA\nREGISTERED\nSCHOLAR',
+                  _student?.isPvtg == true ? 'PVTG REGISTERED\nSCHOLAR' : (l10n?.motaRegisteredScholar ?? 'MOTA\nREGISTERED\nSCHOLAR'),
                   style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.5,
                     height: 1.2,
-                    color: Color(0xFF5D2A33),
+                    color: Color(0xFF5D3F2E),
                   ),
                 ),
                 const SizedBox(height: 8),
                 Wrap(
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    const Icon(Icons.phone_outlined, size: 14, color: Color(0xFF5D2A33)),
+                    const Icon(Icons.phone_outlined, size: 14, color: Color(0xFF757575)),
                     const SizedBox(width: 4),
-                    const Text(
-                      '+91 98765 43210',
-                      style: TextStyle(
+                    Text(
+                      phone,
+                      style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                         color: Color(0xFF4A4A4A),
@@ -211,7 +238,7 @@ class ProfileScreen extends StatelessWidget {
                 l10n?.verifiedViaDigiLocker ?? 'Verified via DigiLocker & State Portal',
                 style: const TextStyle(
                   fontSize: 12,
-                  color: Color(0xFF5D2A33),
+                  color: Color(0xFF757575),
                 ),
               ),
             ],
@@ -244,6 +271,15 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildProfileInformationCard(AppLocalizations? l10n) {
+    final fullName = _student?.fullName ?? 'Rahul Gavit';
+    final dob = _student?.dob != null
+        ? '${_student!.dob!.day} ${_student!.dob!.month} ${_student!.dob!.year}'
+        : '14 Aug 2005';
+    final education = _student?.currentClassOrDegree ?? 'Class 12 (Higher Secondary)';
+    final tribe = _student?.tribeCommunity ?? 'Bhil/Gavit';
+    final apaarId = _student?.apaarId ?? 'AP-9921-2024';
+    final state = _student?.domicileState ?? 'Maharashtra';
+
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
@@ -260,25 +296,37 @@ class ProfileScreen extends StatelessWidget {
         children: [
           _buildInfoRow(
             l10n?.fullName ?? 'FULL NAME',
-            'Rahul\nGavit',
+            fullName,
+            l10n,
+          ),
+          const Divider(height: 1, thickness: 1, color: Color(0xFFF5F5F5)),
+          _buildInfoRow(
+            'APAAR ID',
+            apaarId,
+            l10n,
+          ),
+          const Divider(height: 1, thickness: 1, color: Color(0xFFF5F5F5)),
+          _buildInfoRow(
+            'TRIBE / COMMUNITY',
+            tribe,
             l10n,
           ),
           const Divider(height: 1, thickness: 1, color: Color(0xFFF5F5F5)),
           _buildInfoRow(
             l10n?.dateOfBirth ?? 'DATE OF BIRTH',
-            '14 Aug 2005',
+            dob,
             l10n,
           ),
           const Divider(height: 1, thickness: 1, color: Color(0xFFF5F5F5)),
           _buildInfoRow(
             l10n?.educationLabel ?? 'EDUCATION',
-            l10n?.class12Text ?? 'Class 12\n(Higher\nSecondary)',
+            education,
             l10n,
           ),
           const Divider(height: 1, thickness: 1, color: Color(0xFFF5F5F5)),
           _buildInfoRow(
-            l10n?.institutionLabel ?? 'INSTITUTION',
-            l10n?.govtTribalSchool ?? 'Govt.\nTribal\nHigher\nSecondary\nSchool',
+            'DOMICILE STATE',
+            state,
             l10n,
             isLast: true,
           ),
@@ -308,7 +356,7 @@ class ProfileScreen extends StatelessWidget {
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.8,
-                    color: Color(0xFF5D2A33),
+                    color: Color(0xFF757575),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -440,10 +488,10 @@ class ProfileScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFF5D2A33),
+                color: const Color(0xFFFDF4ED),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: Colors.white),
+              child: Icon(icon, color: const Color(0xFF5D3F2E)),
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -463,13 +511,13 @@ class ProfileScreen extends StatelessWidget {
                     subtitle,
                     style: const TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF5D2A33),
+                      color: Color(0xFF757575),
                     ),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: Color(0xFF5D2A33)),
+            const Icon(Icons.chevron_right, color: Color(0xFF9E9E9E)),
           ],
         ),
       ),
@@ -481,7 +529,7 @@ class ProfileScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.account_balance, size: 14, color: Color(0xFF5D2A33)),
+          const Icon(Icons.account_balance, size: 14, color: Color(0xFF5D3F2E)),
           const SizedBox(width: 8),
           Text(
             l10n?.ministryOfTribalAffairs ?? 'MINISTRY OF TRIBAL AFFAIRS • GOVT OF INDIA',
@@ -489,7 +537,7 @@ class ProfileScreen extends StatelessWidget {
               fontSize: 10,
               fontWeight: FontWeight.w800,
               letterSpacing: 1.0,
-              color: Color(0xFF5D2A33),
+              color: Color(0xFF5D3F2E),
             ),
           ),
         ],

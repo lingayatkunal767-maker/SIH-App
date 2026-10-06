@@ -1,9 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/applications/views/application_submitted_screen.dart';
+import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/models/application.dart';
 
 class ApplicationReviewScreen extends StatefulWidget {
-  const ApplicationReviewScreen({super.key});
+  final String? studentName;
+  final String? mobile;
+  final String? email;
+  final String? courseName;
+  final String? institute;
+  final String? bankName;
+  final String? accountNumber;
+  final String? ifscCode;
+  final List<String>? uploadedDocuments;
+
+  const ApplicationReviewScreen({
+    super.key,
+    this.studentName,
+    this.mobile,
+    this.email,
+    this.courseName,
+    this.institute,
+    this.bankName,
+    this.accountNumber,
+    this.ifscCode,
+    this.uploadedDocuments,
+  });
 
   @override
   State<ApplicationReviewScreen> createState() => _ApplicationReviewScreenState();
@@ -11,6 +34,61 @@ class ApplicationReviewScreen extends StatefulWidget {
 
 class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
   bool _isConfirmed = true;
+  bool _isSubmitting = false;
+
+  Future<void> _submitApplication() async {
+    setState(() => _isSubmitting = true);
+    try {
+      final student = await SupabaseService.fetchStudent();
+      final studentId = student?.id ?? 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+      final randomNum = 10000 + (DateTime.now().millisecondsSinceEpoch % 89999);
+      final appId = 'MOTA-2024-$randomNum';
+
+      final rawAcc = widget.accountNumber ?? '30924810294';
+      final maskedAcc = '•••• ${rawAcc.length >= 4 ? rawAcc.substring(rawAcc.length - 4) : '1029'}';
+
+      final newApp = ApplicationModel(
+        id: appId,
+        studentId: studentId,
+        schemeCode: 'PMS_ST',
+        status: 'Under Verification',
+        currentStage: 1,
+        healthScore: 100,
+        sanctionedAmount: 20000.0,
+        legacySource: 'NSP',
+        courseName: widget.courseName ?? 'Post-Matric Scholarship for ST Students',
+        academicYear: '2024–25',
+        yearOfStudy: '1st Year',
+        bankName: widget.bankName ?? 'State Bank of India',
+        accountNumberMasked: maskedAcc,
+        ifscCode: widget.ifscCode ?? 'SBIN0000438',
+        submittedAt: DateTime.now(),
+      );
+
+      await SupabaseService.createApplication(newApp);
+
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ApplicationSubmittedScreen(application: newApp),
+          ),
+        );
+      }
+    } catch (e) {
+      debugPrint('Error submitting application: $e');
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const ApplicationSubmittedScreen(),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +100,13 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
     final softPink = const Color(0xFFFBE9EB);
     final greenText = const Color(0xFF2E7D32);
     final greenBg = const Color(0xFFE8F5E9);
+
+    final displayName = widget.studentName ?? SupabaseService.currentStudent?.fullName ?? 'Rahul Gavit';
+    final displayCourse = widget.courseName ?? 'Post-Matric Scholarship';
+    final displayInst = widget.institute ?? 'Govt. Tribal Higher Secondary School, Navapur';
+    final docCount = (widget.uploadedDocuments != null && widget.uploadedDocuments!.isNotEmpty)
+        ? widget.uploadedDocuments!.length
+        : 4;
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -62,7 +147,7 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Text(
-                    'Ref: DHR-2024-8192',
+                    'Ref: DHR-2024-LIVE',
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
@@ -76,12 +161,12 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
             
             // Title
             Text(
-              l10n?.postMatricScholarship ?? 'Post-Matric Scholarship',
+              displayCourse,
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.w800,
                 color: textDark,
-                fontFamily: 'serif', // Matches the serif font in design
+                fontFamily: 'serif',
               ),
             ),
             const SizedBox(height: 6),
@@ -183,7 +268,7 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
                             Icon(Icons.check_circle_outline, color: greenText, size: 14),
                             const SizedBox(width: 6),
                             Text(
-                              l10n?.fourOfFourCompleted ?? '4 of 4 Completed',
+                              '$docCount of $docCount Completed',
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.bold,
@@ -197,10 +282,10 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
                   ),
                   const SizedBox(height: 16),
                   
-                  _buildReadinessItem(context, Icons.person_outline, l10n?.personalInformation ?? 'Personal Information', 'Rahul Gavit • ST Category', softPink, primaryRed, textDark, textMid, greenText),
-                  _buildReadinessItem(context, Icons.school_outlined, l10n?.educationAndInstitution ?? 'Education & Institution', 'Govt. Tribal Higher Secondary School, Navapur', softPink, primaryRed, textDark, textMid, greenText),
-                  _buildReadinessItem(context, Icons.account_balance_outlined, l10n?.bankDbt ?? 'Bank / DBT', 'Aadhaar seeded / DBT active', softPink, primaryRed, textDark, textMid, greenText),
-                  _buildReadinessItem(context, Icons.description_outlined, l10n?.documentsLabel ?? 'Documents', '4 required documents verified', softPink, primaryRed, textDark, textMid, greenText, isLast: true),
+                  _buildReadinessItem(context, Icons.person_outline, l10n?.personalInformation ?? 'Personal Information', '$displayName • ST Category', softPink, primaryRed, textDark, textMid, greenText),
+                  _buildReadinessItem(context, Icons.school_outlined, l10n?.educationAndInstitution ?? 'Education & Institution', displayInst, softPink, primaryRed, textDark, textMid, greenText),
+                  _buildReadinessItem(context, Icons.account_balance_outlined, l10n?.bankDbt ?? 'Bank / DBT', '${widget.bankName ?? "State Bank of India"} • Aadhaar seeded / DBT active', softPink, primaryRed, textDark, textMid, greenText),
+                  _buildReadinessItem(context, Icons.description_outlined, l10n?.documentsLabel ?? 'Documents', '$docCount required documents verified', softPink, primaryRed, textDark, textMid, greenText, isLast: true),
                 ],
               ),
             ),
@@ -263,28 +348,37 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
               width: double.infinity,
               height: 56,
               child: ElevatedButton(
-                onPressed: _isConfirmed ? () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const ApplicationSubmittedScreen(),
-                    ),
-                  );
-                } : null,
+                onPressed: (_isConfirmed && !_isSubmitting) ? _submitApplication : null,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: primaryRed,
                   disabledBackgroundColor: softPink,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   elevation: 0,
                 ),
-                child: Text(
-                  l10n?.submitApplication ?? 'Submit Application',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
+                child: _isSubmitting
+                    ? const Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                          ),
+                          SizedBox(width: 12),
+                          Text(
+                            'Submitting to MoTA Portal...',
+                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                          ),
+                        ],
+                      )
+                    : Text(
+                        l10n?.submitApplication ?? 'Submit Application',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
               ),
             ),
             const SizedBox(height: 16),

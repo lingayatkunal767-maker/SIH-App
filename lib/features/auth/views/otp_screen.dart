@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sih_app/features/home/views/home_screen.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
+import 'package:sih_app/core/services/supabase_service.dart';
 
 class OtpScreen extends StatefulWidget {
   final String mobileNumber;
@@ -256,7 +257,7 @@ class _OtpScreenState extends State<OtpScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'We sent a 6-digit code to ',
+                          '${l10n?.weSentCodeTo ?? 'We sent a 6-digit code to'} ',
                           style: TextStyle(
                             fontSize: 13,
                             color: Colors.grey.shade700,
@@ -300,15 +301,15 @@ class _OtpScreenState extends State<OtpScreen> {
                         color: const Color(0xFFFBE9EB),
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.circle, size: 6, color: Color(0xFF7A3E48)),
-                          SizedBox(width: 6),
-                          Icon(Icons.graphic_eq, size: 14, color: Color(0xFF7A3E48)),
-                          SizedBox(width: 6),
+                          const Icon(Icons.circle, size: 6, color: Color(0xFF7A3E48)),
+                          const SizedBox(width: 6),
+                          const Icon(Icons.graphic_eq, size: 14, color: Color(0xFF7A3E48)),
+                          const SizedBox(width: 6),
                           Text(
-                            'Auto-detecting SMS verification...',
+                            l10n?.autoDetectingSms ?? 'Auto-detecting SMS verification...',
                             style: TextStyle(
                               fontSize: 12,
                               color: Color(0xFF7A3E48),
@@ -325,12 +326,15 @@ class _OtpScreenState extends State<OtpScreen> {
                       width: double.infinity,
                       height: 52,
                       child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.pushAndRemoveUntil(
-                            context,
-                            MaterialPageRoute(builder: (context) => const HomeScreen()),
-                            (route) => false,
-                          );
+                        onPressed: () async {
+                          await SupabaseService.loginWithMobile(widget.mobileNumber);
+                          if (context.mounted) {
+                            Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(builder: (context) => const HomeScreen()),
+                              (route) => false,
+                            );
+                          }
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF7A3E48),
