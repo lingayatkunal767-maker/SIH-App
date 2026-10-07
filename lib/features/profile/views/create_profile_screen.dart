@@ -77,7 +77,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
-              primary: Color(0xFF7A3E48),
+              primary: Color(0xFF4B2127),
               onPrimary: Colors.white,
               onSurface: Color(0xFF36151C),
             ),
@@ -99,7 +99,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
     
     // Simulate sending OTP
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n?.otpSentSuccess ?? 'OTP sent successfully!'), backgroundColor: const Color(0xFF7A3E48)),
+      SnackBar(content: Text(l10n?.otpSentSuccess ?? 'OTP sent successfully!'), backgroundColor: const Color(0xFF4B2127)),
     );
 
     showModalBottomSheet(
@@ -140,7 +140,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                   fillColor: Colors.white,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
                   enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: Colors.grey.shade300)),
-                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF7A3E48), width: 2)),
+                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF4B2127), width: 2)),
                 ),
                 onChanged: (val) {
                   otp = val;
@@ -152,7 +152,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                 height: 52,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF7A3E48),
+                    backgroundColor: const Color(0xFF4B2127),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
@@ -164,7 +164,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                         if (type == 'email') _isEmailVerified = true;
                       });
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(l10n?.otpVerifiedSuccess ?? 'Verified successfully!'), backgroundColor: const Color(0xFF7A3E48)),
+                        SnackBar(content: Text(l10n?.otpVerifiedSuccess ?? 'Verified successfully!'), backgroundColor: const Color(0xFF4B2127)),
                       );
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -204,7 +204,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF7A3E48), // Deep red/maroon for asterisks
+                    color: Color(0xFF4B2127), // Deep red/maroon for asterisks
                   ),
                 ),
             ],
@@ -253,7 +253,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide.none),
           suffixIcon: suffixIcon != null
-              ? Icon(suffixIcon, color: const Color(0xFF7A3E48), size: 20)
+              ? Icon(suffixIcon, color: const Color(0xFF4B2127), size: 20)
               : null,
         ),
       ),
@@ -302,20 +302,20 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(
-                      color: isVerified ? const Color(0xFFFBE9EB) : const Color(0xFF7A3E48),
+                      color: isVerified ? const Color(0xFFFBE9EB) : const Color(0xFF4B2127),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
                       children: [
                         if (isVerified)
-                          const Icon(Icons.check_circle_outline, size: 10, color: Color(0xFF7A3E48)),
+                          const Icon(Icons.check_circle_outline, size: 10, color: Color(0xFF4B2127)),
                         if (isVerified) const SizedBox(width: 4),
                         Text(
                           isVerified ? (l10n?.verifiedViaOtp ?? 'Verified via OTP') : (l10n?.verifyViaOtp ?? 'Verify via OTP'),
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
-                            color: isVerified ? const Color(0xFF7A3E48) : Colors.white,
+                            color: isVerified ? const Color(0xFF4B2127) : Colors.white,
                           ),
                         ),
                       ],
@@ -341,7 +341,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                     color: const Color(0xFFF3E8DF),
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child: Text(typePrefix, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF7A3E48))),
+                  child: Text(typePrefix, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF4B2127))),
                 ),
               Expanded(
                 child: TextFormField(
@@ -375,6 +375,10 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
     required ValueChanged<String?> onChanged,
     String? Function(String?)? validator,
   }) {
+    List<String> dropdownItems = List.from(items);
+    if (value != null && value.isNotEmpty && !dropdownItems.contains(value)) {
+      dropdownItems.add(value);
+    }
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -392,7 +396,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
           style: const TextStyle(fontSize: 14, color: Color(0xFF36151C), fontWeight: FontWeight.w500),
           onChanged: onChanged,
           validator: validator,
-          items: items.map<DropdownMenuItem<String>>((String item) {
+          items: dropdownItems.map<DropdownMenuItem<String>>((String item) {
             return DropdownMenuItem<String>(
               value: item,
               child: Text(item),
@@ -406,7 +410,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
   void _submitForm() {
     if (_formKey.currentState!.validate()) {
       Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (context) => const DocumentProvisioningScreen()), 
+        MaterialPageRoute(builder: (context) => const DocumentProvisioningScreen(isFromCreateAccount: true)), 
         (Route<dynamic> route) => false,
       );
     }
@@ -430,7 +434,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                   children: [
                     GestureDetector(
                       onTap: () => Navigator.pop(context),
-                      child: const Icon(Icons.arrow_back, color: Color(0xFF7A3E48)),
+                      child: const Icon(Icons.arrow_back, color: Color(0xFF4B2127)),
                     ),
                     const SizedBox(width: 16),
                     Expanded(
@@ -442,7 +446,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                             style: const TextStyle(
                               fontSize: 9,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF7A3E48),
+                              color: Color(0xFF4B2127),
                             ),
                           ),
                           Text(
@@ -539,7 +543,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                             fontFamily: 'serif',
                             fontSize: 26,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF7A3E48),
+                            color: Color(0xFF4B2127),
                           ),
                         ),
                       ),
@@ -567,7 +571,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                           children: [
                             const Padding(
                               padding: EdgeInsets.only(top: 2.0),
-                              child: Icon(Icons.verified_user, color: Color(0xFF7A3E48), size: 16),
+                              child: Icon(Icons.verified_user, color: Color(0xFF4B2127), size: 16),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -652,14 +656,14 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                               ),
                               child: Row(
                                 children: [
-                                  const Icon(Icons.lock_outline, size: 10, color: Color(0xFF7A3E48)),
+                                  const Icon(Icons.lock_outline, size: 10, color: Color(0xFF4B2127)),
                                   const SizedBox(width: 4),
                                   Text(
                                     l10n?.autoFilledFromVerification ?? 'Auto-filled from verification',
                                     style: const TextStyle(
                                       fontSize: 10,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF7A3E48),
+                                      color: Color(0xFF4B2127),
                                     ),
                                   ),
                                 ],
@@ -678,7 +682,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(l10n?.stScheduledTribe ?? 'ST (Scheduled Tribe)', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color(0xFF36151C))),
-                            const Icon(Icons.verified_outlined, size: 18, color: Color(0xFF7A3E48)),
+                            const Icon(Icons.verified_outlined, size: 18, color: Color(0xFF4B2127)),
                           ],
                         ),
                       ),
@@ -744,7 +748,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                         child: ElevatedButton(
                           onPressed: _submitForm,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF7A3E48),
+                            backgroundColor: const Color(0xFF4B2127),
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
@@ -777,7 +781,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.security, size: 12, color: Color(0xFF7A3E48)),
+                          const Icon(Icons.security, size: 12, color: Color(0xFF4B2127)),
                           const SizedBox(width: 6),
                           Flexible(
                             child: Text(
