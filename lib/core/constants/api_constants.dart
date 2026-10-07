@@ -5,7 +5,7 @@ class ApiConstants {
   static const String geminiApiKey = 'AQ.Ab8RN6K1PvY-JHXMF5Cd6Aei0pQJt2uIvbwYoxuArtUEYFEuFg';
 
   // Recommended default model
-  static const String geminiModel = 'gemini-1.5-flash';
+  static const String geminiModel = 'gemini-2.0-flash';
 
   static String get geminiEndpoint =>
       'https://generativelanguage.googleapis.com/v1beta/models/$geminiModel:generateContent?key=$geminiApiKey';
