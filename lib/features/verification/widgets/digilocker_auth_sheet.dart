@@ -923,7 +923,7 @@ class _DigiLockerAuthSheetState extends State<DigiLockerAuthSheet> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.account_balance, size: 15, color: Color(0xFF7A3E48)),
+                    Icon(Icons.account_balance, size: 15, color: Color(0xFF4B2127)),
                     SizedBox(width: 5),
                     Flexible(
                       child: Text(

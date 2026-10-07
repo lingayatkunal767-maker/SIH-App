@@ -7,7 +7,7 @@ class VerificationStatusScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFDFBF7);
+    final themeBg = const Color(0xFFFFF5F6);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -27,7 +27,7 @@ class VerificationStatusScreen extends StatelessWidget {
                         fontSize: 10,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.8,
-                        color: Color(0xFF5D3F2E),
+                        color: Color(0xFF4B2127),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -36,7 +36,7 @@ class VerificationStatusScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1E1E1E),
+                        color: Color(0xFF36151C),
                         fontFamily: 'serif',
                       ),
                     ),
@@ -45,7 +45,7 @@ class VerificationStatusScreen extends StatelessWidget {
                       l10n?.verificationStatusDesc ?? 'Official verification status of your scholarship profile credentials.',
                       style: const TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF4A4A4A),
+                        color: Color(0xFF36151C),
                         height: 1.4,
                       ),
                     ),
@@ -71,7 +71,7 @@ class VerificationStatusScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(
-            icon: const Icon(Icons.arrow_back, color: Color(0xFF5D3F2E)),
+            icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2127)),
             onPressed: () => Navigator.pop(context),
           ),
           Column(
@@ -81,7 +81,7 @@ class VerificationStatusScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1E1E1E),
+                  color: Color(0xFF36151C),
                 ),
               ),
               const SizedBox(height: 2),
@@ -91,7 +91,7 @@ class VerificationStatusScreen extends StatelessWidget {
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.5,
-                  color: Color(0xFF5D3F2E),
+                  color: Color(0xFF4B2127),
                 ),
               ),
             ],
@@ -100,12 +100,12 @@ class VerificationStatusScreen extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: const Color(0xFFD6E2EB),
+              color: const Color(0xFFE5D5D8),
               shape: BoxShape.circle,
               border: Border.all(color: Colors.white, width: 2),
             ),
             child: const Center(
-              child: Text('R', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF5D3F2E))),
+              child: Text('R', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF4B2127))),
             ),
           ),
         ],
@@ -163,7 +163,7 @@ class VerificationStatusScreen extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF1E1E1E),
+                color: Color(0xFF36151C),
               ),
             ),
           ),
@@ -210,7 +210,7 @@ class VerificationStatusScreen extends StatelessWidget {
       children: [
         const Padding(
           padding: EdgeInsets.only(top: 2),
-          child: Icon(Icons.verified_user, size: 16, color: Color(0xFF5D3F2E)),
+          child: Icon(Icons.verified_user, size: 16, color: Color(0xFF4B2127)),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -218,7 +218,7 @@ class VerificationStatusScreen extends StatelessWidget {
             l10n?.verifiedCredentialsAuthenticated ?? 'Verified credentials are authenticated through national and state registries via DigiLocker.',
             style: const TextStyle(
               fontSize: 13,
-              color: Color(0xFF5D3F2E),
+              color: Color(0xFF4B2127),
               height: 1.4,
             ),
           ),

@@ -11,7 +11,7 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFDFBF7);
+    final themeBg = const Color(0xFFFFF5F6);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -31,7 +31,7 @@ class SettingsScreen extends StatelessWidget {
                         fontSize: 10,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.8,
-                        color: Color(0xFF5D3F2E),
+                        color: Color(0xFF4B2127),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -40,7 +40,7 @@ class SettingsScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1E1E1E),
+                        color: Color(0xFF36151C),
                         fontFamily: 'serif',
                       ),
                     ),
@@ -49,7 +49,7 @@ class SettingsScreen extends StatelessWidget {
                       l10n?.settingsDescLong ?? 'Manage your app language, notifications, and support.',
                       style: const TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF4A4A4A),
+                        color: Color(0xFF36151C),
                         height: 1.4,
                       ),
                     ),
@@ -62,7 +62,7 @@ class SettingsScreen extends StatelessWidget {
                         fontSize: 10,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.8,
-                        color: Color(0xFF5D3F2E),
+                        color: Color(0xFF4B2127),
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -90,7 +90,7 @@ class SettingsScreen extends StatelessWidget {
             child: Row(
               children: [
                 IconButton(
-                  icon: const Icon(Icons.arrow_back, color: Color(0xFF5D3F2E)),
+                  icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2127)),
                   onPressed: () => Navigator.pop(context),
                 ),
                 const SizedBox(width: 8),
@@ -103,7 +103,7 @@ class SettingsScreen extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1E1E1E),
+                          color: Color(0xFF36151C),
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -113,7 +113,7 @@ class SettingsScreen extends StatelessWidget {
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 0.5,
-                          color: Color(0xFF5D3F2E),
+                          color: Color(0xFF4B2127),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -128,12 +128,12 @@ class SettingsScreen extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: const Color(0xFFD6E2EB),
+              color: const Color(0xFFE5D5D8),
               shape: BoxShape.circle,
               border: Border.all(color: Colors.white, width: 2),
             ),
             child: const Center(
-              child: Text('R', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF5D3F2E))),
+              child: Text('R', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF4B2127))),
             ),
           ),
         ],
@@ -173,7 +173,7 @@ class SettingsScreen extends StatelessWidget {
             trailingWidget: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: const Color(0xFFF6EAE1),
+                color: const Color(0xFFFBE9EB),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Text(
@@ -181,7 +181,7 @@ class SettingsScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF5D3F2E),
+                  color: Color(0xFF4B2127),
                 ),
               ),
             ),
@@ -278,9 +278,9 @@ class SettingsScreen extends StatelessWidget {
     required String title,
     required String subtitle,
     Widget? trailingWidget,
-    Color iconColor = const Color(0xFF4E342E),
-    Color iconBgColor = const Color(0xFFF6EAE1),
-    Color titleColor = const Color(0xFF1E1E1E),
+    Color iconColor = const Color(0xFF4B2127),
+    Color iconBgColor = const Color(0xFFFBE9EB),
+    Color titleColor = const Color(0xFF36151C),
     bool isLast = false,
     VoidCallback? onTap,
   }) {
@@ -363,7 +363,7 @@ class SettingsScreen extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF1E1E1E),
+                    color: Color(0xFF36151C),
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -376,10 +376,10 @@ class SettingsScreen extends StatelessWidget {
                       languages[langCode] ?? langCode,
                       style: TextStyle(
                         fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                        color: isSelected ? const Color(0xFF5D3F2E) : const Color(0xFF1E1E1E),
+                        color: isSelected ? const Color(0xFF4B2127) : const Color(0xFF36151C),
                       ),
                     ),
-                    trailing: isSelected ? const Icon(Icons.check, color: Color(0xFF5D3F2E)) : null,
+                    trailing: isSelected ? const Icon(Icons.check, color: Color(0xFF4B2127)) : null,
                     onTap: () {
                       localeProvider.setLocale(Locale(langCode));
                       Navigator.pop(context);
@@ -401,7 +401,7 @@ class SettingsScreen extends StatelessWidget {
           alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            const Icon(Icons.verified_user_outlined, size: 14, color: Color(0xFF5D3F2E)),
+            const Icon(Icons.verified_user_outlined, size: 14, color: Color(0xFF4B2127)),
             const SizedBox(width: 8),
             Text(
               l10n?.securedPortal ?? 'SECURED NATIONAL TRIBAL SCHOLARSHIP PORTAL',
@@ -409,7 +409,7 @@ class SettingsScreen extends StatelessWidget {
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.5,
-                color: Color(0xFF5D3F2E),
+                color: Color(0xFF4B2127),
               ),
               textAlign: TextAlign.center,
             ),
