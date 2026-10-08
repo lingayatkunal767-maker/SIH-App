@@ -9,7 +9,7 @@ class DigivaultSelectionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final themeBg = const Color(0xFFFFF5F6);
-    final primaryBrown = const Color(0xFF7A3E48);
+    final primaryBrown = const Color(0xFF4B2127);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -87,7 +87,7 @@ class DigivaultSelectionScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: const Color(0xFFFDF7F2),
+                color: const Color(0xFFFFF5F6),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(Icons.insert_drive_file, color: primaryBrown, size: 24),

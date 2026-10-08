@@ -5,6 +5,7 @@ import 'package:sih_app/features/applications/views/application_details_screen.d
 import 'package:sih_app/core/services/supabase_service.dart';
 import 'package:sih_app/models/application.dart';
 import 'package:sih_app/models/student.dart';
+import 'package:sih_app/core/widgets/user_avatar.dart';
 
 class ApplicationsScreen extends StatefulWidget {
   final Function(int) onNavigate;
@@ -17,7 +18,7 @@ class ApplicationsScreen extends StatefulWidget {
 
 class _ApplicationsScreenState extends State<ApplicationsScreen> {
   static const Color _themeBg = Color(0xFFFFF5F6);
-  static const Color _primaryBrown = Color(0xFF7A3E48);
+  static const Color _primaryBrown = Color(0xFF4B2127);
   static const Color _textDark = Color(0xFF36151C);
   static const Color _textMid = Color(0xFF4B2127);
   static const Color _softPeach = Color(0xFFF3E8DF);
@@ -62,6 +63,8 @@ class _ApplicationsScreenState extends State<ApplicationsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final activeApps = _applications.where((a) => a.academicYear == '2024-25').toList();
+    final historyApps = _applications.where((a) => a.academicYear != '2024-25').toList();
 
     return Scaffold(
       backgroundColor: _themeBg,
@@ -118,19 +121,11 @@ class _ApplicationsScreenState extends State<ApplicationsScreen> {
                       children: [
                         const Icon(Icons.notifications_none, color: _primaryBrown),
                         const SizedBox(width: 16),
-                        Container(
-                          width: 34,
-                          height: 34,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(color: _borderColor, width: 1.5),
-                            image: DecorationImage(
-                              image: NetworkImage(
-                                'https://ui-avatars.com/api/?name=${Uri.encodeComponent(_student?.fullName ?? "Student")}&background=random',
-                              ),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
+                        UserAvatar(
+                          name: _student?.fullName ?? 'Student',
+                          size: 34,
+                          borderColor: _borderColor,
+                          borderWidth: 1.5,
                         ),
                       ],
                     )
@@ -246,7 +241,7 @@ class _ApplicationsScreenState extends State<ApplicationsScreen> {
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Text(
-                        '${_applications.length} Active',
+                        '${activeApps.length} Active',
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
@@ -275,10 +270,50 @@ class _ApplicationsScreenState extends State<ApplicationsScreen> {
                       child: CircularProgressIndicator(color: _primaryBrown),
                     ),
                   )
-                else if (_applications.isEmpty)
+                else if (activeApps.isEmpty)
                   _buildEmptyState(context, l10n)
                 else
-                  ..._applications.map((app) => _buildApplicationCard(context, app, l10n)),
+                  ...activeApps.map((app) => _buildApplicationCard(context, app, l10n)),
+
+                const SizedBox(height: 32),
+                
+                // Scholarship History Section
+                Row(
+                  children: [
+                    const Text(
+                      'Scholarship History',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                        color: _textDark,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Colors.green.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Text(
+                        '${historyApps.length} Completed',
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.green,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                if (historyApps.isEmpty)
+                  const Text(
+                    'No historical applications found.',
+                    style: TextStyle(color: _textMid, fontSize: 13),
+                  )
+                else
+                  ...historyApps.map((app) => _buildApplicationCard(context, app, l10n)),
 
                 const SizedBox(height: 24),
               ],

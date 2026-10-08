@@ -9,7 +9,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final themeBg = const Color(0xFFFFF5F6);
-    final primaryBrown = const Color(0xFF7A3E48);
+    final primaryBrown = const Color(0xFF4B2127);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -125,7 +125,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.all(16),
                           decoration: const BoxDecoration(
-                            color: Color(0xFFFDF7F2),
+                            color: Color(0xFFFFF5F6),
                             borderRadius: BorderRadius.only(
                               topLeft: Radius.circular(12),
                               topRight: Radius.circular(12),
@@ -230,7 +230,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
   }
 
   Widget _buildLedgerRow(String label, String value, AppLocalizations? l10n, {String? extraText}) {
-    final primaryBrown = const Color(0xFF7A3E48);
+    final primaryBrown = const Color(0xFF4B2127);
     
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
@@ -330,7 +330,7 @@ class AppliedScholarshipsScreen extends StatelessWidget {
         },
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF7A3E48),
+        selectedItemColor: const Color(0xFF4B2127),
         unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,
