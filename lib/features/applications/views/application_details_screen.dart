@@ -69,7 +69,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final themeBg = const Color(0xFFFFF5F6);
-    final primaryBrown = const Color(0xFF7A3E48);
+    final primaryBrown = const Color(0xFF4B2127);
     final greenColor = const Color(0xFF2E8B57);
 
     final statusStr = (_application?.status ?? '').toUpperCase();
@@ -117,7 +117,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                         color: Color(0xFFEFE6DD),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.refresh, color: Color(0xFF4E342E), size: 20),
+                      child: const Icon(Icons.refresh, color: Color(0xFF4B2127), size: 20),
                     ),
                   ),
                 ],
@@ -187,7 +187,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                                       color: const Color(0xFFFBE9EB),
                                       borderRadius: BorderRadius.circular(8),
                                     ),
-                                    child: const Icon(Icons.account_balance, color: Color(0xFF4E342E), size: 20),
+                                    child: const Icon(Icons.account_balance, color: Color(0xFF4B2127), size: 20),
                                   ),
                                 ],
                               ),
@@ -287,7 +287,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                                   Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFFDF7F2),
+                                      color: const Color(0xFFFFF5F6),
                                       borderRadius: BorderRadius.circular(4),
                                     ),
                                     child: Text(
@@ -295,7 +295,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                                       style: const TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.w700,
-                                        color: Color(0xFF7A3E48),
+                                        color: Color(0xFF4B2127),
                                       ),
                                     ),
                                   ),
@@ -410,10 +410,10 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                                 Container(
                                   padding: const EdgeInsets.all(10),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFFDF7F2),
+                                    color: const Color(0xFFFFF5F6),
                                     borderRadius: BorderRadius.circular(8),
                                   ),
-                                  child: const Icon(Icons.description_outlined, color: Color(0xFF4E342E), size: 20),
+                                  child: const Icon(Icons.description_outlined, color: Color(0xFF4B2127), size: 20),
                                 ),
                                 const SizedBox(width: 16),
                                 Expanded(
@@ -454,10 +454,10 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                               Container(
                                 padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFFDF7F2),
+                                  color: const Color(0xFFFFF5F6),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
-                                child: const Icon(Icons.currency_rupee, color: Color(0xFF4E342E), size: 20),
+                                child: const Icon(Icons.currency_rupee, color: Color(0xFF4B2127), size: 20),
                               ),
                               const SizedBox(width: 16),
                               Expanded(
@@ -713,7 +713,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: const Color(0xFFFDF7F2),
+              color: const Color(0xFFFFF5F6),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Row(
@@ -954,7 +954,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
           },
           type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.white,
-          selectedItemColor: const Color(0xFF7A3E48),
+          selectedItemColor: const Color(0xFF4B2127),
           unselectedItemColor: const Color(0xFF4B2127),
           selectedFontSize: 10,
           unselectedFontSize: 10,

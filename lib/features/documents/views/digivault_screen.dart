@@ -30,7 +30,7 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
     return rawTitle;
   }
 
-  static const Color _primaryRed = Color(0xFF7A3E48);
+  static const Color _primaryRed = Color(0xFF4B2127);
   static const Color _bgColor = Color(0xFFFFF5F6);
   static const Color _cardBg = Colors.white;
   static const Color _softPink = Color(0xFFFBE9EB);

@@ -112,7 +112,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final themeBg = const Color(0xFFFFF5F6);
-    final primaryBrown = const Color(0xFF7A3E48);
+    final primaryBrown = const Color(0xFF4B2127);
 
     return Stack(
       children: [
@@ -203,7 +203,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
                             style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF4E342E),
+                              color: Color(0xFF4B2127),
                             ),
                           ),
                         ),
@@ -231,7 +231,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
                           Container(
                             padding: const EdgeInsets.all(16),
                             decoration: const BoxDecoration(
-                              color: Color(0xFFFDF7F2),
+                              color: Color(0xFFFFF5F6),
                               borderRadius: BorderRadius.only(
                                 topLeft: Radius.circular(16),
                                 topRight: Radius.circular(16),
@@ -405,7 +405,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       height: 1,
-      color: const Color(0xFFF0E5DE),
+      color: const Color(0xFFFBE9EB),
     );
   }
 
@@ -423,7 +423,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: const Color(0xFFFDF7F2),
+              color: const Color(0xFFFFF5F6),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(icon, color: const Color(0xFF5D4037), size: 24),
@@ -510,7 +510,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFDF7F2),
+                  color: const Color(0xFFFFF5F6),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(icon, color: const Color(0xFF5D4037), size: 24),
@@ -569,7 +569,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
             margin: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFFFDF7F2),
+              color: const Color(0xFFFFF5F6),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
@@ -583,7 +583,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF4E342E),
+                        color: Color(0xFF4B2127),
                         letterSpacing: 0.5,
                       ),
                     ),
@@ -697,7 +697,7 @@ class _ApplicationDocumentsScreenState extends State<ApplicationDocumentsScreen>
         onTap: (index) {},
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF7A3E48),
+        selectedItemColor: const Color(0xFF4B2127),
         unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,

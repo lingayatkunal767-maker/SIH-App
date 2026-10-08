@@ -1,11 +1,59 @@
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/eligibility/views/scholarships_for_you_screen.dart';
+import 'package:sih_app/features/eligibility/services/eligibility_ai_service.dart';
 
 enum _StepStatus { complete, inProgress, waiting }
 
-class CheckingEligibilityScreen extends StatelessWidget {
+class CheckingEligibilityScreen extends StatefulWidget {
   const CheckingEligibilityScreen({super.key});
+
+  @override
+  State<CheckingEligibilityScreen> createState() => _CheckingEligibilityScreenState();
+}
+
+class _CheckingEligibilityScreenState extends State<CheckingEligibilityScreen> {
+  int _currentStep = 0;
+  Map<String, dynamic>? _aiResults;
+
+  @override
+  void initState() {
+    super.initState();
+    _startProcess();
+  }
+
+  Future<void> _startProcess() async {
+    final aiFuture = EligibilityAIService().analyzeEligibility();
+    
+    await Future.delayed(const Duration(milliseconds: 1500));
+    if (!mounted) return;
+    setState(() => _currentStep = 1);
+    
+    await Future.delayed(const Duration(milliseconds: 1500));
+    if (!mounted) return;
+    setState(() => _currentStep = 2);
+    
+    _aiResults = await aiFuture;
+    
+    if (!mounted) return;
+    setState(() => _currentStep = 3);
+    
+    await Future.delayed(const Duration(milliseconds: 1000));
+    if (!mounted) return;
+    
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ScholarshipsForYouScreen(aiResults: _aiResults),
+      ),
+    );
+  }
+
+  _StepStatus _getStatus(int stepIndex) {
+    if (_currentStep > stepIndex) return _StepStatus.complete;
+    if (_currentStep == stepIndex) return _StepStatus.inProgress;
+    return _StepStatus.waiting;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -109,34 +157,34 @@ class CheckingEligibilityScreen extends StatelessWidget {
                       _buildStepItem(
                         context: context,
                         isLast: false,
-                        status: _StepStatus.complete,
+                        status: _getStatus(0),
                         title: 'Checking profile information',
                         subtitle: 'Caste, residence & student records',
-                        badgeText: 'COMPLETE',
+                        badgeText: _getStatus(0) == _StepStatus.complete ? 'COMPLETE' : 'In progress...',
                       ),
                       _buildStepItem(
                         context: context,
                         isLast: false,
-                        status: _StepStatus.complete,
+                        status: _getStatus(1),
                         title: 'Verifying documents',
                         subtitle: 'Income certificate, DigiVault authentication',
-                        badgeText: 'COMPLETE',
+                        badgeText: _getStatus(1) == _StepStatus.complete ? 'COMPLETE' : (_getStatus(1) == _StepStatus.inProgress ? 'In progress...' : 'WAITING'),
                       ),
                       _buildStepItem(
                         context: context,
                         isLast: false,
-                        status: _StepStatus.inProgress,
-                        title: 'Matching scholarship criteria',
+                        status: _getStatus(2),
+                        title: 'AI Matching criteria',
                         subtitle: 'Scanning Central & State tribal welfare schemes',
-                        badgeText: 'In progress •••',
+                        badgeText: _getStatus(2) == _StepStatus.complete ? 'COMPLETE' : (_getStatus(2) == _StepStatus.inProgress ? 'In progress...' : 'WAITING'),
                       ),
                       _buildStepItem(
                         context: context,
                         isLast: true,
-                        status: _StepStatus.waiting,
-                        title: 'Preparing results',
+                        status: _getStatus(3),
+                        title: 'Preparing AI results',
                         subtitle: 'Calculating eligible benefits and grants',
-                        badgeText: 'WAITING',
+                        badgeText: _getStatus(3) == _StepStatus.complete ? 'COMPLETE' : (_getStatus(3) == _StepStatus.inProgress ? 'In progress...' : 'WAITING'),
                       ),
                     ],
                   ),
@@ -182,37 +230,6 @@ class CheckingEligibilityScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
 
-              // Next Button
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: 52,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => const ScholarshipsForYouScreen()),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: roseCopper,
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: Text(
-                      l10n?.nextButton ?? 'Next',
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
               const SizedBox(height: 24),
 
               // Footer Pill

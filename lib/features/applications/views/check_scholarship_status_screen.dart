@@ -37,7 +37,7 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final themeBg = const Color(0xFFFFF5F6);
-    final primaryBrown = const Color(0xFF7A3E48);
+    final primaryBrown = const Color(0xFF4B2127);
     final lightBeige = const Color(0xFFFBF6F3);
     final mediumBeige = const Color(0xFFF3E8DF);
 
@@ -77,7 +77,7 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
                         color: const Color(0xFFEFE6DD),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(Icons.refresh, color: Color(0xFF4E342E), size: 20),
+                      child: const Icon(Icons.refresh, color: Color(0xFF4B2127), size: 20),
                     ),
                   ),
                 ],
@@ -101,14 +101,14 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
                         onTap: () => Navigator.pop(context),
                         child: Row(
                           children: [
-                            const Icon(Icons.arrow_back, size: 14, color: Color(0xFF7A3E48)),
+                            const Icon(Icons.arrow_back, size: 14, color: Color(0xFF4B2127)),
                             const SizedBox(width: 4),
                             Text(
                               l10n?.backToApplications ?? 'Back to Applications',
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF7A3E48),
+                                color: Color(0xFF4B2127),
                               ),
                             ),
                           ],
@@ -413,7 +413,7 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
         },
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF7A3E48),
+        selectedItemColor: const Color(0xFF4B2127),
         unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,

@@ -43,7 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
   
   Offset? _jagoPosition;
   bool _isDraggingJago = false;
-  bool _hasAppliedForScholarship = true;
+  bool _hasAppliedForScholarship = false;
   StudentModel? _activeStudent;
   ApplicationModel? _activeApplication;
   List<ScholarshipModel> _dynamicSchemes = [];
@@ -63,10 +63,19 @@ class _HomeScreenState extends State<HomeScreen> {
       if (mounted) {
         setState(() {
           _activeStudent = student;
-          if (apps.isNotEmpty) {
-            _activeApplication = apps.first;
+          
+          final activeApp = apps.where((app) => app.academicYear == '2024-25').isEmpty 
+              ? null 
+              : apps.where((app) => app.academicYear == '2024-25').first;
+
+          if (activeApp != null) {
+            _activeApplication = activeApp;
             _hasAppliedForScholarship = true;
+          } else {
+            _activeApplication = null;
+            _hasAppliedForScholarship = false;
           }
+
           if (schemes.isNotEmpty) {
             _dynamicSchemes = schemes;
           }
@@ -113,26 +122,30 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           if (_selectedIndex == 0)
             AnimatedPositioned(
-              duration: _isDraggingJago ? Duration.zero : const Duration(milliseconds: 300),
-              curve: Curves.easeOutBack,
+              duration: _isDraggingJago ? Duration.zero : const Duration(milliseconds: 400),
+              curve: Curves.easeOutCubic,
               left: clampedX,
               top: clampedY,
               child: GestureDetector(
+                onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const JagoScreen()));
+                },
                 onPanStart: (_) => setState(() => _isDraggingJago = true),
                 onPanUpdate: (details) {
                   setState(() {
-                    _jagoPosition = Offset(
-                      clampedX + details.delta.dx,
-                      clampedY + details.delta.dy,
+                    final currentPos = _jagoPosition ?? Offset(rightSnapX, defaultY);
+                    final newX = (currentPos.dx + details.delta.dx).clamp(16.0, rightSnapX);
+                    final newY = (currentPos.dy + details.delta.dy).clamp(
+                      kToolbarHeight + 10,
+                      screenSize.height - kBottomNavigationBarHeight - _kFabHeight - 20,
                     );
+                    _jagoPosition = Offset(newX, newY);
                   });
                 },
                 onPanEnd: (details) {
+                  // Snap to left or right edge based on the final position
                   final targetX = (clampedX < screenSize.width / 2) ? 16.0 : rightSnapX;
-                  final targetY = clampedY.clamp(
-                    kToolbarHeight + 10,
-                    screenSize.height - kBottomNavigationBarHeight - _kFabHeight - 20,
-                  );
+                  final targetY = clampedY;
                   setState(() {
                     _isDraggingJago = false;
                     _jagoPosition = Offset(targetX, targetY);
@@ -147,13 +160,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildJagoFab() {
-    return GestureDetector(
-      onTap: () {
-        Navigator.push(context, MaterialPageRoute(builder: (_) => const JagoScreen()));
-      },
-      child: AnimatedScale(
-        scale: _isDraggingJago ? 1.05 : 1.0,
-        duration: const Duration(milliseconds: 150),
+    return AnimatedScale(
+      scale: _isDraggingJago ? 1.05 : 1.0,
+      duration: const Duration(milliseconds: 150),
+      child: Material(
+        type: MaterialType.transparency,
         child: Container(
           width: _kFabWidth,
           height: _kFabHeight,
@@ -196,8 +207,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   letterSpacing: 0.8,
                 ),
               ),
-              SizedBox(width: 6),
-              Icon(Icons.auto_awesome, color: Color(0xFFFFD54F), size: 16),
             ],
           ),
         ),
@@ -294,8 +303,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 24),
 
                 // Application Health
-                _buildHealthCard(l10n),
-                const SizedBox(height: 24),
+                if (_hasAppliedForScholarship) ...[
+                  _buildHealthCard(l10n),
+                  const SizedBox(height: 24),
+                ],
 
                 // Quick Actions
                 _buildSectionHeader(
@@ -449,16 +460,18 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildTopCards(AppLocalizations? l10n) {
-    return Row(
-      children: [
-        // Left Card: Check Eligibility
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Left Card: Check Eligibility
         Expanded(
           child: GestureDetector(
             onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const CheckEligibilityScreen()));
             },
             child: Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: _cardBg,
                 borderRadius: BorderRadius.circular(16),
@@ -468,7 +481,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Icon(Icons.edit_square, color: _primaryRed, size: 20),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   Text(
                     l10n?.checkEligibility ?? 'Check Eligibility',
                     style: const TextStyle(
@@ -486,15 +499,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       height: 1.3,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const Spacer(),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: _primaryRed,
-                      borderRadius: BorderRadius.circular(20),
+                      color: _textDark,
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Text(
-                      'Check',
+                      'Check now',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -510,79 +523,105 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(width: 12),
         // Right Card: Expected Grant
         Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: _softPink,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _borderColor),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Icon(Icons.currency_rupee, color: _primaryRed, size: 20),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: _cardBg,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: const Text(
-                        'Not Started',
-                        style: TextStyle(
-                          fontSize: 9,
-                          fontWeight: FontWeight.bold,
-                          color: _primaryRed,
+          child: GestureDetector(
+            onTap: () {
+              if (_activeApplication != null) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()),
+                );
+              }
+            },
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: _softPink,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: _borderColor),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Icon(Icons.currency_rupee, color: _primaryRed, size: 20),
+                      Flexible(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: _activeApplication?.status == 'DISBURSED' || _activeApplication?.status == 'SANCTIONED' ? _greenBg : _cardBg,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            _activeApplication?.status.toUpperCase() ?? 'NOT STARTED',
+                            style: TextStyle(
+                              fontSize: 9,
+                              fontWeight: FontWeight.bold,
+                              color: _activeApplication?.status == 'DISBURSED' || _activeApplication?.status == 'SANCTIONED' ? _green : _primaryRed,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'EXPECTED GRANT',
+                    style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.bold,
+                      color: _textMid,
+                      letterSpacing: 0.5,
                     ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'EXPECTED GRANT',
-                  style: TextStyle(
-                    fontSize: 9,
-                    fontWeight: FontWeight.bold,
-                    color: _textMid,
-                    letterSpacing: 0.5,
                   ),
-                ),
-                const Text(
-                  '₹0',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
-                    color: _textDark,
+                  Text(
+                    _activeApplication?.sanctionedAmount != null && _activeApplication!.sanctionedAmount > 0 
+                        ? '₹${_activeApplication!.sanctionedAmount.toInt()}' 
+                        : 'Processing',
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w900,
+                      color: _textDark,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  'Post-Matric AY 2024–25',
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: _textMid,
+                  const SizedBox(height: 4),
+                  Text(
+                    _activeApplication?.courseName ?? 'Post-Matric AY 2024–25',
+                    style: const TextStyle(
+                      fontSize: 10,
+                      color: _textMid,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'View details',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.bold,
-                    color: _primaryRed,
+                  const Spacer(),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: _textDark,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      _activeApplication != null ? 'View details' : 'Apply now',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
       ],
+    ),
     );
   }
 
@@ -703,15 +742,19 @@ class _HomeScreenState extends State<HomeScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'APPLICATION #$appId',
-                style: const TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 0.5,
-                  color: _textMid,
+              Expanded(
+                child: Text(
+                  'APPLICATION #$appId',
+                  style: const TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.5,
+                    color: _textMid,
+                  ),
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
+              const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
@@ -927,7 +970,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: _primaryRed.withOpacity(0.1),
+                color: _textDark,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
@@ -935,7 +978,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
-                  color: _primaryRed,
+                  color: Colors.white,
                 ),
               ),
             ),
@@ -1003,6 +1046,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       children: [
         _buildActionTile(
+          icon: Icons.access_time,
+          title: l10n?.trackStatus ?? 'Track Status',
+          subtitle: l10n?.checkYourApplication ?? 'Check your application',
+          onTap: () {
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()));
+          },
+        ),
+        _buildActionTile(
           icon: Icons.edit_square,
           title: l10n?.checkEligibility ?? 'Check Eligibility',
           subtitle: l10n?.seeMatchingTribalSchemes ?? 'See matching tribal schemes',
@@ -1021,14 +1072,6 @@ class _HomeScreenState extends State<HomeScreen> {
           trailing: const Icon(Icons.graphic_eq, color: _primaryRed, size: 20),
           onTap: () {
             Navigator.push(context, MaterialPageRoute(builder: (_) => const JagoScreen()));
-          },
-        ),
-        _buildActionTile(
-          icon: Icons.access_time,
-          title: l10n?.trackStatus ?? 'Track Status',
-          subtitle: l10n?.checkYourApplication ?? 'Check your application',
-          onTap: () {
-            Navigator.push(context, MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()));
           },
         ),
       ],

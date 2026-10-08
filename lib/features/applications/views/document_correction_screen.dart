@@ -9,7 +9,7 @@ class DocumentCorrectionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final themeBg = const Color(0xFFFFF5F6);
-    final primaryBrown = const Color(0xFF4E342E);
+    final primaryBrown = const Color(0xFF4B2127);
     final redText = const Color(0xFFC62828);
     final redBg = const Color(0xFFFDEBE8);
 
@@ -60,7 +60,7 @@ class DocumentCorrectionScreen extends StatelessWidget {
                       color: Color(0xFFEFE6DD),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.account_balance, color: Color(0xFF4E342E), size: 20),
+                    child: const Icon(Icons.account_balance, color: Color(0xFF4B2127), size: 20),
                   ),
                 ],
               ),
@@ -248,7 +248,7 @@ class DocumentCorrectionScreen extends StatelessWidget {
         onTap: (index) {},
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF7A3E48),
+        selectedItemColor: const Color(0xFF4B2127),
         unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,

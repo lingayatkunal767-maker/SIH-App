@@ -7,7 +7,7 @@ class NotificationsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFDFBF7);
+    final themeBg = const Color(0xFFFFF5F6);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -27,7 +27,7 @@ class NotificationsScreen extends StatelessWidget {
                         fontSize: 10,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.8,
-                        color: Color(0xFF5D3F2E),
+                        color: Color(0xFF4B2127),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -36,7 +36,7 @@ class NotificationsScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1E1E1E),
+                        color: Color(0xFF36151C),
                         fontFamily: 'serif',
                       ),
                     ),
@@ -45,7 +45,7 @@ class NotificationsScreen extends StatelessWidget {
                       l10n?.notificationsDesc ?? 'Important alerts and status updates for your scholarship applications.',
                       style: const TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF4A4A4A),
+                        color: Color(0xFF36151C),
                         height: 1.4,
                       ),
                     ),
@@ -73,7 +73,7 @@ class NotificationsScreen extends StatelessWidget {
           Row(
             children: [
               IconButton(
-                icon: const Icon(Icons.arrow_back, color: Color(0xFF5D3F2E)),
+                icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2127)),
                 onPressed: () => Navigator.pop(context),
               ),
               const SizedBox(width: 8),
@@ -86,7 +86,7 @@ class NotificationsScreen extends StatelessWidget {
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.5,
-                      color: Color(0xFF5D3F2E),
+                      color: Color(0xFF4B2127),
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -95,7 +95,7 @@ class NotificationsScreen extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1E1E1E),
+                      color: Color(0xFF36151C),
                     ),
                   ),
                 ],
@@ -106,12 +106,12 @@ class NotificationsScreen extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: const Color(0xFFD6E2EB),
+              color: const Color(0xFFE5D5D8),
               shape: BoxShape.circle,
               border: Border.all(color: Colors.white, width: 2),
             ),
             child: const Center(
-              child: Text('R', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF5D3F2E))),
+              child: Text('R', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF4B2127))),
             ),
           ),
         ],
@@ -201,10 +201,10 @@ class NotificationsScreen extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF6EAE1),
+                  color: const Color(0xFFFBE9EB),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Icon(icon, color: const Color(0xFF4E342E), size: 20),
+                child: Icon(icon, color: const Color(0xFF4B2127), size: 20),
               ),
               if (hasUnreadBadge)
                 Positioned(
@@ -214,7 +214,7 @@ class NotificationsScreen extends StatelessWidget {
                     width: 12,
                     height: 12,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF5D3F2E),
+                      color: const Color(0xFF4B2127),
                       shape: BoxShape.circle,
                       border: Border.all(color: Colors.white, width: 2),
                     ),
@@ -236,7 +236,7 @@ class NotificationsScreen extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1E1E1E),
+                          color: Color(0xFF36151C),
                         ),
                       ),
                     ),
@@ -256,7 +256,7 @@ class NotificationsScreen extends StatelessWidget {
                   subtitle,
                   style: const TextStyle(
                     fontSize: 14,
-                    color: Color(0xFF4A4A4A),
+                    color: Color(0xFF36151C),
                     height: 1.3,
                   ),
                 ),
@@ -268,11 +268,11 @@ class NotificationsScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF5D3F2E),
+                        color: Color(0xFF4B2127),
                       ),
                     ),
                     const SizedBox(width: 4),
-                    const Icon(Icons.arrow_forward, size: 14, color: Color(0xFF5D3F2E)),
+                    const Icon(Icons.arrow_forward, size: 14, color: Color(0xFF4B2127)),
                   ],
                 ),
               ],
@@ -294,7 +294,7 @@ class NotificationsScreen extends StatelessWidget {
       children: [
         const Padding(
           padding: EdgeInsets.only(top: 2),
-          child: Icon(Icons.verified_user, size: 16, color: Color(0xFF5D3F2E)),
+          child: Icon(Icons.verified_user, size: 16, color: Color(0xFF4B2127)),
         ),
         const SizedBox(width: 12),
         Expanded(

@@ -4,6 +4,9 @@ import 'package:file_picker/file_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/home/views/home_screen.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/core/services/storage_service.dart';
 
 class UploadedDoc {
   final String title;
@@ -34,14 +37,15 @@ class UploadedDoc {
 }
 
 class DocumentProvisioningScreen extends StatefulWidget {
-  const DocumentProvisioningScreen({super.key});
+  final bool isFromCreateAccount;
+  const DocumentProvisioningScreen({super.key, this.isFromCreateAccount = false});
 
   @override
   State<DocumentProvisioningScreen> createState() => _DocumentProvisioningScreenState();
 }
 
 class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen> {
-  static const Color _primaryRed = Color(0xFF7A3E48);
+  static const Color _primaryRed = Color(0xFF4B2127);
   static const Color _bgColor = Color(0xFFFFF5F6);
   static const Color _softPink = Color(0xFFFBE9EB);
   static const Color _borderColor = Color(0xFFE5D5D8);
@@ -127,33 +131,71 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
   Future<void> _handleDriveUpload(String docTitle) async {
     try {
       final result = await FilePicker.pickFile(type: FileType.any);
+      
       if (result != null) {
         setState(() => _isLoading = true);
-        await Future.delayed(const Duration(seconds: 1));
         
-        if (mounted) {
-          setState(() {
-            _isLoading = false;
-            _uploadedDocs.add(UploadedDoc(
-              title: docTitle,
-              source: 'upload',
-              status: 'Uploaded',
-              path: result.path,
-            ));
+        final student = SupabaseService.currentStudent;
+        if (student == null) throw Exception('No student logged in');
+
+        final bytes = await result.readAsBytes();
+        final path = result.path;
+        final fileName = path != null ? path.split('/').last : 'document.pdf';
+        final ext = fileName.split('.').last.toLowerCase();
+        
+        String mimeType = 'application/pdf';
+        if (ext == 'jpg' || ext == 'jpeg') mimeType = 'image/jpeg';
+        if (ext == 'png') mimeType = 'image/png';
+        if (ext == 'webp') mimeType = 'image/webp';
+
+        String titleToSave = widget.isFromCreateAccount 
+            ? docTitle 
+            : fileName;
+
+        final fileUrl = await StorageService.uploadDocument(
+          studentId: student.id,
+          docType: widget.isFromCreateAccount ? _selectedDocumentKey : 'General',
+          fileBytes: bytes,
+          mimeType: mimeType,
+          fileName: fileName,
+        );
+
+        if (fileUrl != null) {
+          await Supabase.instance.client.from('student_documents').insert({
+            'student_id': student.id,
+            'doc_type': widget.isFromCreateAccount ? _selectedDocumentKey : 'General',
+            'file_url': fileUrl,
+            'file_name': titleToSave,
+            'mime_type': mimeType,
           });
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Document successfully uploaded.'),
-              backgroundColor: Colors.green,
-            ),
-          );
+
+          if (mounted) {
+            setState(() {
+              _isLoading = false;
+              _uploadedDocs.add(UploadedDoc(
+                title: titleToSave,
+                source: 'upload',
+                status: 'Uploaded',
+                path: fileUrl,
+              ));
+            });
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Document successfully uploaded.'),
+                backgroundColor: Colors.green,
+              ),
+            );
+          }
+        } else {
+          throw Exception('Failed to upload to server');
         }
       }
     } catch (e) {
       if (mounted) {
+        setState(() => _isLoading = false);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error picking file: $e'),
+            content: Text('Error uploading file: $e'),
             backgroundColor: Colors.red,
           ),
         );
@@ -320,53 +362,55 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                 textAlign: TextAlign.center,
               ),
               
-              const SizedBox(height: 24),
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Select Document Type',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    color: _textDark,
+              if (widget.isFromCreateAccount) ...[
+                const SizedBox(height: 24),
+                const Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Select Document Type',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: _textDark,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              
-              // Dropdown
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: _borderColor),
-                ),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    isExpanded: true,
-                    value: _selectedDocumentKey,
-                    icon: const Icon(Icons.keyboard_arrow_down, color: _textMid),
-                    items: options.entries.map((entry) {
-                      return DropdownMenuItem<String>(
-                        value: entry.key,
-                        child: Text(
-                          entry.value,
-                          style: const TextStyle(
-                            color: _textDark,
-                            fontWeight: FontWeight.w500,
+                const SizedBox(height: 8),
+                
+                // Dropdown
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: _borderColor),
+                  ),
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<String>(
+                      isExpanded: true,
+                      value: _selectedDocumentKey,
+                      icon: const Icon(Icons.keyboard_arrow_down, color: _textMid),
+                      items: options.entries.map((entry) {
+                        return DropdownMenuItem<String>(
+                          value: entry.key,
+                          child: Text(
+                            entry.value,
+                            style: const TextStyle(
+                              color: _textDark,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: (val) {
-                      if (val != null) setState(() => _selectedDocumentKey = val);
-                    },
+                        );
+                      }).toList(),
+                      onChanged: (val) {
+                        if (val != null) setState(() => _selectedDocumentKey = val);
+                      },
+                    ),
                   ),
                 ),
-              ),
-              
-              const SizedBox(height: 16),
+                
+                const SizedBox(height: 16),
+              ],
               
               // Action Card
               Container(
@@ -661,22 +705,24 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
-              
-              TextButton(
-                onPressed: _finishProfileCreation,
-                style: TextButton.styleFrom(
-                  foregroundColor: _textMid,
-                ),
-                child: const Text(
-                  'Skip for now & add later',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.bold,
-                    decoration: TextDecoration.underline,
+              if (widget.isFromCreateAccount) ...[
+                const SizedBox(height: 16),
+                
+                TextButton(
+                  onPressed: _finishProfileCreation,
+                  style: TextButton.styleFrom(
+                    foregroundColor: _textMid,
+                  ),
+                  child: const Text(
+                    'Skip for now & add later',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      decoration: TextDecoration.underline,
+                    ),
                   ),
                 ),
-              ),
+              ],
               
               const SizedBox(height: 24),
               

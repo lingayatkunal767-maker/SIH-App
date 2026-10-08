@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/applications/views/application_submitted_screen.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:sih_app/core/services/supabase_service.dart';
 
 class FinalVerificationScreen extends StatefulWidget {
   const FinalVerificationScreen({super.key});
@@ -11,12 +13,44 @@ class FinalVerificationScreen extends StatefulWidget {
 
 class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
   bool _isConfirmed = false;
+  bool _isSubmitting = false;
+
+  Future<void> _submitApplicationToSupabase() async {
+    setState(() => _isSubmitting = true);
+    try {
+      final student = SupabaseService.currentStudent;
+      if (student == null) throw Exception('Not logged in');
+
+      await Supabase.instance.client.from('applications').insert({
+        'student_id': student.id,
+        'scheme_code': 'PMS_ST',
+        'status': 'Submitted',
+        'current_stage': 1,
+        'health_score': 100,
+        'legacy_source': 'App',
+        'course_name': 'Post-Matric Scholarship for ST Students',
+        'academic_year': '2024-25',
+        'year_of_study': '1st Year',
+        'submitted_at': DateTime.now().toIso8601String(),
+      });
+    } catch (e) {
+      debugPrint('Error submitting application: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+        );
+      }
+      rethrow;
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final themeBg = const Color(0xFFFFF5F6);
-    final primaryBrown = const Color(0xFF7A3E48);
+    final primaryBrown = const Color(0xFF4B2127);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -52,7 +86,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                       color: const Color(0xFFEFE6DD),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.account_balance, color: Color(0xFF4E342E), size: 20),
+                    child: const Icon(Icons.account_balance, color: Color(0xFF4B2127), size: 20),
                   ),
                 ],
               ),
@@ -117,7 +151,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                               decoration: const BoxDecoration(
-                                color: Color(0xFFFDF7F2),
+                                color: Color(0xFFFFF5F6),
                                 borderRadius: BorderRadius.only(
                                   topLeft: Radius.circular(12),
                                   topRight: Radius.circular(12),
@@ -158,7 +192,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                                       style: const TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.w700,
-                                        color: Color(0xFF4E342E),
+                                        color: Color(0xFF4B2127),
                                       ),
                                     ),
                                   ),
@@ -241,40 +275,53 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
                         width: double.infinity,
                         height: 56,
                         child: ElevatedButton(
-                          onPressed: _isConfirmed
-                              ? () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => const ApplicationSubmittedScreen(),
-                                    ),
-                                  );
+                          onPressed: _isConfirmed && !_isSubmitting
+                              ? () async {
+                                  try {
+                                    await _submitApplicationToSupabase();
+                                    if (mounted) {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => const ApplicationSubmittedScreen(),
+                                        ),
+                                      );
+                                    }
+                                  } catch (e) {
+                                    // Error handled in _submitApplicationToSupabase
+                                  }
                                 }
                               : null,
                           style: ElevatedButton.styleFrom(
                             backgroundColor: primaryBrown,
                             disabledBackgroundColor: const Color(0xFFEBE3DD),
                             foregroundColor: Colors.white,
-                            disabledForegroundColor: const Color(0xFF4E342E),
+                            disabledForegroundColor: const Color(0xFF4B2127),
                             elevation: 0,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),
                           ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                l10n?.submitApplication ?? 'Submit Application',
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                ),
+                          child: _isSubmitting 
+                            ? const SizedBox(
+                                height: 24, 
+                                width: 24, 
+                                child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2)
+                              )
+                            : Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    l10n?.submitApplication ?? 'Submit Application',
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  const Icon(Icons.arrow_forward, size: 20),
+                                ],
                               ),
-                              const SizedBox(width: 8),
-                              const Icon(Icons.arrow_forward, size: 20),
-                            ],
-                          ),
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -332,7 +379,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
               color: const Color(0xFFF3E8DF),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Icon(icon, color: const Color(0xFF7A3E48), size: 20),
+            child: Icon(icon, color: const Color(0xFF4B2127), size: 20),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -365,20 +412,20 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-              color: const Color(0xFFFDF7F2),
+              color: const Color(0xFFFFF5F6),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.check, color: Color(0xFF4E342E), size: 12),
+                const Icon(Icons.check, color: Color(0xFF4B2127), size: 12),
                 const SizedBox(width: 4),
                 Text(
                   l10n?.readyBadge ?? 'Ready',
                   style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF4E342E),
+                    color: Color(0xFF4B2127),
                   ),
                 ),
               ],
@@ -400,7 +447,7 @@ class _FinalVerificationScreenState extends State<FinalVerificationScreen> {
         onTap: (index) {},
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF7A3E48),
+        selectedItemColor: const Color(0xFF4B2127),
         unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,

@@ -184,7 +184,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                   leading: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(color: const Color(0xFFFBE9EB), borderRadius: BorderRadius.circular(8)),
-                    child: const Icon(Icons.security, color: Color(0xFF7A3E48)),
+                    child: const Icon(Icons.security, color: Color(0xFF4B2127)),
                   ),
                   title: Text(l10n?.fetchFromDigilocker ?? 'Fetch from DigiLocker', style: const TextStyle(fontWeight: FontWeight.w600, color: Color(0xFF36151C))),
                   subtitle: Text(l10n?.directGovtApiRecommended ?? 'Direct Government API verification (Recommended)', style: const TextStyle(fontSize: 12, color: Colors.black54)),
@@ -203,7 +203,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                   leading: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(color: const Color(0xFFFBE9EB), borderRadius: BorderRadius.circular(8)),
-                    child: const Icon(Icons.cloud_upload_outlined, color: Color(0xFF7A3E48)),
+                    child: const Icon(Icons.cloud_upload_outlined, color: Color(0xFF4B2127)),
                   ),
                   title: Text(l10n?.uploadFromMobile ?? 'Upload from Mobile Drive', style: const TextStyle(fontWeight: FontWeight.w600, color: Color(0xFF36151C))),
                   onTap: () {
@@ -251,7 +251,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                   color: const Color(0xFFFBE9EB),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(iconData, color: const Color(0xFF7A3E48), size: 24),
+                child: Icon(iconData, color: const Color(0xFF4B2127), size: 24),
               ),
               const SizedBox(width: 16),
               Expanded(
@@ -298,7 +298,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
-                          color: isDocVerified ? const Color(0xFF2E7D32) : const Color(0xFF7A3E48),
+                          color: isDocVerified ? const Color(0xFF2E7D32) : const Color(0xFF4B2127),
                         ),
                       ),
                     ],
@@ -399,7 +399,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: isDocVerified ? const Color(0xFFE8F5E9) : const Color(0xFFFBE9EB),
-                foregroundColor: isDocVerified ? const Color(0xFF2E7D32) : const Color(0xFF7A3E48),
+                foregroundColor: isDocVerified ? const Color(0xFF2E7D32) : const Color(0xFF4B2127),
                 elevation: 0,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
@@ -410,10 +410,10 @@ class _VerificationScreenState extends State<VerificationScreen> {
             const SizedBox(height: 4),
             TextButton.icon(
               onPressed: () => _openDigiLockerSheet(specificCategory: valKey),
-              icon: const Icon(Icons.sync, size: 14, color: Color(0xFF7A3E48)),
+              icon: const Icon(Icons.sync, size: 14, color: Color(0xFF4B2127)),
               label: Text(
                 l10n?.refetchUpdateDigiLocker ?? 'Re-fetch / Update via DigiLocker',
-                style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: Color(0xFF7A3E48)),
+                style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: Color(0xFF4B2127)),
               ),
               style: TextButton.styleFrom(
                 minimumSize: Size.zero,
@@ -439,7 +439,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  CircularProgressIndicator(color: Color(0xFF7A3E48)),
+                  CircularProgressIndicator(color: Color(0xFF4B2127)),
                   SizedBox(height: 16),
                   Text(l10n?.processingDocument ?? 'Processing Document...', style: const TextStyle(color: Color(0xFF757575), fontWeight: FontWeight.w500)),
                 ],
@@ -466,7 +466,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF7A3E48),
+                                color: Color(0xFF4B2127),
                                 letterSpacing: 1.0,
                               ),
                             ),
@@ -730,7 +730,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                             ),
                             child: Row(
                               children: [
-                                const Icon(Icons.verified_user_outlined, color: Color(0xFF7A3E48), size: 16),
+                                const Icon(Icons.verified_user_outlined, color: Color(0xFF4B2127), size: 16),
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: Text(
@@ -764,7 +764,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                                         }
                                       : null,
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xFF7A3E48),
+                                    backgroundColor: const Color(0xFF4B2127),
                                     disabledBackgroundColor: const Color(0xFFD7CCC8),
                                     foregroundColor: Colors.white,
                                     disabledForegroundColor: Colors.white,

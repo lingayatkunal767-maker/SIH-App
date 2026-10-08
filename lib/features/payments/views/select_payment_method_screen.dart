@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sih_app/models/student.dart';
 import 'package:sih_app/models/application.dart';
 import 'package:sih_app/features/payments/views/payment_successful_screen.dart';
+import 'package:sih_app/core/widgets/user_avatar.dart';
 
 class SelectPaymentMethodScreen extends StatefulWidget {
   final StudentModel? student;
@@ -22,12 +23,12 @@ class SelectPaymentMethodScreen extends StatefulWidget {
 }
 
 class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
-  static const Color _brown = Color(0xFF5D3F2E);
-  static const Color _bgColor = Color(0xFFFBF8F4);
+  static const Color _brown = Color(0xFF4B2127);
+  static const Color _bgColor = Color(0xFFFFF5F6);
   static const Color _cardBg = Colors.white;
-  static const Color _softPeach = Color(0xFFF5EBE4);
-  static const Color _borderColor = Color(0xFFEDE0D6);
-  static const Color _textDark = Color(0xFF1E1E1E);
+  static const Color _softPeach = Color(0xFFFBE9EB);
+  static const Color _borderColor = Color(0xFFE5D5D8);
+  static const Color _textDark = Color(0xFF36151C);
   static const Color _textMid = Color(0xFF555555);
   
   String _selectedMethod = 'bank_account';
@@ -88,19 +89,10 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                         ),
                       ],
                     ),
-                    Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: _borderColor, width: 2),
-                        image: DecorationImage(
-                          image: NetworkImage(
-                            'https://ui-avatars.com/api/?name=${Uri.encodeComponent(studentName)}&background=random',
-                          ),
-                          fit: BoxFit.cover,
-                        ),
-                      ),
+                    UserAvatar(
+                      name: studentName,
+                      size: 40,
+                      borderColor: _borderColor,
                     ),
                   ],
                 ),

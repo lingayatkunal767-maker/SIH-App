@@ -237,4 +237,46 @@ class JagoRepository {
       },
     ];
   }
+
+  /// Query the Supabase jago_knowledge table using simple keyword matching
+  Future<String?> queryJagoKnowledge(String query, String langCode) async {
+    if (!SupabaseService.isInitialized) return null;
+    try {
+      final client = SupabaseService.client;
+      final lang = langCode.toUpperCase();
+      
+      // Basic keyword extraction
+      final words = query.toLowerCase().split(' ').where((w) => w.length > 3).toList();
+      if (words.isEmpty) return null;
+
+      // Search by title first
+      var res = await client.from('jago_knowledge')
+          .select('content')
+          .eq('language', lang)
+          .eq('is_active', true)
+          .ilike('title', '%${words.first}%')
+          .limit(1)
+          .maybeSingle();
+          
+      if (res != null && res['content'] != null) {
+        return res['content'] as String;
+      }
+
+      // Fallback to content search
+      res = await client.from('jago_knowledge')
+          .select('content')
+          .eq('language', lang)
+          .eq('is_active', true)
+          .ilike('content', '%${words.first}%')
+          .limit(1)
+          .maybeSingle();
+
+      if (res != null && res['content'] != null) {
+        return res['content'] as String;
+      }
+    } catch (e) {
+      developer.log('Error querying jago_knowledge: $e', name: 'JagoRepository');
+    }
+    return null;
+  }
 }

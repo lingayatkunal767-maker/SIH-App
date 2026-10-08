@@ -140,7 +140,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           content: Row(
             children: [
-              const CircularProgressIndicator(color: Color(0xFF7A3E48)),
+              const CircularProgressIndicator(color: Color(0xFF4B2127)),
               const SizedBox(width: 16),
               const Expanded(child: Text('Connecting to DigiLocker...', style: TextStyle(fontWeight: FontWeight.w500))),
             ],
@@ -261,7 +261,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final primaryRed = const Color(0xFF7A3E48);
+    final primaryRed = const Color(0xFF4B2127);
     final textDark = const Color(0xFF36151C);
     final textMid = const Color(0xFF4B2127);
     final softPink = const Color(0xFFFBE9EB);
@@ -844,6 +844,10 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
   }
 
   Widget _buildDropdown(List<String> items, String value, void Function(String?) onChanged, {required Color softPink, required Color primaryRed, required Color textDark, required Color textMid}) {
+    List<String> dropdownItems = List.from(items);
+    if (value.isNotEmpty && !dropdownItems.contains(value)) {
+      dropdownItems.add(value);
+    }
     return DropdownButtonFormField<String>(
       value: value,
       icon: Icon(Icons.arrow_drop_down, color: textMid),
@@ -859,7 +863,7 @@ class _ScholarInformationScreenState extends State<ScholarInformationScreen> {
           borderSide: BorderSide(color: primaryRed, width: 1.5),
         ),
       ),
-      items: items.map((item) => DropdownMenuItem(value: item, child: Text(item))).toList(),
+      items: dropdownItems.map((item) => DropdownMenuItem(value: item, child: Text(item))).toList(),
       onChanged: onChanged,
     );
   }
