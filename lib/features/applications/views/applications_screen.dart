@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/applications/views/new_application_screen.dart';
 import 'package:sih_app/features/applications/views/application_details_screen.dart';
 import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/core/services/push_notification_service.dart';
 import 'package:sih_app/models/application.dart';
 import 'package:sih_app/models/student.dart';
 
@@ -26,6 +28,8 @@ class _ApplicationsScreenState extends State<ApplicationsScreen> {
   StudentModel? _student;
   List<ApplicationModel> _applications = [];
   bool _isLoading = true;
+  StreamSubscription? _statusSub;
+  Timer? _pollTimer;
 
   static const List<String> _months = [
     'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
@@ -35,6 +39,23 @@ class _ApplicationsScreenState extends State<ApplicationsScreen> {
   void initState() {
     super.initState();
     _loadApplications();
+
+    // 1. Listen for real-time status update events
+    _statusSub = PushNotificationService().onApplicationStatusChanged.listen((_) {
+      if (mounted) _loadApplications();
+    });
+
+    // 2. High-reliability polling every 3 seconds while on screen
+    _pollTimer = Timer.periodic(const Duration(seconds: 3), (_) {
+      if (mounted) _loadApplications();
+    });
+  }
+
+  @override
+  void dispose() {
+    _statusSub?.cancel();
+    _pollTimer?.cancel();
+    super.dispose();
   }
 
   Future<void> _loadApplications() async {

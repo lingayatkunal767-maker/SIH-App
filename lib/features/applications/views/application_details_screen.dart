@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/applications/views/document_checking_screen.dart';
 import 'package:sih_app/features/home/views/home_screen.dart';
 import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/core/services/push_notification_service.dart';
 import 'package:sih_app/models/application.dart';
 
 class ApplicationDetailsScreen extends StatefulWidget {
@@ -21,24 +23,44 @@ class ApplicationDetailsScreen extends StatefulWidget {
 class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
   ApplicationModel? _application;
   Map<String, dynamic>? _latestDeficiency;
+  StreamSubscription? _statusSub;
+  Timer? _pollingTimer;
 
   @override
   void initState() {
     super.initState();
     _application = widget.application;
     _fetchDetails();
+
+    // 1. Real-time admin action event listener
+    _statusSub = PushNotificationService().onApplicationStatusChanged.listen((_) {
+      if (mounted) _fetchDetails();
+    });
+
+    // 2. Continuous 3-second poller to guarantee synchronization with Web Dashboard
+    _pollingTimer = Timer.periodic(const Duration(seconds: 3), (_) {
+      if (mounted) _fetchDetails();
+    });
+  }
+
+  @override
+  void dispose() {
+    _statusSub?.cancel();
+    _pollingTimer?.cancel();
+    super.dispose();
   }
 
   Future<void> _fetchDetails() async {
     try {
-      final student = SupabaseService.currentStudent;
+      final student = SupabaseService.currentStudent ?? await SupabaseService.fetchStudent();
       final apps = await SupabaseService.fetchApplications(studentId: student?.id);
       if (apps.isNotEmpty && mounted) {
         setState(() {
-          if (widget.applicationId != null) {
-            _application = apps.where((a) => a.id == widget.applicationId).firstOrNull ?? apps.first;
+          final targetId = widget.applicationId ?? _application?.id ?? widget.application?.id;
+          if (targetId != null) {
+            _application = apps.firstWhere((a) => a.id == targetId, orElse: () => apps.first);
           } else {
-            _application = widget.application ?? apps.first;
+            _application = apps.first;
           }
         });
       }
@@ -76,10 +98,33 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
     final isSanctioned = statusStr == 'SANCTIONED';
     final isDisbursed = statusStr == 'DISBURSED';
     final isApproved = statusStr == 'APPROVED';
+    final isRejected = statusStr == 'REJECTED';
     final isCompletedOrCleared = isSanctioned || isDisbursed || isApproved;
     final hasDeficiency = !isCompletedOrCleared && _latestDeficiency != null && 
         (_latestDeficiency!['status']?.toString().toLowerCase() == 'pending');
     final effectiveStage = isDisbursed ? 7 : (isSanctioned ? 5 : (_application?.currentStage ?? (hasDeficiency ? 3 : 4)));
+
+    Color badgeBg = const Color(0xFFFBE9EB);
+    Color badgeColor = primaryBrown;
+    String badgeText = (_application?.status ?? 'DOCUMENT CHECKING').toUpperCase();
+
+    if (isDisbursed) {
+      badgeBg = const Color(0xFFE8F5E9);
+      badgeColor = const Color(0xFF2E7D32);
+      badgeText = 'DISBURSED (PAID)';
+    } else if (isSanctioned || isApproved) {
+      badgeBg = const Color(0xFFE8F5E9);
+      badgeColor = const Color(0xFF2E7D32);
+      badgeText = 'SANCTIONED & APPROVED';
+    } else if (isRejected) {
+      badgeBg = const Color(0xFFFFEBEE);
+      badgeColor = const Color(0xFFC62828);
+      badgeText = 'NOT APPROVED / REJECTED';
+    } else if (hasDeficiency) {
+      badgeBg = const Color(0xFFFFF3E0);
+      badgeColor = const Color(0xFFE65100);
+      badgeText = 'ACTION REQUIRED: DEFICIENCY';
+    }
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -232,7 +277,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                                   Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFFBE9EB),
+                                      color: badgeBg,
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Row(
@@ -242,17 +287,17 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                                           width: 6,
                                           height: 6,
                                           decoration: BoxDecoration(
-                                            color: primaryBrown,
+                                            color: badgeColor,
                                             shape: BoxShape.circle,
                                           ),
                                         ),
                                         const SizedBox(width: 4),
                                         Text(
-                                          (_application?.status ?? 'DOCUMENT CHECKING').toUpperCase(),
+                                          badgeText,
                                           style: TextStyle(
                                             fontSize: 10,
                                             fontWeight: FontWeight.w800,
-                                            color: primaryBrown,
+                                            color: badgeColor,
                                           ),
                                         ),
                                       ],
@@ -386,7 +431,9 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                           primaryBrown,
                           greenColor,
                           hasDeficiency: hasDeficiency,
-                          isSanctioned: isCompletedOrCleared,
+                          isSanctioned: isSanctioned || isApproved,
+                          isDisbursed: isDisbursed,
+                          isRejected: isRejected,
                         ),
                         const SizedBox(height: 16),
 
@@ -615,7 +662,93 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
     Color greenColor, {
     required bool hasDeficiency,
     required bool isSanctioned,
+    bool isDisbursed = false,
+    bool isRejected = false,
   }) {
+    if (isRejected) {
+      return _buildWhiteCard(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFEBEE),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: const Icon(Icons.cancel_outlined, color: Color(0xFFC62828), size: 24),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: const [
+                  Text(
+                    'Application Not Approved',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFFC62828),
+                    ),
+                  ),
+                  SizedBox(height: 2),
+                  Text(
+                    'Application was not approved during statutory verification. You may review exceptions or file an appeal.',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFF4B2127),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (isDisbursed) {
+      return _buildWhiteCard(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: const Color(0xFFE8F5E9),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: const Icon(Icons.account_balance_wallet, color: Color(0xFF2E7D32), size: 24),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'DBT Grant Disbursed',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF2E7D32),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Scholarship grant of ₹${_application?.sanctionedAmount.toInt() ?? 20000} has been credited to your bank account via APBS.',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFF4B2127),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
     if (!hasDeficiency) {
       return _buildWhiteCard(
         padding: const EdgeInsets.all(16),
@@ -645,7 +778,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                   const SizedBox(height: 2),
                   Text(
                     isSanctioned
-                        ? 'Scholarship sanctioned. DBT transfer in process.'
+                        ? 'Scholarship sanctioned for ₹${_application?.sanctionedAmount.toInt() ?? 20000}. Ready for DBT payment transfer.'
                         : 'All documents verified. Application progressing smoothly.',
                     style: const TextStyle(
                       fontSize: 12,

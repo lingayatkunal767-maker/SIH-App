@@ -503,7 +503,7 @@ class _JagoScreenState extends State<JagoScreen> {
                     languageCode: lang,
                     onChipTap: (chip) => _handleSend(chip),
                     onListenTap: () {
-                      _viewModel.voiceService.speakText(msg.text);
+                      _viewModel.voiceService.speakText(msg.text, languageCode: lang);
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(JagoStrings.get('audioPlaying', lang)),

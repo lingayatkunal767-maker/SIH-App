@@ -6,17 +6,19 @@ class NotificationRepository {
     return [
       AppNotificationModel(
         id: '1',
+        studentId: 'demo-student',
         title: 'Application Under Verification',
         message: 'Your Post-Matric Scholarship application is currently being verified by DTWO.',
         type: 'info',
-        timestamp: DateTime.now().subtract(const Duration(hours: 2)),
+        createdAt: DateTime.now().subtract(const Duration(hours: 2)),
       ),
       AppNotificationModel(
         id: '2',
+        studentId: 'demo-student',
         title: 'DBT Readiness Active',
         message: 'Aadhaar seeding with NPCI has been verified. Bank account is ready for DBT.',
         type: 'success',
-        timestamp: DateTime.now().subtract(const Duration(days: 1)),
+        createdAt: DateTime.now().subtract(const Duration(days: 1)),
       ),
     ];
   }

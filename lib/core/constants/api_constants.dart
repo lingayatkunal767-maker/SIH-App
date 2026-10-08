@@ -9,4 +9,10 @@ class ApiConstants {
 
   static String get geminiEndpoint =>
       'https://generativelanguage.googleapis.com/v1beta/models/$geminiModel:generateContent?key=$geminiApiKey';
+
+  // Sarvam AI Voice APIs (Saaras STT & Bulbul TTS for 10+ Indian Languages)
+  // Set your Sarvam AI subscription key from https://dashboard.sarvam.ai
+  static const String sarvamApiKey = 'sk_zam2hffs_VR4nH1l8VghMnkJMjAZy22wA';
+  static const String sarvamSttEndpoint = 'https://api.sarvam.ai/speech-to-text';
+  static const String sarvamTtsEndpoint = 'https://api.sarvam.ai/text-to-speech';
 }

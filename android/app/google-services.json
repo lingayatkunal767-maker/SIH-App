@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "544506921870",
+    "project_id": "dhriti-cb4a5",
+    "storage_bucket": "dhriti-cb4a5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:544506921870:android:0f85d620acb7c93c901adf",
+        "android_client_info": {
+          "package_name": "com.example.sih_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBt0durV0i6nj4xeYZm3tSNABcpGT6lxiM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

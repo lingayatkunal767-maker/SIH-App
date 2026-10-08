@@ -1,10 +1,10 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/profile/views/profile_screen.dart';
 import 'package:sih_app/features/applications/views/applications_screen.dart';
 import 'package:sih_app/features/applications/views/new_application_screen.dart';
-import 'package:sih_app/features/applications/views/application_details_screen.dart';
 import 'package:sih_app/features/applications/views/check_scholarship_status_screen.dart';
 import 'package:sih_app/features/documents/views/digivault_screen.dart';
 import 'package:sih_app/features/profile/views/notifications_screen.dart';
@@ -12,6 +12,7 @@ import 'package:sih_app/features/payments/views/payments_screen.dart';
 import 'package:sih_app/features/jago/views/jago_screen.dart';
 import 'package:sih_app/features/eligibility/views/check_eligibility_screen.dart';
 import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/core/services/push_notification_service.dart';
 import 'package:sih_app/models/student.dart';
 import 'package:sih_app/models/application.dart';
 import 'package:sih_app/models/scholarship.dart';
@@ -47,12 +48,31 @@ class _HomeScreenState extends State<HomeScreen> {
   StudentModel? _activeStudent;
   ApplicationModel? _activeApplication;
   List<ScholarshipModel> _dynamicSchemes = [];
+  StreamSubscription? _statusSub;
+  Timer? _homeRefreshTimer;
 
   @override
   void initState() {
     super.initState();
     _selectedIndex = widget.initialIndex;
     _loadDynamicHomeData();
+
+    // 1. Listen for real-time admin processing notifications
+    _statusSub = PushNotificationService().onApplicationStatusChanged.listen((_) {
+      if (mounted) _loadDynamicHomeData();
+    });
+
+    // 2. Refresh dynamic status periodically to ensure sync with Web Dashboard
+    _homeRefreshTimer = Timer.periodic(const Duration(seconds: 4), (_) {
+      if (mounted) _loadDynamicHomeData();
+    });
+  }
+
+  @override
+  void dispose() {
+    _statusSub?.cancel();
+    _homeRefreshTimer?.cancel();
+    super.dispose();
   }
 
   Future<void> _loadDynamicHomeData() async {
@@ -400,6 +420,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 MaterialPageRoute(builder: (context) => const NotificationsScreen()),
               );
             },
+            onLongPress: () {
+              PushNotificationService().triggerDemoFloatingBanner();
+            },
             child: Stack(
               clipBehavior: Clip.none,
               children: [
@@ -510,75 +533,115 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(width: 12),
         // Right Card: Expected Grant
         Expanded(
-          child: Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: _softPink,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _borderColor),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Icon(Icons.currency_rupee, color: _primaryRed, size: 20),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: _cardBg,
-                        borderRadius: BorderRadius.circular(8),
+          child: GestureDetector(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()),
+              );
+            },
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: _softPink,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: _borderColor),
+              ),
+              child: Builder(
+                builder: (context) {
+                  final statusUpper = (_activeApplication?.status ?? '').toUpperCase();
+                  final isSanctioned = statusUpper == 'SANCTIONED';
+                  final isDisbursed = statusUpper == 'DISBURSED';
+                  final isRejected = statusUpper == 'REJECTED';
+                  final amount = _activeApplication?.sanctionedAmount.toInt() ?? 20000;
+
+                  Color pillBg = _cardBg;
+                  Color pillColor = _primaryRed;
+                  String pillText = _activeApplication != null ? _activeApplication!.status : 'Not Started';
+                  String amountStr = '₹20,000';
+
+                  if (isDisbursed) {
+                    pillBg = const Color(0xFFE8F5E9);
+                    pillColor = const Color(0xFF2E7D32);
+                    pillText = 'Disbursed';
+                    amountStr = '₹$amount';
+                  } else if (isSanctioned) {
+                    pillBg = const Color(0xFFE8F5E9);
+                    pillColor = const Color(0xFF2E7D32);
+                    pillText = 'Sanctioned';
+                    amountStr = '₹$amount';
+                  } else if (isRejected) {
+                    pillBg = const Color(0xFFFFEBEE);
+                    pillColor = const Color(0xFFC62828);
+                    pillText = 'Rejected';
+                    amountStr = '₹0';
+                  }
+
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Icon(Icons.currency_rupee, color: pillColor, size: 20),
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: pillBg,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              pillText,
+                              style: TextStyle(
+                                fontSize: 9,
+                                fontWeight: FontWeight.bold,
+                                color: pillColor,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                      child: const Text(
-                        'Not Started',
+                      const SizedBox(height: 12),
+                      const Text(
+                        'EXPECTED GRANT',
                         style: TextStyle(
                           fontSize: 9,
+                          fontWeight: FontWeight.bold,
+                          color: _textMid,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                      Text(
+                        amountStr,
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w900,
+                          color: _textDark,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _activeApplication?.courseName ?? 'Post-Matric AY 2024–25',
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: _textMid,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'View details',
+                        style: TextStyle(
+                          fontSize: 11,
                           fontWeight: FontWeight.bold,
                           color: _primaryRed,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'EXPECTED GRANT',
-                  style: TextStyle(
-                    fontSize: 9,
-                    fontWeight: FontWeight.bold,
-                    color: _textMid,
-                    letterSpacing: 0.5,
-                  ),
-                ),
-                const Text(
-                  '₹0',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
-                    color: _textDark,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  'Post-Matric AY 2024–25',
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: _textMid,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'View details',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.bold,
-                    color: _primaryRed,
-                  ),
-                ),
-              ],
+                    ],
+                  );
+                },
+              ),
             ),
           ),
         ),
@@ -688,7 +751,30 @@ class _HomeScreenState extends State<HomeScreen> {
     final appId = _activeApplication?.id ?? 'MOTA-24-08172';
     final schemeName = _activeApplication?.courseName ?? 'Post-Matric Scholarship';
     final status = _activeApplication?.status ?? 'Under Verification';
-    final stage = _activeApplication?.currentStage ?? 3;
+    final statusUpper = status.toUpperCase();
+    final isSanctioned = statusUpper == 'SANCTIONED';
+    final isDisbursed = statusUpper == 'DISBURSED';
+    final isRejected = statusUpper == 'REJECTED';
+    final rawStage = _activeApplication?.currentStage ?? 3;
+    final effectiveStage = isDisbursed ? 5 : (isSanctioned ? 4 : (rawStage >= 5 ? 5 : rawStage));
+
+    Color badgeBg = const Color(0xFFFDF0EC);
+    Color badgeColor = _primaryRed;
+    String badgeText = status;
+
+    if (isDisbursed) {
+      badgeBg = const Color(0xFFE8F5E9);
+      badgeColor = const Color(0xFF2E7D32);
+      badgeText = 'DISBURSED';
+    } else if (isSanctioned) {
+      badgeBg = const Color(0xFFE8F5E9);
+      badgeColor = const Color(0xFF2E7D32);
+      badgeText = 'SANCTIONED';
+    } else if (isRejected) {
+      badgeBg = const Color(0xFFFFEBEE);
+      badgeColor = const Color(0xFFC62828);
+      badgeText = 'REJECTED';
+    }
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -715,16 +801,16 @@ class _HomeScreenState extends State<HomeScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: badgeBg,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: _borderColor),
+                  border: Border.all(color: badgeColor.withOpacity(0.3)),
                 ),
                 child: Text(
-                  status,
-                  style: const TextStyle(
+                  badgeText.toUpperCase(),
+                  style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
-                    color: _textDark,
+                    color: badgeColor,
                   ),
                 ),
               ),
@@ -742,7 +828,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Stage $stage of 5 · Health Score ${_activeApplication?.healthScore ?? 90}%',
+            'Stage $effectiveStage of 5 · Health Score ${_activeApplication?.healthScore ?? 90}%',
             style: const TextStyle(
               fontSize: 12,
               color: _textMid,
@@ -752,11 +838,11 @@ class _HomeScreenState extends State<HomeScreen> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildTrackerStep('Applied', stage >= 1 ? (stage == 1 ? 'active' : 'completed') : 'inactive', hasLeftLine: false, hasRightLine: true, isLeftCompleted: false, isRightCompleted: stage > 1),
-              _buildTrackerStep('School\nverified', stage >= 2 ? (stage == 2 ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: stage > 1, isRightCompleted: stage > 2),
-              _buildTrackerStep('District\nattested', stage >= 3 ? (stage == 3 ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: stage > 2, isRightCompleted: stage > 3),
-              _buildTrackerStep('Sanction', stage >= 4 ? (stage == 4 ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: stage > 3, isRightCompleted: stage > 4),
-              _buildTrackerStep('Paid', stage >= 5 ? 'completed' : 'inactive', hasLeftLine: true, hasRightLine: false, isLeftCompleted: stage >= 5, isRightCompleted: false),
+              _buildTrackerStep('Applied', effectiveStage >= 1 ? (effectiveStage == 1 ? 'active' : 'completed') : 'inactive', hasLeftLine: false, hasRightLine: true, isLeftCompleted: false, isRightCompleted: effectiveStage > 1),
+              _buildTrackerStep('School\nverified', effectiveStage >= 2 ? (effectiveStage == 2 ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: effectiveStage > 1, isRightCompleted: effectiveStage > 2),
+              _buildTrackerStep('District\nattested', effectiveStage >= 3 ? (effectiveStage == 3 ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: effectiveStage > 2, isRightCompleted: effectiveStage > 3),
+              _buildTrackerStep('Sanction', effectiveStage >= 4 ? (effectiveStage == 4 && !isDisbursed ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: effectiveStage > 3, isRightCompleted: effectiveStage > 4),
+              _buildTrackerStep('Paid', effectiveStage >= 5 ? 'completed' : 'inactive', hasLeftLine: true, hasRightLine: false, isLeftCompleted: effectiveStage >= 5, isRightCompleted: false),
             ],
           ),
           const SizedBox(height: 16),
@@ -764,7 +850,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 12),
           GestureDetector(
             onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const ApplicationDetailsScreen()));
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()));
             },
             child: Text(
               l10n?.trackStatus ?? 'Track status',

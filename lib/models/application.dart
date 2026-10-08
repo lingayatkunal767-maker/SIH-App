@@ -23,6 +23,7 @@ class ApplicationModel {
   final DateTime? verifiedAt;
   final DateTime? sanctionedAt;
   final DateTime? disbursedAt;
+  final DateTime? lastUpdatedAt;
 
   const ApplicationModel({
     required this.id,
@@ -46,6 +47,7 @@ class ApplicationModel {
     this.verifiedAt,
     this.sanctionedAt,
     this.disbursedAt,
+    this.lastUpdatedAt,
   });
 
   factory ApplicationModel.fromJson(Map<String, dynamic> json) {
@@ -79,6 +81,9 @@ class ApplicationModel {
       disbursedAt: json['disbursed_at'] != null
           ? DateTime.tryParse(json['disbursed_at'] as String)
           : null,
+      lastUpdatedAt: json['last_updated_at'] != null
+          ? DateTime.tryParse(json['last_updated_at'] as String)
+          : null,
     );
   }
 
@@ -105,6 +110,7 @@ class ApplicationModel {
       if (verifiedAt != null) 'verified_at': verifiedAt!.toIso8601String(),
       if (sanctionedAt != null) 'sanctioned_at': sanctionedAt!.toIso8601String(),
       if (disbursedAt != null) 'disbursed_at': disbursedAt!.toIso8601String(),
+      if (lastUpdatedAt != null) 'last_updated_at': lastUpdatedAt!.toIso8601String(),
     };
   }
 
