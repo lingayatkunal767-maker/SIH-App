@@ -84,11 +84,10 @@ class PushNotificationService {
         const initSettings = InitializationSettings(android: androidInit);
         await _localNotifications.initialize(
           initSettings,
-          onSelectNotification: (payload) async {
-            if (payload != null && payload.isNotEmpty) {
+          onDidReceiveNotificationResponse: (NotificationResponse response) async {
+            if (response.payload != null && response.payload!.isNotEmpty) {
               _openNotificationsScreen();
             }
-            return true;
           },
         );
       } catch (locErr) {
@@ -247,7 +246,7 @@ class PushNotificationService {
       const androidDetails = AndroidNotificationDetails(
         'mota_scholarship_alerts',
         'MoTA Scholarship Alerts',
-        'Real-time scholarship verification, sanction and disbursement alerts',
+        channelDescription: 'Real-time scholarship verification, sanction and disbursement alerts',
         importance: Importance.max,
         priority: Priority.high,
         playSound: true,
