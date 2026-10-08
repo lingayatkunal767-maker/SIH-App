@@ -22,151 +22,168 @@ class JagoAIService {
     final cleanQuery = query.toLowerCase().trim();
     final lang = languageCode.toUpperCase();
     String intent = 'GENERAL';
-    ChatMessage response;
+    ChatMessage? response;
 
-    // 1. Check for live application status queries
-    if (_matchesPattern(cleanQuery, [
-      'status',
-      'track',
-      'application status',
-      'post-matric',
-      'scholarship status',
-      'where is my',
-      'verification',
-      'स्थिति',
-      'अर्ज',
-      'पडताळणी',
-      'దరఖాస్తు',
-      'పరిశీలన',
-      'நிலை',
-      'சரிபார்ப்பு',
-    ])) {
-      intent = 'APPLICATION_STATUS';
-      response = await _generateStatusResponse(
-        lang: lang,
-        onReviewIncome: onReviewIncomeAction,
-      );
-    } else if (_matchesPattern(cleanQuery, [
-      'eligibility',
-      'eligible',
-      'can i apply',
-      'criteria',
-      'qualify',
-      'income limit',
-      'scheme',
-      'पात्रता',
-      'पात्र',
-      'అర్హత',
-      'స్కాలర్‌షిప్',
-      'தகுதி',
-      'உதவித்தொகை',
-    ])) {
-      intent = 'ELIGIBILITY_CHECK';
-      response = await _generateEligibilityResponse(lang: lang);
-    } else if (_matchesPattern(cleanQuery, [
-      'document',
-      'documents',
-      'certificate',
-      'what to upload',
-      'required',
-      'papers',
-      'digilocker',
-      'digivault',
-      'दस्तावेज',
-      'कागदपत्रे',
-      'పత్రాలు',
-      'ధృవీకరణ',
-      'ஆவணங்கள்',
-      'சான்றிதழ்',
-    ])) {
-      intent = 'DOCUMENTS_REQUIRED';
-      response = _generateDocumentsResponse(lang: lang);
-    } else if (_matchesPattern(cleanQuery, [
-      'dbt',
-      'payment',
-      'disbursement',
-      'money',
-      'bank',
-      'aadhaar seed',
-      'npci',
-      'pfms',
-      'account',
-      'भुगतान',
-      'पैसे',
-      'पेमेंट',
-      'ఖాతా',
-      'చెల్లింపు',
-      'பணம்',
-      'கணக்கு',
-    ])) {
-      intent = 'DBT_PAYMENT_STATUS';
-      response = await _generateDbtResponse(lang: lang);
-    } else if (_matchesPattern(cleanQuery, [
-      'income certificate',
-      'renew income',
-      'fy 24-25',
-      'tahsildar',
-      'update income',
-      'आय प्रमाण',
-      'उत्पन्न',
-      'ఆదాయ',
-      'வருமானம்',
-    ])) {
-      intent = 'DEFICIENCY_RESOLUTION';
-      response = _generateIncomeRenewalResponse(lang: lang);
-    } else {
-      // 5. Query Supabase jago_knowledge (RAG Fallback)
-      final ragResponse = await _repository.queryJagoKnowledge(query, lang);
-      if (ragResponse != null && ragResponse.isNotEmpty) {
-        intent = 'KNOWLEDGE_BASE_RAG';
-        response = ChatMessage(
-          id: DateTime.now().millisecondsSinceEpoch.toString(),
-          text: ragResponse,
-          isUser: false,
-          timestamp: DateTime.now(),
-          suggestionChips: [
-            JagoStrings.get('checkStatus', lang),
-            JagoStrings.get('documentsRequired', lang),
-          ],
-        );
-      } else if (ApiConstants.geminiApiKey.isNotEmpty) {
-        ChatMessage? geminiMsg;
-        try {
-          final geminiReply = await _callGeminiApi(query, lang);
-          if (geminiReply != null && geminiReply.isNotEmpty) {
-            intent = 'GEMINI_AI_REPLY';
-            geminiMsg = ChatMessage(
-              id: DateTime.now().millisecondsSinceEpoch.toString(),
-              text: geminiReply,
-              isUser: false,
-              timestamp: DateTime.now(),
-              suggestionChips: [
-                JagoStrings.get('checkStatus', lang),
-                JagoStrings.get('documentsRequired', lang),
-                JagoStrings.get('dbtStatus', lang),
-                JagoStrings.get('checkEligibility', lang),
-              ],
-            );
+    // 1. Try Gemini Generative AI first for dynamic, conversational answers
+    if (ApiConstants.geminiApiKey.isNotEmpty) {
+      try {
+        final geminiReply = await _callGeminiApi(query, lang);
+        if (geminiReply != null && geminiReply.trim().isNotEmpty) {
+          intent = 'GEMINI_AI_REPLY';
+
+          // If the query is related to status or income deficiency, attach interactive action
+          JagoStatusCard? statusCard;
+          if (_matchesPattern(cleanQuery, ['income', 'deficiency', 'reject', 'renew', 'आय', 'उत्पन्न'])) {
+            final app = await _repository.getActiveApplication();
+            if (app['hasDeficiency'] == true && onReviewIncomeAction != null) {
+              statusCard = JagoStatusCard(
+                schemeName: app['schemeName'] ?? 'Post-Matric ST Scholarship',
+                status: 'ACTION REQUIRED',
+                statusSubtitle: 'Document deficiency detected',
+                items: [
+                  const JagoStatusItem(
+                    icon: Icons.error_outline,
+                    iconColor: Color(0xFFD32F2F),
+                    title: 'Income Certificate Expired',
+                    subtitle: 'Requires Tahsildar FY 24-25 certificate',
+                    badgeText: 'Action Needed',
+                    badgeIcon: Icons.warning_amber_rounded,
+                  ),
+                ],
+                actionButtonText: 'Review Income Certificate',
+                actionButtonIcon: Icons.upload_file,
+                onAction: onReviewIncomeAction,
+              );
+            }
           }
-        } catch (e) {
-          debugPrint('Gemini API call error: $e. Falling back to MoTA domain engine.');
+
+          response = ChatMessage(
+            id: DateTime.now().millisecondsSinceEpoch.toString(),
+            text: geminiReply.trim(),
+            isUser: false,
+            timestamp: DateTime.now(),
+            statusCard: statusCard,
+            suggestionChips: [
+              JagoStrings.get('checkStatus', lang),
+              JagoStrings.get('documentsRequired', lang),
+              JagoStrings.get('dbtStatus', lang),
+              JagoStrings.get('checkEligibility', lang),
+            ],
+          );
         }
-        response = geminiMsg ?? _generateDefaultMoTAResponse(query, lang: lang);
+      } catch (e) {
+        debugPrint('Gemini AI error: $e. Falling back to rule-based engine.');
+      }
+    }
+
+    // 2. Offline / Fallback Rule-Based Engine
+    if (response == null) {
+      if (_matchesPattern(cleanQuery, [
+        'status',
+        'track',
+        'application status',
+        'post-matric',
+        'scholarship status',
+        'where is my',
+        'verification',
+        'स्थिति',
+        'अर्ज',
+        'पडताळणी',
+        'దరఖాస్తు',
+        'పరిశీలన',
+        'நிலை',
+        'சரிபார்ப்பு',
+      ])) {
+        intent = 'APPLICATION_STATUS';
+        response = await _generateStatusResponse(
+          lang: lang,
+          onReviewIncome: onReviewIncomeAction,
+        );
+      } else if (_matchesPattern(cleanQuery, [
+        'eligibility',
+        'eligible',
+        'can i apply',
+        'criteria',
+        'qualify',
+        'income limit',
+        'scheme',
+        'पात्रता',
+        'पात्र',
+        'అర్హత',
+        'స్కాలర్‌షిప్',
+        'தகுதி',
+        'உதவித்தொகை',
+      ])) {
+        intent = 'ELIGIBILITY_CHECK';
+        response = await _generateEligibilityResponse(lang: lang);
+      } else if (_matchesPattern(cleanQuery, [
+        'document',
+        'documents',
+        'certificate',
+        'what to upload',
+        'required',
+        'papers',
+        'digilocker',
+        'digivault',
+        'दस्तावेज',
+        'कागदपत्रे',
+        'పత్రాలు',
+        'ధృవీకరణ',
+        'ஆவணங்கள்',
+        'சான்றிதழ்',
+      ])) {
+        intent = 'DOCUMENTS_REQUIRED';
+        response = _generateDocumentsResponse(lang: lang);
+      } else if (_matchesPattern(cleanQuery, [
+        'dbt',
+        'payment',
+        'disbursement',
+        'money',
+        'bank',
+        'aadhaar seed',
+        'npci',
+        'pfms',
+        'account',
+        'भुगतान',
+        'पैसे',
+        'पेमेंट',
+        'ఖాతా',
+        'చెల్లింపు',
+        'பணம்',
+        'கணக்கு',
+      ])) {
+        intent = 'DBT_PAYMENT_STATUS';
+        response = await _generateDbtResponse(lang: lang);
+      } else if (_matchesPattern(cleanQuery, [
+        'income certificate',
+        'renew income',
+        'fy 24-25',
+        'tahsildar',
+        'update income',
+        'आय प्रमाण',
+        'उत्पन्न',
+        'ఆదాయ',
+        'வருமானம்',
+      ])) {
+        intent = 'DEFICIENCY_RESOLUTION';
+        response = _generateIncomeRenewalResponse(lang: lang);
       } else {
         intent = 'GENERAL_MOTA_QUERY';
         response = _generateDefaultMoTAResponse(query, lang: lang);
       }
     }
 
+    final finalResponse = response;
+
     // Persist conversation to Supabase jago_chat_history in the background
     _repository.logChatMessage(
       query: query,
-      response: response.text,
+      response: finalResponse.text,
       intent: intent,
       languageCode: lang,
     );
 
-    return response;
+    return finalResponse;
   }
 
   bool _matchesPattern(String text, List<String> keywords) {

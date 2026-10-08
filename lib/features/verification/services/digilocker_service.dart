@@ -69,6 +69,7 @@ class DigiLockerService {
   }) async {
     try {
       final client = HttpClient();
+      client.connectionTimeout = const Duration(seconds: 2);
       final request = await client.postUrl(
         Uri.parse('${ApiSetuConfig.sandboxBaseUrl}/oauth2/1/token'),
       );
