@@ -17,7 +17,7 @@ class EligibilityRadarScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.radar, size: 80, color: Color(0xFF7A3E48)),
+            const Icon(Icons.radar, size: 80, color: Color(0xFF4B2127)),
             const SizedBox(height: 24),
             const Text(
               'Eligibility Radar',
@@ -40,7 +40,7 @@ class EligibilityRadarScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 32),
-            const CircularProgressIndicator(color: Color(0xFF7A3E48)),
+            const CircularProgressIndicator(color: Color(0xFF4B2127)),
           ],
         ),
       ),

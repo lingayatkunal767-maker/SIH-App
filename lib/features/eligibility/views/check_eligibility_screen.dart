@@ -1,9 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/eligibility/views/checking_eligibility_screen.dart';
+import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/models/student.dart';
 
-class CheckEligibilityScreen extends StatelessWidget {
+class CheckEligibilityScreen extends StatefulWidget {
   const CheckEligibilityScreen({super.key});
+
+  @override
+  State<CheckEligibilityScreen> createState() => _CheckEligibilityScreenState();
+}
+
+class _CheckEligibilityScreenState extends State<CheckEligibilityScreen> {
+  StudentModel? _student;
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadStudentData();
+  }
+
+  Future<void> _loadStudentData() async {
+    final student = await SupabaseService.fetchStudent();
+    if (mounted) {
+      setState(() {
+        _student = student;
+        _isLoading = false;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +78,7 @@ class CheckEligibilityScreen extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(6),
                 decoration: const BoxDecoration(
-                  color: Color(0xFFF0E5DE),
+                  color: Color(0xFFFBE9EB),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(Icons.school, color: darkRose, size: 20),
@@ -182,13 +208,33 @@ class CheckEligibilityScreen extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 16),
-                      _buildProfileRow('ST Status', 'Verified', Icons.people_outline, true),
-                      const SizedBox(height: 8),
-                      _buildProfileRow('Education', 'Verified', Icons.school_outlined, true),
-                      const SizedBox(height: 8),
-                      _buildProfileRow('Income', 'Available', Icons.account_balance_wallet_outlined, false),
-                      const SizedBox(height: 8),
-                      _buildProfileRow('Institution', 'Available', Icons.business_outlined, false),
+                      _isLoading
+                          ? const Padding(
+                              padding: EdgeInsets.symmetric(vertical: 32.0),
+                              child: Center(child: CircularProgressIndicator(color: Color(0xFF5D2A33))),
+                            )
+                          : Column(
+                              children: [
+                                _buildProfileRow('Community', _student?.tribeCommunity ?? 'Verified', Icons.people_outline, true),
+                                const SizedBox(height: 8),
+                                _buildProfileRow('Education', _student?.currentClassOrDegree ?? 'Available', Icons.school_outlined, true),
+                                const SizedBox(height: 8),
+                                _buildProfileRow('Income', _student?.annualIncome != null ? '₹${_student!.annualIncome!.toInt()}' : 'Available', Icons.account_balance_wallet_outlined, false),
+                                if (_student?.academicDetails != null && _student!.academicDetails!.isNotEmpty) ...[
+                                  const SizedBox(height: 8),
+                                  _buildProfileRow('SSC (%)', '${_student!.academicDetails!['ssc_percentage']}%', Icons.grading, true),
+                                  const SizedBox(height: 8),
+                                  _buildProfileRow('HSC (%)', '${_student!.academicDetails!['hsc_percentage']}%', Icons.grading, true),
+                                  const SizedBox(height: 8),
+                                  _buildProfileRow('MHT-CET', '${_student!.academicDetails!['mht_cet_percentile']} %ile', Icons.score, true),
+                                  const SizedBox(height: 8),
+                                  _buildProfileRow('JEE Mains', '${_student!.academicDetails!['jee_mains_percentile']} %ile', Icons.score, true),
+                                ] else ...[
+                                  const SizedBox(height: 8),
+                                  _buildProfileRow('Institution', _student?.currentInstituteId ?? 'Verified', Icons.business_outlined, false),
+                                ],
+                              ],
+                            ),
                       const SizedBox(height: 16),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -353,30 +399,35 @@ class CheckEligibilityScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFCEAEB),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  isVerified ? Icons.check_circle_outline : Icons.check, 
-                  size: 12, 
-                  color: darkRose
-                ),
-                const SizedBox(width: 4),
-                Text(
-                  status,
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    color: darkRose,
+          Flexible(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFCEAEB),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    isVerified ? Icons.check_circle_outline : Icons.check, 
+                    size: 12, 
+                    color: darkRose
                   ),
-                ),
-              ],
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      status,
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        color: darkRose,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
