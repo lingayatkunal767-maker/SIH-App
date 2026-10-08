@@ -191,19 +191,19 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                                     style: TextStyle(
                                       fontSize: 16, 
                                       fontWeight: FontWeight.w500,
-                                      color: isOtherSelected ? const Color(0xFF5E2B35) : const Color(0xFF4A4A4A),
+                                      color: isOtherSelected ? const Color(0xFF5E2B35) : const Color(0xFF36151C),
                                     ),
                                   ),
                                   value: isOtherSelected ? currentLocaleCode : null,
                                   dropdownColor: Colors.white,
                                   icon: Icon(
                                     Icons.arrow_drop_down, 
-                                    color: isOtherSelected ? const Color(0xFF5E2B35) : const Color(0xFF4A4A4A),
+                                    color: isOtherSelected ? const Color(0xFF5E2B35) : const Color(0xFF36151C),
                                   ),
                                   style: const TextStyle(
                                     fontSize: 16, 
                                     fontWeight: FontWeight.w500,
-                                    color: Color(0xFF4A4A4A),
+                                    color: Color(0xFF36151C),
                                   ),
                                   selectedItemBuilder: (BuildContext context) {
                                     return _otherLanguages.map<Widget>((lang) {
@@ -212,7 +212,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                                         child: Text(
                                           lang['name']!,
                                           style: TextStyle(
-                                            color: isOtherSelected ? const Color(0xFF5E2B35) : const Color(0xFF4A4A4A), 
+                                            color: isOtherSelected ? const Color(0xFF5E2B35) : const Color(0xFF36151C), 
                                             fontSize: 16, 
                                             fontWeight: FontWeight.bold,
                                           ),
@@ -301,7 +301,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                color: isSelected ? const Color(0xFF5E2B35) : const Color(0xFF4A4A4A),
+                color: isSelected ? const Color(0xFF5E2B35) : const Color(0xFF36151C),
               ),
             ),
             Container(
