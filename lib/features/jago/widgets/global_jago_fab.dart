@@ -15,15 +15,15 @@ class GlobalJagoFab extends StatefulWidget {
 
 class _GlobalJagoFabState extends State<GlobalJagoFab>
     with SingleTickerProviderStateMixin {
-  static const Color _brown = Color(0xFF5D3F2E);
-  static const Color _darkBrown = Color(0xFF3E2723);
+  static const Color _brown = Color(0xFF4B2127);
+  static const Color _darkBrown = Color(0xFF36151C);
 
   late AnimationController _pulseController;
   late Animation<double> _pulseAnimation;
 
-  // Draggable position
-  double _bottom = 90.0;
-  double _right = 16.0;
+  // Draggable position (Top-Left based for smoother Pan Updates)
+  double _x = -1; // -1 means uninitialized
+  double _y = -1;
 
   @override
   void initState() {
@@ -54,6 +54,13 @@ class _GlobalJagoFabState extends State<GlobalJagoFab>
 
   @override
   Widget build(BuildContext context) {
+    // Initialize default position on bottom right
+    if (_x == -1 && _y == -1) {
+      final size = MediaQuery.of(context).size;
+      _x = size.width - 100.0; // 100px from right
+      _y = size.height - 150.0; // 150px from bottom
+    }
+
     return Stack(
       children: [
         if (widget.child != null) widget.child!,
@@ -63,13 +70,16 @@ class _GlobalJagoFabState extends State<GlobalJagoFab>
             if (!visible) return const SizedBox.shrink();
 
             return Positioned(
-              bottom: _bottom,
-              right: _right,
+              left: _x,
+              top: _y,
               child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => _openJago(context),
                 onPanUpdate: (details) {
                   setState(() {
-                    _bottom = (_bottom - details.delta.dy).clamp(70.0, MediaQuery.of(context).size.height - 120.0);
-                    _right = (_right - details.delta.dx).clamp(10.0, MediaQuery.of(context).size.width - 80.0);
+                    final size = MediaQuery.of(context).size;
+                    _x = (_x + details.delta.dx).clamp(10.0, size.width - 90.0);
+                    _y = (_y + details.delta.dy).clamp(50.0, size.height - 90.0);
                   });
                 },
                 child: Material(
@@ -83,50 +93,46 @@ class _GlobalJagoFabState extends State<GlobalJagoFab>
                         child: child,
                       );
                     },
-                    child: InkWell(
-                      onTap: () => _openJago(context),
-                      borderRadius: BorderRadius.circular(30),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [_brown, _darkBrown],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          borderRadius: BorderRadius.circular(30),
-                          boxShadow: [
-                            BoxShadow(
-                              color: _brown.withValues(alpha: 0.35),
-                              blurRadius: 12,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.3),
-                            width: 1.5,
-                          ),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [_brown, _darkBrown],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
                         ),
-                        child: const Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.smart_toy_outlined,
+                        borderRadius: BorderRadius.circular(30),
+                        boxShadow: [
+                          BoxShadow(
+                            color: _brown.withValues(alpha: 0.35),
+                            blurRadius: 12,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.3),
+                          width: 1.5,
+                        ),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.smart_toy_outlined,
+                            color: Colors.white,
+                            size: 20,
+                          ),
+                          SizedBox(width: 6),
+                          Text(
+                            'JAGO',
+                            style: TextStyle(
                               color: Colors.white,
-                              size: 20,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 0.8,
                             ),
-                            SizedBox(width: 6),
-                            Text(
-                              'JAGO',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 0.8,
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -150,8 +156,8 @@ class JagoHomeFab extends StatefulWidget {
 
 class _JagoHomeFabState extends State<JagoHomeFab>
     with SingleTickerProviderStateMixin {
-  static const Color _brown = Color(0xFF5D3F2E);
-  static const Color _darkBrown = Color(0xFF3E2723);
+  static const Color _brown = Color(0xFF4B2127);
+  static const Color _darkBrown = Color(0xFF36151C);
 
   late AnimationController _pulseController;
   late Animation<double> _pulseAnimation;

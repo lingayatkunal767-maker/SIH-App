@@ -94,7 +94,7 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final themeBg = const Color(0xFFFFF5F6);
-    final primaryRed = const Color(0xFF7A3E48);
+    final primaryRed = const Color(0xFF4B2127);
     final textDark = const Color(0xFF36151C);
     final textMid = const Color(0xFF4B2127);
     final softPink = const Color(0xFFFBE9EB);
@@ -365,9 +365,12 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
                             child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                           ),
                           SizedBox(width: 12),
-                          Text(
-                            'Submitting to MoTA Portal...',
-                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                          Flexible(
+                            child: Text(
+                              'Submitting to MoTA Portal...',
+                              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                         ],
                       )
@@ -389,12 +392,15 @@ class _ApplicationReviewScreenState extends State<ApplicationReviewScreen> {
               children: [
                 Icon(Icons.lock_outline, size: 14, color: textDark),
                 const SizedBox(width: 6),
-                Text(
-                  l10n?.dbtEnabledUnderPfms ?? 'Direct Benefit Transfer (DBT) enabled under PFMS',
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
-                    color: textDark,
+                Flexible(
+                  child: Text(
+                    l10n?.dbtEnabledUnderPfms ?? 'Direct Benefit Transfer (DBT) enabled under PFMS',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                      color: textDark,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
                 ),
               ],

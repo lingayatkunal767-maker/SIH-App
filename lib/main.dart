@@ -6,6 +6,7 @@ import 'package:sih_app/l10n/app_localizations.dart';
 import 'core/providers/locale_provider.dart';
 import 'core/services/supabase_service.dart';
 import 'core/services/push_notification_service.dart';
+import 'core/services/realtime_service.dart';
 import 'features/auth/views/splash_screen.dart';
 
 final _navigatorKey = GlobalKey<NavigatorState>();
@@ -21,6 +22,7 @@ void main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => LocaleProvider()),
+        ChangeNotifierProvider(create: (_) => RealtimeService()),
       ],
       child: const MyApp(),
     ),
@@ -42,7 +44,10 @@ class MyApp extends StatelessWidget {
       title: 'Unified Scholarship',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF5D2A33)),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF4B2127),
+          primary: const Color(0xFF4B2127),
+        ),
         useMaterial3: true,
         fontFamily: 'Roboto',
       ),

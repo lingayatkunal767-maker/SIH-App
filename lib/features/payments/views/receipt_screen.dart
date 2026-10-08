@@ -23,15 +23,15 @@ class ReceiptScreen extends StatelessWidget {
     this.paymentDate,
   });
 
-  static const Color _brown = Color(0xFF5D3F2E);
-  static const Color _bgColor = Color(0xFFFBF8F4);
+  static const Color _brown = Color(0xFF4B2127);
+  static const Color _bgColor = Color(0xFFFFF5F6);
   static const Color _cardBg = Colors.white;
-  static const Color _borderColor = Color(0xFFEDE0D6);
-  static const Color _textDark = Color(0xFF1E1E1E);
+  static const Color _borderColor = Color(0xFFE5D5D8);
+  static const Color _textDark = Color(0xFF36151C);
   static const Color _textMid = Color(0xFF757575);
   static const Color _green = Color(0xFF10B981);
   static const Color _lightGreen = Color(0xFFD1FAE5);
-  static const Color _lightBrownBg = Color(0xFFEBE0D6);
+  static const Color _lightBrownBg = Color(0xFFE5D5D8);
 
   @override
   Widget build(BuildContext context) {

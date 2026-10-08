@@ -5,9 +5,9 @@ class JagoSuggestionChip extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
 
-  static const Color _brown = Color(0xFF5D3F2E);
+  static const Color _brown = Color(0xFF4B2127);
   static const Color _cardBg = Colors.white;
-  static const Color _textDark = Color(0xFF1E1E1E);
+  static const Color _textDark = Color(0xFF36151C);
 
   const JagoSuggestionChip({
     super.key,
@@ -26,7 +26,7 @@ class JagoSuggestionChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: _cardBg,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: const Color(0xFFEDE0D6)),
+          border: Border.all(color: const Color(0xFFE5D5D8)),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.015),

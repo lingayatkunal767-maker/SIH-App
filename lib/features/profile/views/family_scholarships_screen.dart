@@ -7,7 +7,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFDFBF7);
+    final themeBg = const Color(0xFFFFF5F6);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -95,7 +95,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
                   fontSize: 10,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.2,
-                  color: Color(0xFF5D3F2E),
+                  color: Color(0xFF4B2127),
                 ),
               ),
               const SizedBox(height: 4),
@@ -104,7 +104,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1E1E1E),
+                  color: Color(0xFF36151C),
                 ),
               ),
             ],
@@ -113,19 +113,19 @@ class FamilyScholarshipsScreen extends StatelessWidget {
         Row(
           children: [
             IconButton(
-              icon: const Icon(Icons.notifications_none, color: Color(0xFF1E1E1E)),
+              icon: const Icon(Icons.notifications_none, color: Color(0xFF36151C)),
               onPressed: () {},
             ),
             Container(
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: const Color(0xFFD6E2EB),
+                color: const Color(0xFFE5D5D8),
                 shape: BoxShape.circle,
                 border: Border.all(color: Colors.white, width: 2),
               ),
               child: const Center(
-                child: Text('R', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF5D3F2E))),
+                child: Text('R', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF4B2127))),
               ),
             ),
           ],
@@ -143,7 +143,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
             onTap: () => Navigator.pop(context),
             child: Row(
               children: [
-                const Icon(Icons.arrow_back, size: 18, color: Color(0xFF5D3F2E)),
+                const Icon(Icons.arrow_back, size: 18, color: Color(0xFF4B2127)),
                 const SizedBox(width: 4),
                 Expanded(
                   child: Text(
@@ -151,7 +151,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF5D3F2E),
+                      color: Color(0xFF4B2127),
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -174,7 +174,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
               fontSize: 11,
               fontWeight: FontWeight.bold,
               letterSpacing: 0.5,
-              color: Color(0xFF5D3F2E),
+              color: Color(0xFF4B2127),
             ),
           ),
         ),
@@ -209,7 +209,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.people, size: 16, color: Color(0xFF5D3F2E)),
+                const Icon(Icons.people, size: 16, color: Color(0xFF4B2127)),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -218,7 +218,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.5,
-                      color: Color(0xFF5D3F2E),
+                      color: Color(0xFF4B2127),
                     ),
                   ),
                 ),
@@ -227,7 +227,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF5D3F2E),
+                    color: Color(0xFF4B2127),
                   ),
                 ),
               ],
@@ -264,7 +264,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
                             fontFamily: 'serif',
-                            color: Color(0xFF5D3F2E),
+                            color: Color(0xFF4B2127),
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -286,7 +286,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      border: Border.all(color: const Color(0xFFF5EBE4)),
+                      border: Border.all(color: const Color(0xFFFBE9EB)),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Column(
@@ -323,7 +323,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
                             fontFamily: 'serif',
-                            color: Color(0xFF1E1E1E),
+                            color: Color(0xFF36151C),
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -362,7 +362,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1E1E1E),
+                  color: Color(0xFF36151C),
                 ),
               ),
               const SizedBox(height: 4),
@@ -390,7 +390,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
               fontSize: 10,
               fontWeight: FontWeight.bold,
               letterSpacing: 0.8,
-              color: Color(0xFF5D3F2E),
+              color: Color(0xFF4B2127),
             ),
           ),
         ),
@@ -444,7 +444,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF1E1E1E),
+                                color: Color(0xFF36151C),
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -463,7 +463,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
                                 fontSize: 10,
                                 fontWeight: FontWeight.bold,
                                 letterSpacing: 0.5,
-                                color: Color(0xFF5D3F2E),
+                                color: Color(0xFF4B2127),
                               ),
                             ),
                           ),
@@ -501,7 +501,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF5D3F2E),
+                    color: Color(0xFF4B2127),
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -518,7 +518,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: const BoxDecoration(
-              color: Color(0xFFFDFBF7),
+              color: Color(0xFFFFF5F6),
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(12),
                 bottomRight: Radius.circular(12),
@@ -533,7 +533,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.5,
-                    color: Color(0xFF5D3F2E),
+                    color: Color(0xFF4B2127),
                   ),
                 ),
                 Flexible(
@@ -551,7 +551,7 @@ class FamilyScholarshipsScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
-                            color: isOrangeBottomValue ? const Color(0xFFD84315) : const Color(0xFF5D3F2E),
+                            color: isOrangeBottomValue ? const Color(0xFFD84315) : const Color(0xFF4B2127),
                           ),
                           textAlign: TextAlign.right,
                         ),
@@ -577,14 +577,14 @@ class FamilyScholarshipsScreen extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.verified_user_outlined, size: 20, color: Color(0xFF5D3F2E)),
+          const Icon(Icons.verified_user_outlined, size: 20, color: Color(0xFF4B2127)),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
               l10n?.dataSyncedWithNationalPortal ?? 'Data synced with National Tribal Scholarship Portal and State Civil Supplies Database.',
               style: const TextStyle(
                 fontSize: 12,
-                color: Color(0xFF5D3F2E),
+                color: Color(0xFF4B2127),
                 height: 1.4,
               ),
             ),

@@ -58,7 +58,7 @@ class ApplicationSubmittedScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(4),
                         decoration: const BoxDecoration(
-                          color: Color(0xFFF0E5DE),
+                          color: Color(0xFFFBE9EB),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(Icons.school, color: roseCopper, size: 20),
@@ -401,7 +401,7 @@ class ApplicationSubmittedScreen extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFF0E5DE))),
+        border: Border(top: BorderSide(color: Color(0xFFFBE9EB))),
       ),
       child: BottomNavigationBar(
         currentIndex: 1, // Applications tab

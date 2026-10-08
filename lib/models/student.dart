@@ -20,6 +20,7 @@ class StudentModel {
   final String? district;
   final String? address;
   final double? annualIncome;
+  final Map<String, dynamic>? academicDetails;
   final DateTime? createdAt;
 
   const StudentModel({
@@ -41,6 +42,7 @@ class StudentModel {
     this.district,
     this.address,
     this.annualIncome,
+    this.academicDetails,
     this.createdAt,
   });
 
@@ -66,6 +68,7 @@ class StudentModel {
       district: json['district'] as String?,
       address: json['address'] as String?,
       annualIncome: (json['annual_income'] as num?)?.toDouble(),
+      academicDetails: json['academic_details'] as Map<String, dynamic>?,
       createdAt: json['created_at'] != null
           ? DateTime.tryParse(json['created_at'] as String)
           : null,

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 import 'package:sih_app/features/home/views/home_screen.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/core/services/realtime_service.dart';
 
 class OtpScreen extends StatefulWidget {
   final String mobileNumber;
@@ -73,7 +75,7 @@ class _OtpScreenState extends State<OtpScreen> {
         color: hasValue || isFocused ? const Color(0xFFFBE9EB) : Colors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: isFocused ? const Color(0xFF7A3E48) : Colors.grey.shade200,
+          color: isFocused ? const Color(0xFF4B2127) : Colors.grey.shade200,
           width: isFocused ? 1.5 : 1,
         ),
       ),
@@ -147,7 +149,7 @@ class _OtpScreenState extends State<OtpScreen> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF7A3E48),
+                      color: const Color(0xFF4B2127),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(Icons.person_outline, color: Colors.white, size: 20),
@@ -207,7 +209,7 @@ class _OtpScreenState extends State<OtpScreen> {
                             ),
                             child: Row(
                               children: [
-                                const Icon(Icons.lock, size: 12, color: Color(0xFF7A3E48)),
+                                const Icon(Icons.lock, size: 12, color: Color(0xFF4B2127)),
                                 const SizedBox(width: 6),
                                 Row(
                                   children: List.generate(
@@ -216,7 +218,7 @@ class _OtpScreenState extends State<OtpScreen> {
                                       margin: const EdgeInsets.symmetric(horizontal: 2),
                                       width: 4,
                                       height: 4,
-                                      decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFF7A3E48)),
+                                      decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFF4B2127)),
                                     ),
                                   ),
                                 ),
@@ -231,7 +233,7 @@ class _OtpScreenState extends State<OtpScreen> {
                           child: Stack(
                             alignment: Alignment.center,
                             children: [
-                              const Icon(Icons.shield, size: 48, color: Color(0xFF7A3E48)),
+                              const Icon(Icons.shield, size: 48, color: Color(0xFF4B2127)),
                               const Icon(Icons.check, size: 24, color: Colors.white),
                             ],
                           ),
@@ -280,7 +282,7 @@ class _OtpScreenState extends State<OtpScreen> {
                               color: Color(0xFFFBE9EB),
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(Icons.edit, size: 12, color: Color(0xFF7A3E48)),
+                            child: const Icon(Icons.edit, size: 12, color: Color(0xFF4B2127)),
                           ),
                         ),
                       ],
@@ -304,15 +306,15 @@ class _OtpScreenState extends State<OtpScreen> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.circle, size: 6, color: Color(0xFF7A3E48)),
+                          const Icon(Icons.circle, size: 6, color: Color(0xFF4B2127)),
                           const SizedBox(width: 6),
-                          const Icon(Icons.graphic_eq, size: 14, color: Color(0xFF7A3E48)),
+                          const Icon(Icons.graphic_eq, size: 14, color: Color(0xFF4B2127)),
                           const SizedBox(width: 6),
                           Text(
                             l10n?.autoDetectingSms ?? 'Auto-detecting SMS verification...',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF7A3E48),
+                              color: Color(0xFF4B2127),
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -327,8 +329,12 @@ class _OtpScreenState extends State<OtpScreen> {
                       height: 52,
                       child: ElevatedButton(
                         onPressed: () async {
-                          await SupabaseService.loginWithMobile(widget.mobileNumber);
+                          final student = await SupabaseService.loginWithMobile(widget.mobileNumber);
                           if (context.mounted) {
+                            // Start realtime subscriptions for this student
+                            if (student != null) {
+                              context.read<RealtimeService>().subscribe(student.id);
+                            }
                             Navigator.pushAndRemoveUntil(
                               context,
                               MaterialPageRoute(builder: (context) => const HomeScreen()),
@@ -337,7 +343,7 @@ class _OtpScreenState extends State<OtpScreen> {
                           }
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF7A3E48),
+                          backgroundColor: const Color(0xFF4B2127),
                           foregroundColor: Colors.white,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
@@ -365,7 +371,7 @@ class _OtpScreenState extends State<OtpScreen> {
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.hourglass_empty, size: 14, color: Color(0xFF7A3E48)),
+                          Icon(Icons.hourglass_empty, size: 14, color: Color(0xFF4B2127)),
                           SizedBox(width: 8),
                           Text(
                             'Resend in ',
@@ -379,7 +385,7 @@ class _OtpScreenState extends State<OtpScreen> {
                             '00:00',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF7A3E48),
+                              color: Color(0xFF4B2127),
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -397,7 +403,7 @@ class _OtpScreenState extends State<OtpScreen> {
                           const TextSpan(
                             text: "Resend code",
                             style: TextStyle(
-                              color: Color(0xFF7A3E48),
+                              color: Color(0xFF4B2127),
                               fontWeight: FontWeight.bold,
                               decoration: TextDecoration.underline,
                             ),
@@ -413,14 +419,14 @@ class _OtpScreenState extends State<OtpScreen> {
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.phone_android, size: 16, color: Color(0xFF7A3E48)),
+                          Icon(Icons.phone_android, size: 16, color: Color(0xFF4B2127)),
                           SizedBox(width: 8),
                           Text(
                             'Use a different mobile number',
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF7A3E48),
+                              color: Color(0xFF4B2127),
                             ),
                           ),
                         ],
@@ -438,14 +444,14 @@ class _OtpScreenState extends State<OtpScreen> {
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.verified_user_outlined, size: 14, color: Color(0xFF7A3E48)),
+                          Icon(Icons.verified_user_outlined, size: 14, color: Color(0xFF4B2127)),
                           SizedBox(width: 6),
                           Text(
                             'Protected by NSP Security · 256-bit SSL',
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF7A3E48),
+                              color: Color(0xFF4B2127),
                             ),
                           ),
                         ],

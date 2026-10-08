@@ -104,7 +104,7 @@ class _EligibilityScreenState extends State<EligibilityScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF7A3E48),
+                          color: const Color(0xFF4B2127),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Row(
@@ -117,7 +117,7 @@ class _EligibilityScreenState extends State<EligibilityScreen> {
                               ),
                               child: const Icon(
                                 Icons.check,
-                                color: Color(0xFF7A3E48),
+                                color: Color(0xFF4B2127),
                                 size: 16,
                               ),
                             ),
@@ -180,7 +180,7 @@ class _EligibilityScreenState extends State<EligibilityScreen> {
                               padding: EdgeInsets.only(top: 2.0),
                               child: Icon(
                                 Icons.verified_user,
-                                color: Color(0xFF7A3E48),
+                                color: Color(0xFF4B2127),
                                 size: 16,
                               ),
                             ),
@@ -224,7 +224,7 @@ class _EligibilityScreenState extends State<EligibilityScreen> {
                         );
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF7A3E48),
+                        backgroundColor: const Color(0xFF4B2127),
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(

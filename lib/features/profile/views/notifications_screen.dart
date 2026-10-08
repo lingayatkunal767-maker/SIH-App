@@ -127,7 +127,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    const themeBg = Color(0xFFFDFBF7);
+    const themeBg = Color(0xFFFFF5F6);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -138,7 +138,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             Expanded(
               child: RefreshIndicator(
                 onRefresh: _loadNotifications,
-                color: const Color(0xFF5D2A33),
+                color: const Color(0xFF4B2127),
                 child: SingleChildScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
@@ -151,7 +151,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.8,
-                          color: Color(0xFF5D3F2E),
+                          color: Color(0xFF4B2127),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -160,7 +160,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         style: const TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF1E1E1E),
+                          color: Color(0xFF36151C),
                           fontFamily: 'serif',
                         ),
                       ),
@@ -170,7 +170,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                             'Important alerts and status updates for your scholarship applications.',
                         style: const TextStyle(
                           fontSize: 14,
-                          color: Color(0xFF4A4A4A),
+                          color: Color(0xFF36151C),
                           height: 1.4,
                         ),
                       ),
@@ -179,7 +179,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         const Center(
                           child: Padding(
                             padding: EdgeInsets.symmetric(vertical: 40),
-                            child: CircularProgressIndicator(color: Color(0xFF5D2A33)),
+                            child: CircularProgressIndicator(color: Color(0xFF4B2127)),
                           ),
                         )
                       else
@@ -207,7 +207,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           Row(
             children: [
               IconButton(
-                icon: const Icon(Icons.arrow_back, color: Color(0xFF5D3F2E)),
+                icon: const Icon(Icons.arrow_back, color: Color(0xFF4B2127)),
                 onPressed: () => Navigator.pop(context),
               ),
               const SizedBox(width: 8),
@@ -220,7 +220,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.5,
-                      color: Color(0xFF5D3F2E),
+                      color: Color(0xFF4B2127),
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -229,14 +229,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1E1E1E),
+                      color: Color(0xFF36151C),
                     ),
                   ),
                 ],
               ),
             ],
           ),
-          Row(
+Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               IconButton(
@@ -247,9 +247,22 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 },
               ),
               IconButton(
-                icon: const Icon(Icons.refresh, color: Color(0xFF5D3F2E)),
+                icon: const Icon(Icons.refresh, color: Color(0xFF4B2127)),
                 tooltip: 'Refresh Notifications',
                 onPressed: _loadNotifications,
+              ),
+              const SizedBox(width: 4),
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE5D5D8),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.white, width: 2),
+                ),
+                child: const Center(
+                  child: Text('R', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF4B2127))),
+                ),
               ),
             ],
           ),
@@ -299,10 +312,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     );
   }
 
-  Widget _buildNotificationRow(AppNotificationModel notif, bool isLast) {
+Widget _buildNotificationRow(AppNotificationModel notif, bool isLast) {
     IconData icon = Icons.info_outline;
-    Color iconColor = const Color(0xFF4E342E);
-    Color bgColor = const Color(0xFFF6EAE1);
+    Color iconColor = const Color(0xFF4B2127);
+    Color bgColor = const Color(0xFFFBE9EB);
 
     switch (notif.type.toLowerCase()) {
       case 'payment':
@@ -328,8 +341,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         break;
       default:
         icon = Icons.notifications_none;
-        iconColor = const Color(0xFF4E342E);
-        bgColor = const Color(0xFFF6EAE1);
+        iconColor = const Color(0xFF4B2127);
+        bgColor = const Color(0xFFFBE9EB);
     }
 
     final timeStr = _formatRelativeTime(notif.createdAt);
@@ -370,7 +383,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       width: 10,
                       height: 10,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFC62828),
+                        color: const Color(0xFF4B2127),
                         shape: BoxShape.circle,
                         border: Border.all(color: Colors.white, width: 2),
                       ),
@@ -392,7 +405,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: notif.isRead ? FontWeight.w600 : FontWeight.bold,
-                            color: const Color(0xFF1E1E1E),
+                            color: const Color(0xFF36151C),
                           ),
                         ),
                       ),
@@ -412,7 +425,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     notif.message,
                     style: const TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF4A4A4A),
+                      color: Color(0xFF36151C),
                       height: 1.35,
                     ),
                   ),
@@ -513,7 +526,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       children: [
         const Padding(
           padding: EdgeInsets.only(top: 2),
-          child: Icon(Icons.verified_user, size: 16, color: Color(0xFF5D3F2E)),
+          child: Icon(Icons.verified_user, size: 16, color: Color(0xFF4B2127)),
         ),
         const SizedBox(width: 12),
         Expanded(

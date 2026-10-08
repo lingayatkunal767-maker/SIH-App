@@ -166,7 +166,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           children: [
                             Text(
                               l10n?.mobileNumber ?? 'MOBILE NUMBER',
-                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF4A4A4A)),
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF36151C)),
                             ),
                             Row(
                               children: [
@@ -273,7 +273,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               );
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF7A3E48),
+                              backgroundColor: const Color(0xFF4B2127),
                               foregroundColor: Colors.white,
                               elevation: 0,
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -287,16 +287,16 @@ class _LoginScreenState extends State<LoginScreen> {
                         Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFDF7F2),
+                            color: const Color(0xFFFFF5F6),
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: const Color(0xFFE8D5CE)),
+                            border: Border.all(color: const Color(0xFFE5D5D8)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Row(
                                 children: [
-                                  Icon(Icons.switch_account_outlined, size: 14, color: Color(0xFF7A3E48)),
+                                  Icon(Icons.switch_account_outlined, size: 14, color: Color(0xFF4B2127)),
                                   SizedBox(width: 6),
                                   Text(
                                     'SELECT DEMO STUDENT',
@@ -304,7 +304,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       fontSize: 10,
                                       fontWeight: FontWeight.w800,
                                       letterSpacing: 0.8,
-                                      color: Color(0xFF7A3E48),
+                                      color: Color(0xFF4B2127),
                                     ),
                                   ),
                                 ],
@@ -323,12 +323,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
                                         decoration: BoxDecoration(
                                           color: _mobileController.text == '9876543210'
-                                              ? const Color(0xFF7A3E48)
+                                              ? const Color(0xFF4B2127)
                                               : Colors.white,
                                           borderRadius: BorderRadius.circular(8),
                                           border: Border.all(
                                             color: _mobileController.text == '9876543210'
-                                                ? const Color(0xFF7A3E48)
+                                                ? const Color(0xFF4B2127)
                                                 : Colors.grey.shade300,
                                           ),
                                         ),
@@ -371,12 +371,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
                                         decoration: BoxDecoration(
                                           color: _mobileController.text == '9876543211'
-                                              ? const Color(0xFF7A3E48)
+                                              ? const Color(0xFF4B2127)
                                               : Colors.white,
                                           borderRadius: BorderRadius.circular(8),
                                           border: Border.all(
                                             color: _mobileController.text == '9876543211'
-                                                ? const Color(0xFF7A3E48)
+                                                ? const Color(0xFF4B2127)
                                                 : Colors.grey.shade300,
                                           ),
                                         ),
@@ -447,7 +447,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFFFBE9EB),
-                        foregroundColor: const Color(0xFF7A3E48),
+                        foregroundColor: const Color(0xFF4B2127),
                         elevation: 0,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),
@@ -468,11 +468,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.help_outline, size: 14, color: Color(0xFF7A3E48)),
+                      const Icon(Icons.help_outline, size: 14, color: Color(0xFF4B2127)),
                       const SizedBox(width: 6),
                       Text(
                         l10n?.forgotMobileNumber ?? 'Forgot or changed your mobile number?',
-                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF7A3E48)),
+                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF4B2127)),
                       ),
                     ],
                   ),
@@ -489,11 +489,11 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.lock_outline, size: 12, color: Color(0xFF7A3E48)),
+                        const Icon(Icons.lock_outline, size: 12, color: Color(0xFF4B2127)),
                         const SizedBox(width: 6),
                         Text(
                           l10n?.protectedNspDigiLocker ?? 'Protected by NSP & DigiLocker Security',
-                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF7A3E48)),
+                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF4B2127)),
                         ),
                       ],
                     ),

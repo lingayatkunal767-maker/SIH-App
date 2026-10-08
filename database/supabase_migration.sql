@@ -77,6 +77,7 @@ CREATE TABLE IF NOT EXISTS students (
     dob DATE,
     gender VARCHAR(20) DEFAULT 'Male',
     annual_income NUMERIC(10, 2),
+    academic_details JSONB DEFAULT '{}'::jsonb,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 ALTER TABLE students
@@ -86,8 +87,8 @@ ALTER TABLE students
   ADD COLUMN IF NOT EXISTS district VARCHAR(100),
   ADD COLUMN IF NOT EXISTS address TEXT,
   ADD COLUMN IF NOT EXISTS pincode VARCHAR(10),
-  ADD COLUMN IF NOT EXISTS annual_income NUMERIC(10, 2),
-  ADD COLUMN IF NOT EXISTS fcm_token TEXT;
+  ADD COLUMN IF NOT EXISTS fcm_token TEXT,
+  ADD COLUMN IF NOT EXISTS academic_details JSONB DEFAULT '{}'::jsonb;
 
 -- Applications
 CREATE TABLE IF NOT EXISTS applications (
@@ -349,17 +350,19 @@ INSERT INTO institutes (id, name, aishe_code, is_top_class_eligible, district, s
 ('44444444-4444-4444-4444-444444444444', 'Government Tribal Higher Secondary School', 'S-0941', FALSE, 'Nandurbar', 'Maharashtra', 'Shri A. V. Padvi', '+91 98231-10022')
 ON CONFLICT (id) DO NOTHING;
 
--- Students (Supporting both Rahul Gavit and Ananya Birsa Munda profiles)
-INSERT INTO students (id, apaar_id, full_name, aadhaar_masked, tribe_community, is_pvtg, domicile_state, district, address, pincode, current_class_or_degree, current_institute_id, phone, email, dob, gender, annual_income) VALUES
-('dddddddd-dddd-dddd-dddd-dddddddddddd', 'AP-9921-2024', 'Rahul Gavit', '•••• •••• 9921', 'Bhil/Gavit', FALSE, 'Maharashtra', 'Nandurbar', 'Near Eklavya Ashram, Dhadgaon, Nandurbar', '425414', 'Class 12 (Higher Secondary)', '44444444-4444-4444-4444-444444444444', '+91 98765-43210', 'rahul.gavit@tribal.gov.in', '2005-08-14', 'Male', 150000),
-('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'AP-8849-2024', 'Ananya Birsa Munda', '•••• •••• 8849', 'Munda Tribe', FALSE, 'Jharkhand', 'Ranchi', 'Village Hesag, Hatia, Ranchi', '834003', 'B.Tech Civil (Sem 3)', '11111111-1111-1111-1111-111111111111', '+91 98765-43211', 'ananya.munda@nitjsr.ac.in', '2004-06-15', 'Female', 180000),
-('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'AP-3482-2024', 'Sunil Mankur Gond', '•••• •••• 3482', 'Gond Tribe', FALSE, 'Madhya Pradesh', 'Mandla', 'Ward 4, Bichhiya, Mandla', '481661', 'B.Tech CSE (Year 1)', '22222222-2222-2222-2222-222222222222', '+91 87654-32109', 'sunil.gond@iiti.ac.in', '2005-08-20', 'Male', 220000),
-('cccccccc-cccc-cccc-cccc-cccccccccccc', 'AP-5189-2024', 'Meena Oraon', '•••• •••• 5189', 'Oraon Tribe', FALSE, 'Odisha', 'Sundargarh', 'Rajgangpur Road, Sundargarh', '770017', 'Ph.D Anthropology', '33333333-3333-3333-3333-333333333333', '+91 76543-21098', 'meena.oraon@utkal.ac.in', '2000-03-11', 'Female', 140000)
+-- Students (Supporting Kunal Lingayat and Ananya Birsa Munda profiles)
+INSERT INTO students (id, apaar_id, full_name, aadhaar_masked, tribe_community, is_pvtg, domicile_state, district, address, pincode, current_class_or_degree, current_institute_id, phone, email, dob, gender, annual_income, academic_details) VALUES
+('dddddddd-dddd-dddd-dddd-dddddddddddd', 'AP-9921-2024', 'Kunal Lingayat', '•••• •••• 9921', 'Lingayat', FALSE, 'Maharashtra', 'Nashik', '123 Main Street, Nashik', '422001', 'B.Tech CSE (1st Year)', '44444444-4444-4444-4444-444444444444', '+91 98765-43210', 'kunal.lingayat@example.com', '2005-08-14', 'Male', 150000, 
+'{"ssc_board": "Maharashtra State Board", "ssc_percentage": 92.4, "hsc_board": "Maharashtra State Board", "hsc_percentage": 88.5, "school_name": "Jawahar Navodaya Vidyalaya, Nashik", "college_name": "Government College of Engineering, Pune", "mht_cet_percentile": 96.5, "jee_mains_percentile": 94.2}'::jsonb),
+('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'AP-8849-2024', 'Ananya Birsa Munda', '•••• •••• 8849', 'Munda Tribe', FALSE, 'Jharkhand', 'Ranchi', 'Village Hesag, Hatia, Ranchi', '834003', 'B.Tech Civil (Sem 3)', '11111111-1111-1111-1111-111111111111', '+91 98765-43211', 'ananya.munda@nitjsr.ac.in', '2004-06-15', 'Female', 180000, '{}'::jsonb),
+('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'AP-3482-2024', 'Sunil Mankur Gond', '•••• •••• 3482', 'Gond Tribe', FALSE, 'Madhya Pradesh', 'Mandla', 'Ward 4, Bichhiya, Mandla', '481661', 'B.Tech CSE (Year 1)', '22222222-2222-2222-2222-222222222222', '+91 87654-32109', 'sunil.gond@iiti.ac.in', '2005-08-20', 'Male', 220000, '{}'::jsonb),
+('cccccccc-cccc-cccc-cccc-cccccccccccc', 'AP-5189-2024', 'Meena Oraon', '•••• •••• 5189', 'Oraon Tribe', FALSE, 'Odisha', 'Sundargarh', 'Rajgangpur Road, Sundargarh', '770017', 'Ph.D Anthropology', '33333333-3333-3333-3333-333333333333', '+91 76543-21098', 'meena.oraon@utkal.ac.in', '2000-03-11', 'Female', 140000, '{}'::jsonb)
 ON CONFLICT (id) DO UPDATE SET
   full_name = EXCLUDED.full_name,
   phone = EXCLUDED.phone,
   district = EXCLUDED.district,
-  annual_income = EXCLUDED.annual_income;
+  annual_income = EXCLUDED.annual_income,
+  academic_details = EXCLUDED.academic_details;
 
 -- Applications
 INSERT INTO applications (id, student_id, scheme_code, institute_id, status, current_stage, health_score, sanctioned_amount, sanction_order_no, flagged_exception, legacy_source, academic_year, course_name, year_of_study, bank_name, account_number_masked, ifsc_code) VALUES

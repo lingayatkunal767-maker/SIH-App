@@ -66,7 +66,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final themeBg = const Color(0xFFFFF5F6);
-    final primaryBrown = const Color(0xFF7A3E48);
+    final primaryBrown = const Color(0xFF4B2127);
     final lightBeige = const Color(0xFFF3E8DF);
     final greenColor = const Color(0xFF2E8B57);
 
@@ -108,13 +108,13 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
                           color: const Color(0xFFFDECE4), // slightly lighter beige
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(Icons.account_balance, color: Color(0xFF4E342E), size: 20),
+                        child: const Icon(Icons.account_balance, color: Color(0xFF4B2127), size: 20),
                       ),
                       const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF4E342E),
+                          color: const Color(0xFF4B2127),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: const Icon(Icons.person, color: Colors.white, size: 20),
@@ -618,7 +618,7 @@ class _IncomeCertificateUploadScreenState extends State<IncomeCertificateUploadS
         onTap: (index) {},
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF7A3E48),
+        selectedItemColor: const Color(0xFF4B2127),
         unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,

@@ -15,7 +15,7 @@ class DocumentCheckingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final themeBg = const Color(0xFFFFF5F6);
-    final primaryBrown = const Color(0xFF7A3E48);
+    final primaryBrown = const Color(0xFF4B2127);
     final lightBeige = const Color(0xFFFBE9EB); // For the eLocker Sync badge
     final lightPink = const Color(0xFFFDECE4); // For checking pill and icon block
 
@@ -55,7 +55,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                           color: lightPink,
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(Icons.account_balance, color: Color(0xFF4E342E), size: 20),
+                        child: const Icon(Icons.account_balance, color: Color(0xFF4B2127), size: 20),
                       ),
                       const SizedBox(width: 8),
                       Container(
@@ -115,7 +115,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF7A3E48),
+                        color: Color(0xFF4B2127),
                       ),
                     ),
                   ),
@@ -162,7 +162,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: const Center(
-                                      child: Icon(Icons.description, color: Color(0xFF7A3E48), size: 32),
+                                      child: Icon(Icons.description, color: Color(0xFF4B2127), size: 32),
                                     ),
                                   ),
                                   Positioned(
@@ -179,7 +179,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                                         height: 16,
                                         child: CircularProgressIndicator(
                                           strokeWidth: 2,
-                                          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF7A3E48)),
+                                          valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF4B2127)),
                                         ),
                                       ),
                                     ),
@@ -287,7 +287,7 @@ class DocumentCheckingScreen extends StatelessWidget {
                               color: const Color(0xFFFBE9EB),
                               borderRadius: BorderRadius.circular(4),
                             ),
-                            child: const Icon(Icons.account_balance, color: Color(0xFF4E342E), size: 12),
+                            child: const Icon(Icons.account_balance, color: Color(0xFF4B2127), size: 12),
                           ),
                           const SizedBox(width: 8),
                           Expanded(
@@ -362,7 +362,7 @@ class DocumentCheckingScreen extends StatelessWidget {
     bool isPending = false,
     bool isLast = false,
   }) {
-    final primaryBrown = const Color(0xFF7A3E48);
+    final primaryBrown = const Color(0xFF4B2127);
     final lightBeige = const Color(0xFFF3E8DF);
     final lineColor = isCompleted ? primaryBrown : lightBeige;
 
@@ -453,7 +453,7 @@ class DocumentCheckingScreen extends StatelessWidget {
         onTap: (index) {},
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF7A3E48),
+        selectedItemColor: const Color(0xFF4B2127),
         unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,

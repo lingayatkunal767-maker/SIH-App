@@ -44,7 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
   
   Offset? _jagoPosition;
   bool _isDraggingJago = false;
-  bool _hasAppliedForScholarship = true;
+  bool _hasAppliedForScholarship = false;
   StudentModel? _activeStudent;
   ApplicationModel? _activeApplication;
   List<ScholarshipModel> _dynamicSchemes = [];
@@ -83,10 +83,19 @@ class _HomeScreenState extends State<HomeScreen> {
       if (mounted) {
         setState(() {
           _activeStudent = student;
-          if (apps.isNotEmpty) {
-            _activeApplication = apps.first;
+          
+          final activeApp = apps.where((app) => app.academicYear == '2024-25').isEmpty 
+              ? null 
+              : apps.where((app) => app.academicYear == '2024-25').first;
+
+          if (activeApp != null) {
+            _activeApplication = activeApp;
             _hasAppliedForScholarship = true;
+          } else {
+            _activeApplication = null;
+            _hasAppliedForScholarship = false;
           }
+
           if (schemes.isNotEmpty) {
             _dynamicSchemes = schemes;
           }
@@ -133,26 +142,30 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           if (_selectedIndex == 0)
             AnimatedPositioned(
-              duration: _isDraggingJago ? Duration.zero : const Duration(milliseconds: 300),
-              curve: Curves.easeOutBack,
+              duration: _isDraggingJago ? Duration.zero : const Duration(milliseconds: 400),
+              curve: Curves.easeOutCubic,
               left: clampedX,
               top: clampedY,
               child: GestureDetector(
+                onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const JagoScreen()));
+                },
                 onPanStart: (_) => setState(() => _isDraggingJago = true),
                 onPanUpdate: (details) {
                   setState(() {
-                    _jagoPosition = Offset(
-                      clampedX + details.delta.dx,
-                      clampedY + details.delta.dy,
+                    final currentPos = _jagoPosition ?? Offset(rightSnapX, defaultY);
+                    final newX = (currentPos.dx + details.delta.dx).clamp(16.0, rightSnapX);
+                    final newY = (currentPos.dy + details.delta.dy).clamp(
+                      kToolbarHeight + 10,
+                      screenSize.height - kBottomNavigationBarHeight - _kFabHeight - 20,
                     );
+                    _jagoPosition = Offset(newX, newY);
                   });
                 },
                 onPanEnd: (details) {
+                  // Snap to left or right edge based on the final position
                   final targetX = (clampedX < screenSize.width / 2) ? 16.0 : rightSnapX;
-                  final targetY = clampedY.clamp(
-                    kToolbarHeight + 10,
-                    screenSize.height - kBottomNavigationBarHeight - _kFabHeight - 20,
-                  );
+                  final targetY = clampedY;
                   setState(() {
                     _isDraggingJago = false;
                     _jagoPosition = Offset(targetX, targetY);
@@ -167,13 +180,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildJagoFab() {
-    return GestureDetector(
-      onTap: () {
-        Navigator.push(context, MaterialPageRoute(builder: (_) => const JagoScreen()));
-      },
-      child: AnimatedScale(
-        scale: _isDraggingJago ? 1.05 : 1.0,
-        duration: const Duration(milliseconds: 150),
+    return AnimatedScale(
+      scale: _isDraggingJago ? 1.05 : 1.0,
+      duration: const Duration(milliseconds: 150),
+      child: Material(
+        type: MaterialType.transparency,
         child: Container(
           width: _kFabWidth,
           height: _kFabHeight,
@@ -216,8 +227,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   letterSpacing: 0.8,
                 ),
               ),
-              SizedBox(width: 6),
-              Icon(Icons.auto_awesome, color: Color(0xFFFFD54F), size: 16),
             ],
           ),
         ),
@@ -314,8 +323,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 24),
 
                 // Application Health
-                _buildHealthCard(l10n),
-                const SizedBox(height: 24),
+                if (_hasAppliedForScholarship) ...[
+                  _buildHealthCard(l10n),
+                  const SizedBox(height: 24),
+                ],
 
                 // Quick Actions
                 _buildSectionHeader(
@@ -472,16 +483,18 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildTopCards(AppLocalizations? l10n) {
-    return Row(
-      children: [
-        // Left Card: Check Eligibility
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Left Card: Check Eligibility
         Expanded(
           child: GestureDetector(
             onTap: () {
               Navigator.push(context, MaterialPageRoute(builder: (_) => const CheckEligibilityScreen()));
             },
             child: Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: _cardBg,
                 borderRadius: BorderRadius.circular(16),
@@ -491,7 +504,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Icon(Icons.edit_square, color: _primaryRed, size: 20),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   Text(
                     l10n?.checkEligibility ?? 'Check Eligibility',
                     style: const TextStyle(
@@ -509,15 +522,15 @@ class _HomeScreenState extends State<HomeScreen> {
                       height: 1.3,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const Spacer(),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: _primaryRed,
-                      borderRadius: BorderRadius.circular(20),
+                      color: _textDark,
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Text(
-                      'Check',
+                      'Check now',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -535,13 +548,20 @@ class _HomeScreenState extends State<HomeScreen> {
         Expanded(
           child: GestureDetector(
             onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()),
-              );
+              if (_activeApplication != null) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()),
+                );
+              } else {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()),
+                );
+              }
             },
             child: Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: _softPink,
                 borderRadius: BorderRadius.circular(16),
@@ -558,16 +578,18 @@ class _HomeScreenState extends State<HomeScreen> {
                   Color pillBg = _cardBg;
                   Color pillColor = _primaryRed;
                   String pillText = _activeApplication != null ? _activeApplication!.status : 'Not Started';
-                  String amountStr = '₹20,000';
+                  String amountStr = _activeApplication != null && _activeApplication!.sanctionedAmount > 0
+                      ? '₹${_activeApplication!.sanctionedAmount.toInt()}'
+                      : 'Processing';
 
                   if (isDisbursed) {
-                    pillBg = const Color(0xFFE8F5E9);
-                    pillColor = const Color(0xFF2E7D32);
+                    pillBg = _greenBg;
+                    pillColor = _green;
                     pillText = 'Disbursed';
                     amountStr = '₹$amount';
                   } else if (isSanctioned) {
-                    pillBg = const Color(0xFFE8F5E9);
-                    pillColor = const Color(0xFF2E7D32);
+                    pillBg = _greenBg;
+                    pillColor = _green;
                     pillText = 'Sanctioned';
                     amountStr = '₹$amount';
                   } else if (isRejected) {
@@ -575,6 +597,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     pillColor = const Color(0xFFC62828);
                     pillText = 'Rejected';
                     amountStr = '₹0';
+                  } else if (_activeApplication == null) {
+                    pillText = 'NOT STARTED';
+                    amountStr = '₹20,000';
                   }
 
                   return Column(
@@ -584,18 +609,22 @@ class _HomeScreenState extends State<HomeScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Icon(Icons.currency_rupee, color: pillColor, size: 20),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                            decoration: BoxDecoration(
-                              color: pillBg,
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              pillText,
-                              style: TextStyle(
-                                fontSize: 9,
-                                fontWeight: FontWeight.bold,
-                                color: pillColor,
+                          Flexible(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: pillBg,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                pillText.toUpperCase(),
+                                style: TextStyle(
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.bold,
+                                  color: pillColor,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                               ),
                             ),
                           ),
@@ -614,10 +643,12 @@ class _HomeScreenState extends State<HomeScreen> {
                       Text(
                         amountStr,
                         style: const TextStyle(
-                          fontSize: 24,
+                          fontSize: 18,
                           fontWeight: FontWeight.w900,
                           color: _textDark,
                         ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -629,13 +660,20 @@ class _HomeScreenState extends State<HomeScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'View details',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
-                          color: _primaryRed,
+                      const Spacer(),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: _textDark,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          _activeApplication != null ? 'View details' : 'Apply now',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                     ],
@@ -646,6 +684,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
       ],
+    ),
     );
   }
 
@@ -789,15 +828,19 @@ class _HomeScreenState extends State<HomeScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'APPLICATION #$appId',
-                style: const TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 0.5,
-                  color: _textMid,
+              Expanded(
+                child: Text(
+                  'APPLICATION #$appId',
+                  style: const TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.5,
+                    color: _textMid,
+                  ),
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
+              const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
@@ -1013,7 +1056,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
-                color: _primaryRed.withOpacity(0.1),
+                color: _textDark,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
@@ -1021,7 +1064,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
-                  color: _primaryRed,
+                  color: Colors.white,
                 ),
               ),
             ),
@@ -1089,6 +1132,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       children: [
         _buildActionTile(
+          icon: Icons.access_time,
+          title: l10n?.trackStatus ?? 'Track Status',
+          subtitle: l10n?.checkYourApplication ?? 'Check your application',
+          onTap: () {
+            Navigator.push(context, MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()));
+          },
+        ),
+        _buildActionTile(
           icon: Icons.edit_square,
           title: l10n?.checkEligibility ?? 'Check Eligibility',
           subtitle: l10n?.seeMatchingTribalSchemes ?? 'See matching tribal schemes',
@@ -1107,14 +1158,6 @@ class _HomeScreenState extends State<HomeScreen> {
           trailing: const Icon(Icons.graphic_eq, color: _primaryRed, size: 20),
           onTap: () {
             Navigator.push(context, MaterialPageRoute(builder: (_) => const JagoScreen()));
-          },
-        ),
-        _buildActionTile(
-          icon: Icons.access_time,
-          title: l10n?.trackStatus ?? 'Track Status',
-          subtitle: l10n?.checkYourApplication ?? 'Check your application',
-          onTap: () {
-            Navigator.push(context, MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()));
           },
         ),
       ],

@@ -37,7 +37,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFDFBF7);
+    final themeBg = const Color(0xFFFFF5F6);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -80,7 +80,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.2,
-                color: Color(0xFF5D3F2E),
+                color: Color(0xFF4B2127),
               ),
             ),
             const SizedBox(height: 4),
@@ -89,7 +89,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               style: const TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF1E1E1E),
+                color: Color(0xFF36151C),
               ),
             ),
           ],
@@ -97,19 +97,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
         Row(
           children: [
             IconButton(
-              icon: const Icon(Icons.notifications_none, color: Color(0xFF1E1E1E)),
+              icon: const Icon(Icons.notifications_none, color: Color(0xFF36151C)),
               onPressed: () {},
             ),
             Container(
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: const Color(0xFFD6E2EB),
+                color: const Color(0xFFE5D5D8),
                 shape: BoxShape.circle,
                 border: Border.all(color: Colors.white, width: 2),
               ),
               child: Center(
-                child: Text(_student?.initials ?? 'R', style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF5D3F2E))),
+                child: Text(_student?.initials ?? 'R', style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF4B2127))),
               ),
             ),
           ],
@@ -145,11 +145,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 width: 80,
                 height: 80,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFD6E2EB),
+                  color: const Color(0xFFE5D5D8),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Center(
-                  child: Text(initial, style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Color(0xFF5D3F2E))),
+                  child: Text(initial, style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Color(0xFF4B2127))),
                 ),
               ),
               Positioned(
@@ -176,7 +176,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF1E1E1E),
+                    color: Color(0xFF36151C),
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -187,7 +187,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.5,
                     height: 1.2,
-                    color: Color(0xFF5D3F2E),
+                    color: Color(0xFF4B2127),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -201,7 +201,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFF4A4A4A),
+                        color: Color(0xFF36151C),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -230,7 +230,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1E1E1E),
+                  color: Color(0xFF36151C),
                 ),
               ),
               const SizedBox(height: 4),
@@ -365,7 +365,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF1E1E1E),
+                    color: Color(0xFF36151C),
                     height: 1.3,
                   ),
                 ),
@@ -491,7 +491,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 color: const Color(0xFFFDF4ED),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: const Color(0xFF5D3F2E)),
+              child: Icon(icon, color: const Color(0xFF4B2127)),
             ),
             const SizedBox(width: 16),
             Expanded(
@@ -503,7 +503,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF1E1E1E),
+                      color: Color(0xFF36151C),
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -529,7 +529,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.account_balance, size: 14, color: Color(0xFF5D3F2E)),
+          const Icon(Icons.account_balance, size: 14, color: Color(0xFF4B2127)),
           const SizedBox(width: 8),
           Text(
             l10n?.ministryOfTribalAffairs ?? 'MINISTRY OF TRIBAL AFFAIRS • GOVT OF INDIA',
@@ -537,7 +537,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               fontSize: 10,
               fontWeight: FontWeight.w800,
               letterSpacing: 1.0,
-              color: Color(0xFF5D3F2E),
+              color: Color(0xFF4B2127),
             ),
           ),
         ],

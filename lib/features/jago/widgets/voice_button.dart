@@ -19,7 +19,7 @@ class _JagoVoiceButtonState extends State<JagoVoiceButton>
   late AnimationController _animController;
   late Animation<double> _scaleAnimation;
 
-  static const Color _brown = Color(0xFF5D3F2E);
+  static const Color _brown = Color(0xFF4B2127);
 
   @override
   void initState() {
