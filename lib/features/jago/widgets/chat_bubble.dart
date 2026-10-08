@@ -9,10 +9,10 @@ class ChatBubble extends StatelessWidget {
   final Function(String chipText)? onChipTap;
   final VoidCallback? onListenTap;
 
-  static const Color _brown = Color(0xFF5D3F2E);
+  static const Color _brown = Color(0xFF4B2127);
   static const Color _cardBg = Colors.white;
-  static const Color _softPeach = Color(0xFFF5EBE4);
-  static const Color _textDark = Color(0xFF1E1E1E);
+  static const Color _softPeach = Color(0xFFFBE9EB);
+  static const Color _textDark = Color(0xFF36151C);
   static const Color _textLight = Color(0xFF757575);
 
   const ChatBubble({
@@ -222,7 +222,7 @@ class ChatBubble extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: _softPeach,
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: const Color(0xFFEDE0D6)),
+                        border: Border.all(color: const Color(0xFFE5D5D8)),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -310,7 +310,7 @@ class ChatBubble extends StatelessWidget {
                 if (idx > 0)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 8.0),
-                    child: Divider(height: 1, color: Color(0xFFEDE0D6)),
+                    child: Divider(height: 1, color: Color(0xFFE5D5D8)),
                   ),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -397,7 +397,7 @@ class ChatBubble extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE8DCD1),
+                  color: const Color(0xFFE5D5D8),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(

@@ -17,12 +17,12 @@ class JagoScreen extends StatefulWidget {
 }
 
 class _JagoScreenState extends State<JagoScreen> {
-  static const Color _brown = Color(0xFF5D3F2E);
-  static const Color _darkBrown = Color(0xFF3E2723);
-  static const Color _bgColor = Color(0xFFFBF8F4);
+  static const Color _brown = Color(0xFF4B2127);
+  static const Color _darkBrown = Color(0xFF36151C);
+  static const Color _bgColor = Color(0xFFFFF5F6);
   static const Color _cardBg = Colors.white;
-  static const Color _softPeach = Color(0xFFF5EBE4);
-  static const Color _textDark = Color(0xFF1E1E1E);
+  static const Color _softPeach = Color(0xFFFBE9EB);
+  static const Color _textDark = Color(0xFF36151C);
   static const Color _textLight = Color(0xFF757575);
 
   late final JagoViewModel _viewModel;
@@ -180,7 +180,7 @@ class _JagoScreenState extends State<JagoScreen> {
                                   color: const Color(0xFFFBE9EB),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
-                                child: const Icon(Icons.record_voice_over, color: Color(0xFF7A3E48), size: 18),
+                                child: const Icon(Icons.record_voice_over, color: Color(0xFF4B2127), size: 18),
                               ),
                               const SizedBox(width: 8),
                               const Text(
@@ -204,7 +204,7 @@ class _JagoScreenState extends State<JagoScreen> {
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF7A3E48),
+                                color: Color(0xFF4B2127),
                               ),
                             ),
                           ),
@@ -228,11 +228,11 @@ class _JagoScreenState extends State<JagoScreen> {
                           height: isListening ? 84 : 76,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: isListening ? const Color(0xFF7A3E48) : Colors.grey.shade700,
+                            color: isListening ? const Color(0xFF4B2127) : Colors.grey.shade700,
                             boxShadow: isListening
                                 ? [
                                     BoxShadow(
-                                      color: const Color(0xFF7A3E48).withValues(alpha: 0.4),
+                                      color: const Color(0xFF4B2127).withValues(alpha: 0.4),
                                       blurRadius: 22,
                                       spreadRadius: 8,
                                     ),
@@ -263,7 +263,7 @@ class _JagoScreenState extends State<JagoScreen> {
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: isListening ? const Color(0xFF7A3E48) : Colors.grey.shade700,
+                          color: isListening ? const Color(0xFF4B2127) : Colors.grey.shade700,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -281,7 +281,7 @@ class _JagoScreenState extends State<JagoScreen> {
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: recognizedSpeech.isNotEmpty
-                                ? const Color(0xFF7A3E48).withValues(alpha: 0.3)
+                                ? const Color(0xFF4B2127).withValues(alpha: 0.3)
                                 : Colors.grey.shade300,
                           ),
                         ),
@@ -321,13 +321,13 @@ class _JagoScreenState extends State<JagoScreen> {
                         alignment: WrapAlignment.center,
                         children: [
                           ActionChip(
-                            avatar: const Icon(Icons.insights, size: 14, color: Color(0xFF7A3E48)),
+                            avatar: const Icon(Icons.insights, size: 14, color: Color(0xFF4B2127)),
                             label: Text(
                               lang == 'HI' ? 'आवेदन की स्थिति' : (lang == 'MR' ? 'अर्जाची स्थिती' : 'Application Status'),
-                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF7A3E48)),
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF4B2127)),
                             ),
-                            backgroundColor: const Color(0xFFFDF7F2),
-                            side: const BorderSide(color: Color(0xFFE8D5CE)),
+                            backgroundColor: const Color(0xFFFFF5F6),
+                            side: const BorderSide(color: Color(0xFFE5D5D8)),
                             onPressed: () {
                               _viewModel.voiceService.stopListening();
                               Navigator.pop(ctx);
@@ -335,13 +335,13 @@ class _JagoScreenState extends State<JagoScreen> {
                             },
                           ),
                           ActionChip(
-                            avatar: const Icon(Icons.description, size: 14, color: Color(0xFF7A3E48)),
+                            avatar: const Icon(Icons.description, size: 14, color: Color(0xFF4B2127)),
                             label: Text(
                               lang == 'HI' ? 'आवश्यक दस्तावेज़' : (lang == 'MR' ? 'आवश्यक कागदपत्रे' : 'Required Documents'),
-                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF7A3E48)),
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF4B2127)),
                             ),
-                            backgroundColor: const Color(0xFFFDF7F2),
-                            side: const BorderSide(color: Color(0xFFE8D5CE)),
+                            backgroundColor: const Color(0xFFFFF5F6),
+                            side: const BorderSide(color: Color(0xFFE5D5D8)),
                             onPressed: () {
                               _viewModel.voiceService.stopListening();
                               Navigator.pop(ctx);
@@ -349,13 +349,13 @@ class _JagoScreenState extends State<JagoScreen> {
                             },
                           ),
                           ActionChip(
-                            avatar: const Icon(Icons.account_balance, size: 14, color: Color(0xFF7A3E48)),
+                            avatar: const Icon(Icons.account_balance, size: 14, color: Color(0xFF4B2127)),
                             label: Text(
                               lang == 'HI' ? 'डीबीटी बैंक स्थिति' : (lang == 'MR' ? 'डीबीटी बँक स्थिती' : 'DBT Bank Status'),
-                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF7A3E48)),
+                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF4B2127)),
                             ),
-                            backgroundColor: const Color(0xFFFDF7F2),
-                            side: const BorderSide(color: Color(0xFFE8D5CE)),
+                            backgroundColor: const Color(0xFFFFF5F6),
+                            side: const BorderSide(color: Color(0xFFE5D5D8)),
                             onPressed: () {
                               _viewModel.voiceService.stopListening();
                               Navigator.pop(ctx);
@@ -380,7 +380,7 @@ class _JagoScreenState extends State<JagoScreen> {
                             _handleSend(queryToSend);
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF7A3E48),
+                            backgroundColor: const Color(0xFF4B2127),
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -497,7 +497,7 @@ class _JagoScreenState extends State<JagoScreen> {
                 const SizedBox(height: 24),
 
                 // Dynamic messages
-                ..._viewModel.messages.map((msg) {
+                ..._viewModel.messages.where((msg) => msg.id != 'welcome-1').map((msg) {
                   return ChatBubble(
                     message: msg,
                     languageCode: lang,
@@ -559,47 +559,7 @@ class _JagoScreenState extends State<JagoScreen> {
           ),
         ],
       ),
-      actions: [
-        IconButton(
-          icon: const Icon(Icons.refresh, color: _textDark, size: 20),
-          tooltip: 'Refresh Status from MoTA Database',
-          onPressed: () {
-            _viewModel.refreshAndCheckStatus(
-              onReviewIncome: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const ApplicationDetailsScreen(),
-                  ),
-                );
-              },
-            );
-          },
-        ),
-        Padding(
-          padding: const EdgeInsets.only(right: 16.0),
-          child: Center(
-            child: Container(
-              width: 32,
-              height: 32,
-              decoration: const BoxDecoration(
-                color: _brown,
-                shape: BoxShape.circle,
-              ),
-              child: const Center(
-                child: Text(
-                  'RG',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 12,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
+      actions: const [],
     );
   }
 
@@ -795,34 +755,7 @@ class _JagoScreenState extends State<JagoScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            children: [
-              const Icon(Icons.verified_outlined, size: 12, color: _textDark),
-              const SizedBox(width: 4),
-              Expanded(
-                child: Text(
-                  JagoStrings.get('guidanceDesk', lang),
-                  style: const TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
-                    color: _textDark,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                'Lang: ${_viewModel.currentLanguage}',
-                style: const TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                  color: _textDark,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
+
           Row(
             children: [
               Expanded(
@@ -831,7 +764,7 @@ class _JagoScreenState extends State<JagoScreen> {
                   decoration: BoxDecoration(
                     color: _bgColor,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: const Color(0xFFEDE0D6)),
+                    border: Border.all(color: const Color(0xFFE5D5D8)),
                   ),
                   child: Row(
                     children: [

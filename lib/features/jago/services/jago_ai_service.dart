@@ -114,32 +114,48 @@ class JagoAIService {
     ])) {
       intent = 'DEFICIENCY_RESOLUTION';
       response = _generateIncomeRenewalResponse(lang: lang);
-    } else if (ApiConstants.geminiApiKey.isNotEmpty) {
-      ChatMessage? geminiMsg;
-      try {
-        final geminiReply = await _callGeminiApi(query, lang);
-        if (geminiReply != null && geminiReply.isNotEmpty) {
-          intent = 'GEMINI_AI_REPLY';
-          geminiMsg = ChatMessage(
-            id: DateTime.now().millisecondsSinceEpoch.toString(),
-            text: geminiReply,
-            isUser: false,
-            timestamp: DateTime.now(),
-            suggestionChips: [
-              JagoStrings.get('checkStatus', lang),
-              JagoStrings.get('documentsRequired', lang),
-              JagoStrings.get('dbtStatus', lang),
-              JagoStrings.get('checkEligibility', lang),
-            ],
-          );
-        }
-      } catch (e) {
-        debugPrint('Gemini API call error: $e. Falling back to MoTA domain engine.');
-      }
-      response = geminiMsg ?? _generateDefaultMoTAResponse(query, lang: lang);
     } else {
-      intent = 'GENERAL_MOTA_QUERY';
-      response = _generateDefaultMoTAResponse(query, lang: lang);
+      // 5. Query Supabase jago_knowledge (RAG Fallback)
+      final ragResponse = await _repository.queryJagoKnowledge(query, lang);
+      if (ragResponse != null && ragResponse.isNotEmpty) {
+        intent = 'KNOWLEDGE_BASE_RAG';
+        response = ChatMessage(
+          id: DateTime.now().millisecondsSinceEpoch.toString(),
+          text: ragResponse,
+          isUser: false,
+          timestamp: DateTime.now(),
+          suggestionChips: [
+            JagoStrings.get('checkStatus', lang),
+            JagoStrings.get('documentsRequired', lang),
+          ],
+        );
+      } else if (ApiConstants.geminiApiKey.isNotEmpty) {
+        ChatMessage? geminiMsg;
+        try {
+          final geminiReply = await _callGeminiApi(query, lang);
+          if (geminiReply != null && geminiReply.isNotEmpty) {
+            intent = 'GEMINI_AI_REPLY';
+            geminiMsg = ChatMessage(
+              id: DateTime.now().millisecondsSinceEpoch.toString(),
+              text: geminiReply,
+              isUser: false,
+              timestamp: DateTime.now(),
+              suggestionChips: [
+                JagoStrings.get('checkStatus', lang),
+                JagoStrings.get('documentsRequired', lang),
+                JagoStrings.get('dbtStatus', lang),
+                JagoStrings.get('checkEligibility', lang),
+              ],
+            );
+          }
+        } catch (e) {
+          debugPrint('Gemini API call error: $e. Falling back to MoTA domain engine.');
+        }
+        response = geminiMsg ?? _generateDefaultMoTAResponse(query, lang: lang);
+      } else {
+        intent = 'GENERAL_MOTA_QUERY';
+        response = _generateDefaultMoTAResponse(query, lang: lang);
+      }
     }
 
     // Persist conversation to Supabase jago_chat_history in the background

@@ -43,7 +43,8 @@ class JagoViewModel extends ChangeNotifier {
   }
 
   void _initChat() {
-    _messages.add(_createWelcomeMessage(_currentLanguage));
+    // Removed duplicate welcome message as requested by user
+    // _messages.add(_createWelcomeMessage(_currentLanguage));
   }
 
   ChatMessage _createWelcomeMessage(String lang) {
