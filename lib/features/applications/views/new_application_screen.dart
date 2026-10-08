@@ -10,13 +10,13 @@ class NewApplicationScreen extends StatefulWidget {
 }
 
 class _NewApplicationScreenState extends State<NewApplicationScreen> {
-  int _selectedSchemeIndex = 1; // Default to Post-Matric
+  int _selectedSchemeIndex = 0; // Default to Pre-Matric
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final themeBg = const Color(0xFFFFF5F6);
-    final primaryBrown = const Color(0xFF7A3E48);
+    final primaryBrown = const Color(0xFF4B2127);
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -103,6 +103,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                       title: l10n?.postMatricScholarship ?? 'Post-Matric Scholarship',
                       subtitle: l10n?.forClass11And12 ?? 'For Class 11, 12, Degree & Diploma',
                       isEligible: true,
+                      isCompleted: true,
                     ),
                     const SizedBox(height: 12),
                     
@@ -185,18 +186,21 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
     required String title,
     required String subtitle,
     required bool isEligible,
+    bool isCompleted = false,
   }) {
     final bool isSelected = _selectedSchemeIndex == index;
-    final primaryBrown = const Color(0xFF7A3E48);
+    final primaryBrown = const Color(0xFF4B2127);
     final l10n = AppLocalizations.of(context);
 
     return GestureDetector(
-      onTap: () {
+      onTap: isCompleted ? null : () {
         setState(() {
           _selectedSchemeIndex = index;
         });
       },
-      child: Container(
+      child: Opacity(
+        opacity: isCompleted ? 0.6 : 1.0,
+        child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
@@ -222,7 +226,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: isSelected ? primaryBrown : const Color(0xFFF5EBE4),
+                color: isSelected ? primaryBrown : const Color(0xFFFBE9EB),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(
@@ -245,7 +249,24 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
                       color: Color(0xFF36151C),
                     ),
                   ),
-                  if (isEligible) ...[
+                  if (isCompleted) ...[
+                    const SizedBox(height: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFE8F5E9),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Text(
+                        'Completed',
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF2E7D32),
+                        ),
+                      ),
+                    ),
+                  ] else if (isEligible) ...[
                     const SizedBox(height: 6),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -277,17 +298,23 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
             ),
             const SizedBox(width: 12),
             // Radio Button indicator
-            Container(
-              margin: const EdgeInsets.only(top: 8),
-              width: 20,
-              height: 20,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: isSelected ? primaryBrown : const Color(0xFFFBE9EB),
-              ),
-            ),
+            isCompleted
+                ? const Padding(
+                    padding: EdgeInsets.only(top: 6),
+                    child: Icon(Icons.check_circle, color: Color(0xFF2E7D32), size: 24),
+                  )
+                : Container(
+                    margin: const EdgeInsets.only(top: 8),
+                    width: 20,
+                    height: 20,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: isSelected ? primaryBrown : const Color(0xFFFBE9EB),
+                    ),
+                  ),
           ],
         ),
+      ),
       ),
     );
   }
@@ -311,7 +338,7 @@ class _NewApplicationScreenState extends State<NewApplicationScreen> {
         },
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF7A3E48),
+        selectedItemColor: const Color(0xFF4B2127),
         unselectedItemColor: const Color(0xFF4B2127),
         selectedFontSize: 10,
         unselectedFontSize: 10,
