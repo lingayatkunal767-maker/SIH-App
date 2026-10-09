@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:sih_app/features/jago/views/jago_screen.dart';
 import 'package:sih_app/core/services/push_notification_service.dart';
 
-/// Global floating assistant button visible across all app screens
+/// Global floating assistant button permanently visible across all app screens
 class GlobalJagoFab extends StatefulWidget {
   final Widget? child;
   final GlobalKey<NavigatorState>? navigatorKey;
@@ -24,20 +24,23 @@ class _GlobalJagoFabState extends State<GlobalJagoFab>
     with SingleTickerProviderStateMixin {
   static const Color _primaryRed = Color(0xFF8C3848);
   static const Color _darkRed = Color(0xFF4A1821);
-  static const double _pillWidth = 124.0;
-  static const double _pillHeight = 48.0;
+  static const double _pillWidth = 118.0;
+  static const double _pillHeight = 46.0;
 
   late AnimationController _pulseController;
   late Animation<double> _pulseAnimation;
 
-  // Draggable position coordinates
-  double _x = -1;
-  double _y = -1;
+  // Offsets from right and bottom edges for foolproof on-screen positioning
+  double _right = 16.0;
+  double _bottom = 96.0;
   bool _isDragging = false;
 
   @override
   void initState() {
     super.initState();
+    // Ensure JAGO is visibly active by default
+    GlobalJagoFab.isVisible.value = true;
+
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1400),
@@ -74,42 +77,33 @@ class _GlobalJagoFabState extends State<GlobalJagoFab>
 
   @override
   Widget build(BuildContext context) {
-    final mediaQuery = MediaQuery.of(context);
-    final size = mediaQuery.size;
-    final viewInsets = mediaQuery.viewInsets;
-    final padding = mediaQuery.padding;
-
-    // Hide when keyboard is open so it doesn't block textfields
-    final bool isKeyboardOpen = viewInsets.bottom > 80;
-
-    final double minX = 16.0;
-    final double maxX = size.width - _pillWidth - 16.0;
-    final double minY = padding.top + 16.0;
-    final double maxY = size.height - padding.bottom - _pillHeight - 24.0;
-
-    // Initialize default position on bottom-right
-    if (_x == -1 && _y == -1) {
-      _x = maxX;
-      _y = size.height - _pillHeight - 110.0;
-    } else {
-      // Keep clamped if screen rotates or resizes
-      _x = _x.clamp(minX, maxX);
-      _y = _y.clamp(minY, maxY);
-    }
-
     return Stack(
+      fit: StackFit.expand,
       children: [
         if (widget.child != null) widget.child!,
         ValueListenableBuilder<bool>(
           valueListenable: GlobalJagoFab.isVisible,
           builder: (context, visible, _) {
-            if (!visible || isKeyboardOpen) return const SizedBox.shrink();
+            if (!visible) return const SizedBox.shrink();
 
-            return AnimatedPositioned(
-              duration: _isDragging ? Duration.zero : const Duration(milliseconds: 320),
-              curve: Curves.easeOutCubic,
-              left: _x,
-              top: _y,
+            final mediaQuery = MediaQuery.maybeOf(context);
+            final viewInsets = mediaQuery?.viewInsets;
+            final isKeyboardOpen = (viewInsets?.bottom ?? 0) > 80;
+
+            if (isKeyboardOpen) return const SizedBox.shrink();
+
+            final screenSize = mediaQuery?.size ?? const Size(360, 640);
+            final double minRight = 12.0;
+            final double maxRight = (screenSize.width - _pillWidth - 12.0).clamp(minRight, 400.0);
+            final double minBottom = (mediaQuery?.padding.bottom ?? 0) + 16.0;
+            final double maxBottom = (screenSize.height - _pillHeight - (mediaQuery?.padding.top ?? 0) - 24.0).clamp(minBottom, 800.0);
+
+            final clampedRight = _right.clamp(minRight, maxRight);
+            final clampedBottom = _bottom.clamp(minBottom, maxBottom);
+
+            return Positioned(
+              right: clampedRight,
+              bottom: clampedBottom,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: () => _openJago(context),
@@ -118,16 +112,17 @@ class _GlobalJagoFabState extends State<GlobalJagoFab>
                 },
                 onPanUpdate: (details) {
                   setState(() {
-                    _x = (_x + details.delta.dx).clamp(minX, maxX);
-                    _y = (_y + details.delta.dy).clamp(minY, maxY);
+                    _right = (_right - details.delta.dx).clamp(minRight, maxRight);
+                    _bottom = (_bottom - details.delta.dy).clamp(minBottom, maxBottom);
                   });
                 },
                 onPanEnd: (_) {
-                  // Snap smoothly to closest edge (left or right dock)
-                  final snapTargetX = (_x < size.width / 2) ? minX : maxX;
+                  // Snap smoothly to left edge or right edge
+                  final screenWidth = screenSize.width;
+                  final snapRight = (_right < screenWidth / 2) ? minRight : maxRight;
                   setState(() {
                     _isDragging = false;
-                    _x = snapTargetX;
+                    _right = snapRight;
                   });
                 },
                 child: Material(
@@ -144,29 +139,29 @@ class _GlobalJagoFabState extends State<GlobalJagoFab>
                     child: Container(
                       width: _pillWidth,
                       height: _pillHeight,
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                       decoration: BoxDecoration(
                         gradient: const LinearGradient(
                           colors: [_primaryRed, _darkRed],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ),
-                        borderRadius: BorderRadius.circular(28),
+                        borderRadius: BorderRadius.circular(26),
                         boxShadow: [
                           BoxShadow(
-                            color: _darkRed.withValues(alpha: 0.45),
+                            color: _darkRed.withValues(alpha: 0.5),
                             blurRadius: 14,
                             spreadRadius: 1,
-                            offset: const Offset(0, 5),
+                            offset: const Offset(0, 4),
                           ),
                           const BoxShadow(
-                            color: Color(0x26000000),
+                            color: Color(0x33000000),
                             blurRadius: 6,
                             offset: Offset(0, 2),
                           ),
                         ],
                         border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.35),
+                          color: Colors.white.withValues(alpha: 0.4),
                           width: 1.5,
                         ),
                       ),
@@ -178,12 +173,12 @@ class _GlobalJagoFabState extends State<GlobalJagoFab>
                             color: Colors.white,
                             size: 20,
                           ),
-                          SizedBox(width: 8),
+                          SizedBox(width: 6),
                           Text(
                             'JAGO',
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 14,
+                              fontSize: 13,
                               fontWeight: FontWeight.w900,
                               letterSpacing: 0.8,
                             ),
