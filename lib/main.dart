@@ -8,6 +8,7 @@ import 'core/services/supabase_service.dart';
 import 'core/services/push_notification_service.dart';
 import 'core/services/realtime_service.dart';
 import 'features/auth/views/splash_screen.dart';
+import 'features/jago/widgets/global_jago_fab.dart';
 
 final _navigatorKey = GlobalKey<NavigatorState>();
 
@@ -59,6 +60,12 @@ class MyApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
       ],
+      builder: (context, child) {
+        return GlobalJagoFab(
+          navigatorKey: _navigatorKey,
+          child: child,
+        );
+      },
       home: const SplashScreen(),
     );
   }
