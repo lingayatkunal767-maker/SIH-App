@@ -1,9 +1,13 @@
 // api_constants.dart
 
 class ApiConstants {
-  // Set your Gemini API key here when available, or leave empty to use offline domain knowledge
-  static const String geminiApiKey = 'AQ.Ab8RN6K1PvY-JHXMF5Cd6Aei0pQJt2uIvbwYoxuArtUEYFEuFg';
+  // Set your Gemini API key here when available, or pass via --dart-define=GEMINI_API_KEY=your_key
+  static const String geminiApiKey = String.fromEnvironment(
+    'GEMINI_API_KEY',
+    defaultValue: 'AQ.Ab8RN6K1PvY-JHXMF5Cd6Aei0pQJt2uIvbwYoxuArtUEYFEuFg',
+  );
 
+  // Recommended default model
   static const String geminiModel = 'gemini-2.5-flash';
 
   static String get geminiEndpoint =>
