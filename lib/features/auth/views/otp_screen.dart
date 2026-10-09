@@ -28,13 +28,14 @@ class _OtpScreenState extends State<OtpScreen> {
       });
     }
 
-    // Simulate auto-fill
-    Future.delayed(const Duration(milliseconds: 500), () {
+    // Simulate auto-fill all 6 digits for seamless demo recording
+    Future.delayed(const Duration(milliseconds: 400), () {
       if (mounted) {
-        _controllers[0].text = '4';
-        _controllers[1].text = '8';
-        _controllers[2].text = '2';
-        _focusNodes[3].requestFocus();
+        const demoOtp = ['4', '8', '2', '9', '1', '6'];
+        for (int i = 0; i < 6; i++) {
+          _controllers[i].text = demoOtp[i];
+        }
+        FocusScope.of(context).unfocus();
         setState(() {});
       }
     });

@@ -16,6 +16,12 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _mobileController = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    _mobileController.text = '9876543210';
+  }
+
+  @override
   void dispose() {
     _mobileController.dispose();
     super.dispose();
@@ -320,31 +326,58 @@ class _LoginScreenState extends State<LoginScreen> {
                                         });
                                       },
                                       child: Container(
-                                        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                                        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                                         decoration: BoxDecoration(
                                           color: _mobileController.text == '9876543210'
                                               ? const Color(0xFF4B2127)
                                               : Colors.white,
-                                          borderRadius: BorderRadius.circular(8),
+                                          borderRadius: BorderRadius.circular(10),
                                           border: Border.all(
                                             color: _mobileController.text == '9876543210'
                                                 ? const Color(0xFF4B2127)
                                                 : Colors.grey.shade300,
+                                            width: _mobileController.text == '9876543210' ? 1.5 : 1,
                                           ),
                                         ),
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              'Rahul Gavit',
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.bold,
-                                                color: _mobileController.text == '9876543210'
-                                                    ? Colors.white
-                                                    : const Color(0xFF36151C),
-                                              ),
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                  child: Text(
+                                                    'Rahul Gavit',
+                                                    style: TextStyle(
+                                                      fontSize: 12,
+                                                      fontWeight: FontWeight.bold,
+                                                      color: _mobileController.text == '9876543210'
+                                                          ? Colors.white
+                                                          : const Color(0xFF36151C),
+                                                    ),
+                                                  ),
+                                                ),
+                                                Container(
+                                                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                                                  decoration: BoxDecoration(
+                                                    color: _mobileController.text == '9876543210'
+                                                        ? Colors.white.withValues(alpha: 0.2)
+                                                        : const Color(0xFFE8F5E9),
+                                                    borderRadius: BorderRadius.circular(4),
+                                                  ),
+                                                  child: Text(
+                                                    'Existing',
+                                                    style: TextStyle(
+                                                      fontSize: 8,
+                                                      fontWeight: FontWeight.bold,
+                                                      color: _mobileController.text == '9876543210'
+                                                          ? Colors.white
+                                                          : const Color(0xFF2E7D32),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
+                                            const SizedBox(height: 3),
                                             Text(
                                               '98765-43210',
                                               style: TextStyle(
@@ -364,40 +397,67 @@ class _LoginScreenState extends State<LoginScreen> {
                                     child: InkWell(
                                       onTap: () {
                                         setState(() {
-                                          _mobileController.text = '9876543211';
+                                          _mobileController.text = '9876543299';
                                         });
                                       },
                                       child: Container(
-                                        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                                        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                                         decoration: BoxDecoration(
-                                          color: _mobileController.text == '9876543211'
+                                          color: _mobileController.text == '9876543299'
                                               ? const Color(0xFF4B2127)
                                               : Colors.white,
-                                          borderRadius: BorderRadius.circular(8),
+                                          borderRadius: BorderRadius.circular(10),
                                           border: Border.all(
-                                            color: _mobileController.text == '9876543211'
+                                            color: _mobileController.text == '9876543299'
                                                 ? const Color(0xFF4B2127)
                                                 : Colors.grey.shade300,
+                                            width: _mobileController.text == '9876543299' ? 1.5 : 1,
                                           ),
                                         ),
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              'Ananya Munda',
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.bold,
-                                                color: _mobileController.text == '9876543211'
-                                                    ? Colors.white
-                                                    : const Color(0xFF36151C),
-                                              ),
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                  child: Text(
+                                                    'Priya Murmu',
+                                                    style: TextStyle(
+                                                      fontSize: 12,
+                                                      fontWeight: FontWeight.bold,
+                                                      color: _mobileController.text == '9876543299'
+                                                          ? Colors.white
+                                                          : const Color(0xFF36151C),
+                                                    ),
+                                                  ),
+                                                ),
+                                                Container(
+                                                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                                                  decoration: BoxDecoration(
+                                                    color: _mobileController.text == '9876543299'
+                                                        ? Colors.white.withValues(alpha: 0.2)
+                                                        : const Color(0xFFE3F2FD),
+                                                    borderRadius: BorderRadius.circular(4),
+                                                  ),
+                                                  child: Text(
+                                                    'New',
+                                                    style: TextStyle(
+                                                      fontSize: 8,
+                                                      fontWeight: FontWeight.bold,
+                                                      color: _mobileController.text == '9876543299'
+                                                          ? Colors.white
+                                                          : const Color(0xFF1565C0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
                                             ),
+                                            const SizedBox(height: 3),
                                             Text(
-                                              '98765-43211',
+                                              '98765-43299',
                                               style: TextStyle(
                                                 fontSize: 10,
-                                                color: _mobileController.text == '9876543211'
+                                                color: _mobileController.text == '9876543299'
                                                     ? Colors.white.withValues(alpha: 0.85)
                                                     : const Color(0xFF757575),
                                               ),

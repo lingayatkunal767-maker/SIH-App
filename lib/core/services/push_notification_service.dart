@@ -19,6 +19,63 @@ import 'package:sih_app/features/profile/views/notifications_screen.dart';
 
 typedef NotificationTapCallback = void Function(AppNotificationModel notification);
 
+/// Top-level background message handler for Firebase Cloud Messaging
+/// Must be declared at root and annotated with @pragma('vm:entry-point')
+@pragma('vm:entry-point')
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  try {
+    await Firebase.initializeApp();
+    developer.log(
+      'Handling background message: ${message.messageId}',
+      name: 'PushNotificationService',
+    );
+
+    final localNotifications = FlutterLocalNotificationsPlugin();
+    const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const initSettings = InitializationSettings(android: androidInit);
+    await localNotifications.initialize(initSettings);
+
+    const AndroidNotificationChannel channel = AndroidNotificationChannel(
+      'mota_scholarship_alerts',
+      'MoTA Scholarship Alerts',
+      description: 'Real-time scholarship verification, sanction and disbursement alerts',
+      importance: Importance.max,
+      playSound: true,
+      enableVibration: true,
+    );
+
+    await localNotifications
+        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        ?.createNotificationChannel(channel);
+
+    final title = message.notification?.title ?? message.data['title'] ?? 'MoTA Scholarship Alert';
+    final body = message.notification?.body ?? message.data['message'] ?? message.data['body'] ?? '';
+
+    if (title.isNotEmpty || body.isNotEmpty) {
+      const androidDetails = AndroidNotificationDetails(
+        'mota_scholarship_alerts',
+        'MoTA Scholarship Alerts',
+        channelDescription: 'Real-time scholarship verification, sanction and disbursement alerts',
+        importance: Importance.max,
+        priority: Priority.high,
+        playSound: true,
+        enableVibration: true,
+        ticker: 'MoTA Alert',
+      );
+      const details = NotificationDetails(android: androidDetails);
+      await localNotifications.show(
+        (message.messageId ?? DateTime.now().millisecondsSinceEpoch.toString()).hashCode,
+        title,
+        body,
+        details,
+        payload: message.data['application_id'] ?? message.messageId,
+      );
+    }
+  } catch (e) {
+    developer.log('Background FCM handler error: $e', name: 'PushNotificationService');
+  }
+}
+
 class PushNotificationService {
   static final PushNotificationService _instance = PushNotificationService._internal();
   factory PushNotificationService() => _instance;
@@ -90,6 +147,22 @@ class PushNotificationService {
             }
           },
         );
+
+        // Ensure high-importance notification channel is registered on Android
+        const AndroidNotificationChannel channel = AndroidNotificationChannel(
+          'mota_scholarship_alerts',
+          'MoTA Scholarship Alerts',
+          description: 'Real-time scholarship verification, sanction and disbursement alerts',
+          importance: Importance.max,
+          playSound: true,
+          enableVibration: true,
+        );
+
+        final androidPlugin = _localNotifications.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+        if (androidPlugin != null) {
+          await androidPlugin.createNotificationChannel(channel);
+          await androidPlugin.requestNotificationsPermission();
+        }
       } catch (locErr) {
         developer.log('Local notifications initialization note: $locErr', name: 'PushNotificationService');
       }
@@ -103,25 +176,40 @@ class PushNotificationService {
           badge: true,
           sound: true,
         );
+
+        // Register top-level background message handler for background/closed app state
+        FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+
         _fcmToken = await messaging.getToken();
         developer.log('FCM Token acquired: $_fcmToken', name: 'PushNotificationService');
+
+        // Handle notification click when app was in background
+        FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+          _openNotificationsScreen();
+        });
+
+        // Handle notification click when app was launched from terminated state
+        final initialMsg = await messaging.getInitialMessage();
+        if (initialMsg != null) {
+          Future.delayed(const Duration(milliseconds: 1200), () {
+            _openNotificationsScreen();
+          });
+        }
 
         // Listen for foreground push messages
         FirebaseMessaging.onMessage.listen((RemoteMessage message) {
           final notification = message.notification;
-          if (notification != null) {
-            final notif = AppNotificationModel(
-              id: message.messageId ?? 'fcm-${DateTime.now().millisecondsSinceEpoch}',
-              studentId: message.data['student_id'] ?? SupabaseService.currentStudent?.id ?? '',
-              applicationId: message.data['application_id'],
-              title: notification.title ?? 'MoTA Scholarship Alert',
-              message: notification.body ?? '',
-              type: message.data['type'] ?? 'info',
-              actionType: message.data['action_type'],
-              createdAt: DateTime.now(),
-            );
-            handleIncomingMessage(notif);
-          }
+          final notif = AppNotificationModel(
+            id: message.messageId ?? 'fcm-${DateTime.now().millisecondsSinceEpoch}',
+            studentId: message.data['student_id'] ?? SupabaseService.currentStudent?.id ?? '',
+            applicationId: message.data['application_id'],
+            title: notification?.title ?? message.data['title'] ?? 'MoTA Scholarship Alert',
+            message: notification?.body ?? message.data['message'] ?? message.data['body'] ?? '',
+            type: message.data['type'] ?? 'info',
+            actionType: message.data['action_type'],
+            createdAt: DateTime.now(),
+          );
+          handleIncomingMessage(notif);
         });
       } catch (fbErr) {
         developer.log('Firebase FCM native init note (fallback active): $fbErr', name: 'PushNotificationService');
