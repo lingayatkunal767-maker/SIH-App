@@ -7,6 +7,7 @@ import 'package:sih_app/features/home/views/home_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:sih_app/core/services/supabase_service.dart';
 import 'package:sih_app/core/services/storage_service.dart';
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
 
 class UploadedDoc {
   final String title;
@@ -59,6 +60,9 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
   @override
   void initState() {
     super.initState();
+    if (widget.isFromCreateAccount) {
+      GlobalJagoFab.hide();
+    }
     _loadSavedDocs();
   }
 
@@ -243,6 +247,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
               height: 48,
               child: ElevatedButton(
                 onPressed: () {
+                  GlobalJagoFab.show();
                   Navigator.of(context).pushAndRemoveUntil(
                     MaterialPageRoute(builder: (context) => const HomeScreen()),
                     (Route<dynamic> route) => false,

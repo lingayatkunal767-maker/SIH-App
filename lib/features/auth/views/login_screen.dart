@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'otp_screen.dart';
 import 'eligibility_screen.dart';
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -18,6 +19,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void initState() {
     super.initState();
+    GlobalJagoFab.hide();
     _mobileController.text = '9876543210';
   }
 

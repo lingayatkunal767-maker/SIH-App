@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/documents/views/document_provisioning_screen.dart';
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
 import 'package:intl/intl.dart';
 
 class CreateProfileScreen extends StatefulWidget {
@@ -30,6 +31,7 @@ class _CreateProfileScreenState extends State<CreateProfileScreen> {
   @override
   void initState() {
     super.initState();
+    GlobalJagoFab.hide();
     _loadDigiLockerProfile();
   }
 

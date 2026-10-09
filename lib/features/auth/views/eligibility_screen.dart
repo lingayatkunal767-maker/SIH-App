@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'verification_screen.dart';
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
 
 class EligibilityScreen extends StatefulWidget {
   const EligibilityScreen({super.key});
@@ -10,6 +11,11 @@ class EligibilityScreen extends StatefulWidget {
 }
 
 class _EligibilityScreenState extends State<EligibilityScreen> {
+  @override
+  void initState() {
+    super.initState();
+    GlobalJagoFab.hide();
+  }
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);

@@ -8,7 +8,21 @@ class GlobalJagoFab extends StatefulWidget {
   final Widget? child;
   final GlobalKey<NavigatorState>? navigatorKey;
 
-  static final ValueNotifier<bool> isVisible = ValueNotifier<bool>(true);
+  static final ValueNotifier<bool> isVisible = ValueNotifier<bool>(false);
+
+  /// Show JAGO floating button on app screens
+  static void show() {
+    if (!isVisible.value) {
+      isVisible.value = true;
+    }
+  }
+
+  /// Hide JAGO floating button on login/registration/splash screens
+  static void hide() {
+    if (isVisible.value) {
+      isVisible.value = false;
+    }
+  }
 
   const GlobalJagoFab({
     super.key,
@@ -38,9 +52,6 @@ class _GlobalJagoFabState extends State<GlobalJagoFab>
   @override
   void initState() {
     super.initState();
-    // Ensure JAGO is visibly active by default
-    GlobalJagoFab.isVisible.value = true;
-
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1400),

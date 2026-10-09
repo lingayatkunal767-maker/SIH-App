@@ -5,6 +5,7 @@ import 'package:sih_app/features/home/views/home_screen.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/core/services/supabase_service.dart';
 import 'package:sih_app/core/services/realtime_service.dart';
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
 
 class OtpScreen extends StatefulWidget {
   final String mobileNumber;
@@ -22,6 +23,7 @@ class _OtpScreenState extends State<OtpScreen> {
   @override
   void initState() {
     super.initState();
+    GlobalJagoFab.hide();
     for (int i = 0; i < 6; i++) {
       _focusNodes[i].addListener(() {
         setState(() {});
@@ -332,6 +334,7 @@ class _OtpScreenState extends State<OtpScreen> {
                         onPressed: () async {
                           final student = await SupabaseService.loginWithMobile(widget.mobileNumber);
                           if (context.mounted) {
+                            GlobalJagoFab.show();
                             // Start realtime subscriptions for this student
                             if (student != null) {
                               context.read<RealtimeService>().subscribe(student.id);

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../../core/providers/locale_provider.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'login_screen.dart';
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
 
 class LanguageSelectionScreen extends StatefulWidget {
   const LanguageSelectionScreen({super.key});
@@ -12,6 +13,12 @@ class LanguageSelectionScreen extends StatefulWidget {
 }
 
 class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
+  @override
+  void initState() {
+    super.initState();
+    GlobalJagoFab.hide();
+  }
+
   final List<Map<String, String>> _mainLanguages = [
     {'code': 'en', 'name': 'English'},
     {'code': 'hi', 'name': 'हिंदी'},

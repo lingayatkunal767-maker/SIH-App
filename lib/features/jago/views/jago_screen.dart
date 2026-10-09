@@ -35,7 +35,7 @@ class _JagoScreenState extends State<JagoScreen> {
   void initState() {
     super.initState();
     // Hide floating button while JAGO screen is actively opened
-    GlobalJagoFab.isVisible.value = false;
+    GlobalJagoFab.hide();
 
     _viewModel = JagoViewModel();
     _viewModel.addListener(_onViewModelUpdate);
@@ -75,7 +75,7 @@ class _JagoScreenState extends State<JagoScreen> {
   @override
   void dispose() {
     // Show floating button again when exiting JAGO screen
-    GlobalJagoFab.isVisible.value = true;
+    GlobalJagoFab.show();
 
     _viewModel.removeListener(_onViewModelUpdate);
     _msgController.dispose();

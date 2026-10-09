@@ -16,6 +16,7 @@ import 'package:sih_app/core/services/push_notification_service.dart';
 import 'package:sih_app/models/student.dart';
 import 'package:sih_app/models/application.dart';
 import 'package:sih_app/models/scholarship.dart';
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
 
 class HomeScreen extends StatefulWidget {
   final int initialIndex;
@@ -49,6 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    GlobalJagoFab.show();
     _selectedIndex = widget.initialIndex;
     _loadDynamicHomeData();
 
@@ -104,6 +106,11 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+
+    // Guarantee JAGO floating assistant appears when user is in HomeScreen/tabs
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      GlobalJagoFab.show();
+    });
 
     if (_selectedIndex == 1) {
       return ApplicationsScreen(
