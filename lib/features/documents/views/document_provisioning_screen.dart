@@ -216,57 +216,6 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
     await _saveDocsPermanently();
     if (!mounted) return;
     
-<<<<<<< Updated upstream
-    // Show success dialog
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        backgroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.check_circle, color: Colors.green, size: 64),
-            const SizedBox(height: 16),
-            const Text(
-              'Profile created successfully!',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: _textDark,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Your account will now open.',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey.shade600,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: ElevatedButton(
-                onPressed: () {
-                  GlobalJagoFab.show();
-                  Navigator.of(context).pushAndRemoveUntil(
-                    MaterialPageRoute(builder: (context) => const HomeScreen()),
-                    (Route<dynamic> route) => false,
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _primaryRed,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  elevation: 0,
-=======
     if (widget.isFromCreateAccount) {
       // Show success dialog
       showDialog(
@@ -286,7 +235,6 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: _textDark,
->>>>>>> Stashed changes
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -305,6 +253,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                 height: 48,
                 child: ElevatedButton(
                   onPressed: () {
+                    GlobalJagoFab.show();
                     Navigator.of(context).pushAndRemoveUntil(
                       MaterialPageRoute(builder: (context) => const HomeScreen()),
                       (Route<dynamic> route) => false,
