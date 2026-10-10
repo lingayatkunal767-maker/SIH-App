@@ -18,15 +18,15 @@ class DigivaultScreen extends StatefulWidget {
 
 class _DigivaultScreenState extends State<DigivaultScreen> {
   String _getLocalizedTitle(String rawTitle, AppLocalizations? l10n) {
-    final lower = rawTitle.toLowerCase();
-    if (lower.contains('income')) return l10n?.incomeCertificateTitle ?? rawTitle;
-    if (lower.contains('caste') || lower.contains('st') || lower.contains('tribe')) return l10n?.stCertificateTitle ?? rawTitle;
-    if (lower.contains('bonafide')) return l10n?.docBonafide ?? rawTitle;
-    if (lower.contains('domicile')) return l10n?.docDomicileAndNationality ?? rawTitle;
-    if (lower.contains('aadhaar') || lower.contains('aadhar')) return l10n?.docAadhar ?? rawTitle;
-    if (lower.contains('marksheet')) return l10n?.recentMarksheet ?? rawTitle;
-    if (lower.contains('ration')) return l10n?.docRationCard ?? rawTitle;
-    if (lower.contains('declaration')) return l10n?.docDeclaration ?? rawTitle;
+    // Only localize generic terms, don't overwrite specific titles like "SSC Marksheet (10th)"
+    if (rawTitle == 'Aadhaar Card') return l10n?.docAadhar ?? rawTitle;
+    if (rawTitle == 'Income Certificate') return l10n?.incomeCertificateTitle ?? rawTitle;
+    if (rawTitle == 'ST Caste Certificate') return l10n?.stCertificateTitle ?? rawTitle;
+    if (rawTitle == 'Ration Card') return l10n?.docRationCard ?? rawTitle;
+    if (rawTitle == 'Bonafide Certificate') return l10n?.docBonafide ?? rawTitle;
+    if (rawTitle == 'Nationality and Domicile Certificate') return l10n?.docDomicileAndNationality ?? rawTitle;
+    if (rawTitle == 'Recent Marksheet') return l10n?.recentMarksheet ?? rawTitle;
+    
     return rawTitle;
   }
 
@@ -75,26 +75,22 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
         var title = (doc['title'] ?? '').toString();
         var subtitle = (doc['subtitle'] ?? '').toString();
 
-        // Normalize titles to clean standard government terms
+        // Normalize subtitles for standard documents if empty
         if (title.contains('Caste') || title.contains('ST') || title.contains('Tribe')) {
-          title = 'ST Caste Certificate';
           if (subtitle.isEmpty || subtitle == 'Tribe Attestation' || subtitle.contains('Revenue')) {
             subtitle = 'Tribal Development Dept, Govt. of Maharashtra';
           }
         } else if (title.contains('Income')) {
-          title = 'Income Certificate';
           if (subtitle.isEmpty || subtitle == 'Revenue Authority') {
             subtitle = 'Revenue & Land Records Dept';
           }
-        } else if (title.contains('Aadhaar')) {
-          title = 'Aadhaar Card';
+        } else if (title.contains('Aadhaar') || title.contains('Aadhar')) {
           if (subtitle.isEmpty || subtitle == 'DigiLocker National Gateway') {
             subtitle = 'Unique Identification Authority of India (UIDAI)';
           }
         } else if (title.contains('Marksheet')) {
-          title = 'Recent Marksheet';
           if (subtitle.isEmpty) {
-            subtitle = 'Academic Record (HSC / Board)';
+            subtitle = 'Academic Record (Board/University)';
           }
         }
 
@@ -175,6 +171,15 @@ class _DigivaultScreenState extends State<DigivaultScreen> {
     }
     if (title.contains('ration')) {
       return Icons.food_bank_outlined;
+    }
+    if (title.contains('bank passbook') || title.contains('passbook')) {
+      return Icons.account_balance_wallet_outlined;
+    }
+    if (title.contains('gap certificate')) {
+      return Icons.timer_outlined;
+    }
+    if (title.contains('fee receipt')) {
+      return Icons.receipt_long_outlined;
     }
     return Icons.description_outlined;
   }
