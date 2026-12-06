@@ -1,12 +1,16 @@
 import 'package:flutter/foundation.dart';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_recognition_error.dart';
+import 'package:sih_app/features/jago/services/sarvam_ai_service.dart';
 
 /// JagoVoiceService handles real Speech-to-Text (STT) and voice interactions
-/// for tribal vernacular scholarship assistance.
+/// for tribal vernacular scholarship assistance via Sarvam AI & device STT.
 class JagoVoiceService extends ChangeNotifier {
   final stt.SpeechToText _speechToText = stt.SpeechToText();
+  final AudioPlayer _audioPlayer = AudioPlayer();
+  final SarvamAIService _sarvamAI = SarvamAIService();
 
   bool _isInitialized = false;
   bool _isListening = false;
@@ -16,6 +20,22 @@ class JagoVoiceService extends ChangeNotifier {
   double _soundLevel = 0.0;
   String? _lastError;
 
+  JagoVoiceService() {
+    _audioPlayer.onPlayerStateChanged.listen((state) {
+      final playing = state == PlayerState.playing;
+      if (_isSpeaking != playing) {
+        _isSpeaking = playing;
+        notifyListeners();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _audioPlayer.dispose();
+    super.dispose();
+  }
+
   bool get isListening => _isListening;
   bool get isSpeaking => _isSpeaking;
   bool get isInitialized => _isInitialized;
@@ -23,6 +43,7 @@ class JagoVoiceService extends ChangeNotifier {
   String get recognizedText => _recognizedText;
   double get soundLevel => _soundLevel;
   String? get lastError => _lastError;
+  SarvamAIService get sarvamAI => _sarvamAI;
 
   /// Map app language codes (e.g. EN, HI, MR, TE, TA, GU, BN, OR) to STT locale tags
   static String mapLanguageToLocale(String lang) {
@@ -181,7 +202,6 @@ class JagoVoiceService extends ChangeNotifier {
       },
     );
 
-    // Wait until recognition completes or timeout
     int waitCount = 0;
     while (_isListening && waitCount < 30) {
       await Future.delayed(const Duration(milliseconds: 200));
@@ -191,18 +211,47 @@ class JagoVoiceService extends ChangeNotifier {
     return resultText.isNotEmpty ? resultText : null;
   }
 
-  /// Speaks out bot response (TTS simulation / placeholder for tribal audio)
-  Future<void> speakText(String text) async {
+  /// Transcribe audio bytes with Sarvam AI Speech-to-Text (Saaras)
+  Future<String?> transcribeWithSarvam(List<int> audioBytes, {String languageCode = 'HI'}) {
+    return _sarvamAI.speechToText(
+      audioBytes: audioBytes,
+      languageCode: languageCode,
+    );
+  }
+
+  /// Speaks out bot response using Sarvam AI Text-to-Speech (Bulbul:v1)
+  /// in native Indic accent (Hindi, Marathi, Telugu, Tamil, etc.)
+  Future<void> speakText(String text, {String languageCode = 'EN'}) async {
     _isSpeaking = true;
     notifyListeners();
 
-    await Future.delayed(const Duration(seconds: 3));
+    try {
+      // 1. Synthesize audio with Sarvam AI
+      final audioBytes = await _sarvamAI.textToSpeech(
+        text: text,
+        languageCode: languageCode,
+      );
 
+      if (audioBytes != null && audioBytes.isNotEmpty) {
+        await _audioPlayer.stop();
+        await _audioPlayer.play(BytesSource(Uint8List.fromList(audioBytes)));
+        return;
+      }
+    } catch (e) {
+      debugPrint('Sarvam TTS playback exception: $e');
+    }
+
+    // 2. Fallback simulation if Sarvam key is absent or request fails
+    await Future.delayed(const Duration(seconds: 3));
     _isSpeaking = false;
     notifyListeners();
   }
 
-  void stopSpeaking() {
+  /// Stop ongoing audio playback
+  Future<void> stopSpeaking() async {
+    try {
+      await _audioPlayer.stop();
+    } catch (_) {}
     _isSpeaking = false;
     notifyListeners();
   }

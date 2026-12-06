@@ -87,7 +87,7 @@ ALTER TABLE students
   ADD COLUMN IF NOT EXISTS district VARCHAR(100),
   ADD COLUMN IF NOT EXISTS address TEXT,
   ADD COLUMN IF NOT EXISTS pincode VARCHAR(10),
-  ADD COLUMN IF NOT EXISTS annual_income NUMERIC(10, 2),
+  ADD COLUMN IF NOT EXISTS fcm_token TEXT,
   ADD COLUMN IF NOT EXISTS academic_details JSONB DEFAULT '{}'::jsonb;
 
 -- Applications
@@ -218,6 +218,10 @@ CREATE TABLE IF NOT EXISTS student_notifications (
     is_read BOOLEAN DEFAULT FALSE,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
+ALTER TABLE student_notifications
+  ADD COLUMN IF NOT EXISTS is_pushed BOOLEAN DEFAULT FALSE,
+  ADD COLUMN IF NOT EXISTS action_type VARCHAR(100),
+  ADD COLUMN IF NOT EXISTS action_payload JSONB DEFAULT '{}'::jsonb;
 
 -- JAGO AI Assistant Chat History
 CREATE TABLE IF NOT EXISTS jago_chat_history (
@@ -438,3 +442,62 @@ INSERT INTO audit_logs (action, actor_name, actor_role, details, status) VALUES
 ('Sanction Released', 'Shri R. Sharma, IAS', 'Nodal Verification Officer', 'Batch #12 released to APBS gateway for automated credit.', 'Completed'),
 ('Return Notification', 'NPCI Gateway', 'APBS Clearing System', '1 account returned with dormant status. SMS triggered.', 'Warning'),
 ('Certificate Verified', 'DigiLocker API', 'API Setu Gateway', 'Automated verification cleared for applicant ST-2024-001.', 'Completed');
+
+-- ==============================================================================
+-- 5. DYNAMIC WEBHOOK TRIGGERS FOR ALL MOTA WEB DASHBOARD PROCESSES
+-- Dispatches notifications whenever an officer in web-dashboard updates an application,
+-- flags a deficiency, verifies a document, or settles a disbursement.
+-- ==============================================================================
+
+-- Trigger on 'applications' (Stage updates, Sanctions, Approvals, Exceptions)
+DROP TRIGGER IF EXISTS tr_notify_application_update ON applications;
+CREATE TRIGGER tr_notify_application_update
+AFTER UPDATE ON applications
+FOR EACH ROW
+EXECUTE FUNCTION supabase_functions.http_request(
+  'https://kvkptkctpiubbtoixxpm.supabase.co/functions/v1/notify-student',
+  'POST',
+  '{"Content-type":"application/json","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt2a3B0a2N0cGl1YmJ0b2l4eHBtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA1MjQwMzYsImV4cCI6MjEwNjEwMDAzNn0.newqwahOjEYwENR1ikOiEnuCMnTkgvExdmfQ5e4jysM"}',
+  '{}',
+  5000
+);
+
+-- Trigger on 'deficiencies' (Action Required, Document Correction, Deficiency Cleared)
+DROP TRIGGER IF EXISTS tr_notify_deficiency ON deficiencies;
+CREATE TRIGGER tr_notify_deficiency
+AFTER INSERT OR UPDATE ON deficiencies
+FOR EACH ROW
+EXECUTE FUNCTION supabase_functions.http_request(
+  'https://kvkptkctpiubbtoixxpm.supabase.co/functions/v1/notify-student',
+  'POST',
+  '{"Content-type":"application/json","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt2a3B0a2N0cGl1YmJ0b2l4eHBtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA1MjQwMzYsImV4cCI6MjEwNjEwMDAzNn0.newqwahOjEYwENR1ikOiEnuCMnTkgvExdmfQ5e4jysM"}',
+  '{}',
+  5000
+);
+
+-- Trigger on 'student_documents' (Officer Verifies or Rejects a Document in DigiVault)
+DROP TRIGGER IF EXISTS tr_notify_document_verification ON student_documents;
+CREATE TRIGGER tr_notify_document_verification
+AFTER UPDATE ON student_documents
+FOR EACH ROW
+EXECUTE FUNCTION supabase_functions.http_request(
+  'https://kvkptkctpiubbtoixxpm.supabase.co/functions/v1/notify-student',
+  'POST',
+  '{"Content-type":"application/json","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt2a3B0a2N0cGl1YmJ0b2l4eHBtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA1MjQwMzYsImV4cCI6MjEwNjEwMDAzNn0.newqwahOjEYwENR1ikOiEnuCMnTkgvExdmfQ5e4jysM"}',
+  '{}',
+  5000
+);
+
+-- Trigger on 'disbursements' (DBT Payment releases & APBS settling)
+DROP TRIGGER IF EXISTS tr_notify_disbursement ON disbursements;
+CREATE TRIGGER tr_notify_disbursement
+AFTER INSERT OR UPDATE ON disbursements
+FOR EACH ROW
+EXECUTE FUNCTION supabase_functions.http_request(
+  'https://kvkptkctpiubbtoixxpm.supabase.co/functions/v1/notify-student',
+  'POST',
+  '{"Content-type":"application/json","Authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt2a3B0a2N0cGl1YmJ0b2l4eHBtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA1MjQwMzYsImV4cCI6MjEwNjEwMDAzNn0.newqwahOjEYwENR1ikOiEnuCMnTkgvExdmfQ5e4jysM"}',
+  '{}',
+  5000
+);
+

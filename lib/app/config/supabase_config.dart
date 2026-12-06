@@ -23,4 +23,6 @@ class SupabaseConfig {
   static const String tableDisbursements = 'disbursements';
   static const String tableCoverageGaps = 'coverage_gaps';
   static const String tableFamilies = 'families';
+  static const String tableNotifications = 'student_notifications';
+  static const String tableJagoChatHistory = 'jago_chat_history';
 }

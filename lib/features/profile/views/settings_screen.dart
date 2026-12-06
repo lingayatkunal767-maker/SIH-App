@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sih_app/core/providers/locale_provider.dart';
 import 'package:sih_app/features/auth/views/login_screen.dart';
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
 import 'package:sih_app/core/services/supabase_service.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 
@@ -262,6 +263,7 @@ class SettingsScreen extends StatelessWidget {
             ),
           );
           if (confirm == true && context.mounted) {
+            GlobalJagoFab.hide();
             SupabaseService.logout();
             Navigator.of(context).pushAndRemoveUntil(
               MaterialPageRoute(builder: (_) => const LoginScreen()),

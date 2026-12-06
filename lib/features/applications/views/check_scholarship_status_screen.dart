@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/applications/views/application_details_screen.dart';
 import 'package:sih_app/features/home/views/home_screen.dart';
 import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/core/services/push_notification_service.dart';
 import 'package:sih_app/models/application.dart';
 
 class CheckScholarshipStatusScreen extends StatefulWidget {
@@ -14,16 +16,35 @@ class CheckScholarshipStatusScreen extends StatefulWidget {
 
 class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScreen> {
   ApplicationModel? _application;
+  StreamSubscription? _statusSub;
+  Timer? _pollTimer;
 
   @override
   void initState() {
     super.initState();
     _loadApplication();
+
+    // 1. Listen for instant real-time admin action events
+    _statusSub = PushNotificationService().onApplicationStatusChanged.listen((_) {
+      if (mounted) _loadApplication();
+    });
+
+    // 2. High-reliability polling every 3 seconds to ensure sync with Web Dashboard
+    _pollTimer = Timer.periodic(const Duration(seconds: 3), (_) {
+      if (mounted) _loadApplication();
+    });
+  }
+
+  @override
+  void dispose() {
+    _statusSub?.cancel();
+    _pollTimer?.cancel();
+    super.dispose();
   }
 
   Future<void> _loadApplication() async {
     try {
-      final student = SupabaseService.currentStudent;
+      final student = SupabaseService.currentStudent ?? await SupabaseService.fetchStudent();
       final apps = await SupabaseService.fetchApplications(studentId: student?.id);
       if (apps.isNotEmpty && mounted) {
         setState(() => _application = apps.first);
@@ -36,10 +57,68 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final themeBg = const Color(0xFFFFF5F6);
-    final primaryBrown = const Color(0xFF4B2127);
-    final lightBeige = const Color(0xFFFBF6F3);
-    final mediumBeige = const Color(0xFFF3E8DF);
+    const themeBg = Color(0xFFFFF5F6);
+    const primaryBrown = Color(0xFF4B2127);
+    const lightBeige = Color(0xFFFBF6F3);
+    const mediumBeige = Color(0xFFF3E8DF);
+
+    final statusStr = (_application?.status ?? '').toUpperCase();
+    final isSanctioned = statusStr == 'SANCTIONED';
+    final isDisbursed = statusStr == 'DISBURSED';
+    final isApproved = statusStr == 'APPROVED';
+    final isRejected = statusStr == 'REJECTED';
+    final isDeficiency = statusStr.contains('DEFICIENCY');
+
+    Color badgeBg = const Color(0xFFFDF0EC);
+    Color badgeColor = primaryBrown;
+    IconData badgeIcon = Icons.hourglass_bottom;
+    String badgeText = l10n?.underVerificationBadge ?? 'UNDER VERIFICATION';
+
+    if (isDisbursed) {
+      badgeBg = const Color(0xFFE8F5E9);
+      badgeColor = const Color(0xFF2E7D32);
+      badgeIcon = Icons.check_circle_outline;
+      badgeText = 'DISBURSED (PAID)';
+    } else if (isSanctioned || isApproved) {
+      badgeBg = const Color(0xFFE8F5E9);
+      badgeColor = const Color(0xFF2E7D32);
+      badgeIcon = Icons.verified_outlined;
+      badgeText = 'SANCTIONED & APPROVED';
+    } else if (isRejected) {
+      badgeBg = const Color(0xFFFFEBEE);
+      badgeColor = const Color(0xFFC62828);
+      badgeIcon = Icons.cancel_outlined;
+      badgeText = 'NOT APPROVED / REJECTED';
+    } else if (isDeficiency) {
+      badgeBg = const Color(0xFFFFF3E0);
+      badgeColor = const Color(0xFFE65100);
+      badgeIcon = Icons.warning_amber_rounded;
+      badgeText = 'DEFICIENCY RAISED';
+    }
+
+    String infoTitle = l10n?.alreadyHaveAppTitle ?? 'You already have a scholarship application in progress.';
+    String infoDesc = l10n?.alreadyHaveAppDesc ?? 'A student can receive only one scholarship at a time under Ministry guidelines.';
+    IconData infoIcon = Icons.info_outline;
+    Color infoIconBg = primaryBrown;
+
+    if (isDisbursed) {
+      final amount = _application?.sanctionedAmount.toInt() ?? 20000;
+      infoTitle = '🎉 Scholarship Disbursed: ₹$amount!';
+      infoDesc = 'Direct Benefit Transfer (DBT) has been credited to your bank account via PFMS/APBS.';
+      infoIcon = Icons.account_balance_wallet_outlined;
+      infoIconBg = const Color(0xFF2E7D32);
+    } else if (isSanctioned || isApproved) {
+      final amount = _application?.sanctionedAmount.toInt() ?? 20000;
+      infoTitle = '✅ Scholarship Sanctioned for ₹$amount!';
+      infoDesc = 'Sanction order approved by District Welfare Officer (DTWO). Queued for DBT clearing.';
+      infoIcon = Icons.verified;
+      infoIconBg = const Color(0xFF2E7D32);
+    } else if (isRejected) {
+      infoTitle = '⚠️ Application Not Approved';
+      infoDesc = 'Statutory verification was not cleared by District Welfare Officer. Please review exceptions or submit an appeal.';
+      infoIcon = Icons.warning_amber_rounded;
+      infoIconBg = const Color(0xFFC62828);
+    }
 
     return Scaffold(
       backgroundColor: themeBg,
@@ -147,7 +226,7 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
                           borderRadius: BorderRadius.circular(12),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.03),
+                              color: Colors.black.withValues(alpha: 0.03),
                               blurRadius: 10,
                               offset: const Offset(0, 4),
                             ),
@@ -162,19 +241,19 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFFDF0EC),
+                                    color: badgeBg,
                                     borderRadius: BorderRadius.circular(16),
                                   ),
                                   child: Row(
                                     children: [
-                                      Icon(Icons.hourglass_bottom, size: 12, color: primaryBrown),
+                                      Icon(badgeIcon, size: 12, color: badgeColor),
                                       const SizedBox(width: 4),
                                       Text(
-                                        l10n?.underVerificationBadge ?? 'UNDER VERIFICATION',
+                                        badgeText,
                                         style: TextStyle(
                                           fontSize: 10,
                                           fontWeight: FontWeight.w800,
-                                          color: primaryBrown,
+                                          color: badgeColor,
                                           letterSpacing: 0.5,
                                         ),
                                       ),
@@ -242,7 +321,7 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
                                         width: 6,
                                         height: 6,
                                         decoration: BoxDecoration(
-                                          color: primaryBrown,
+                                          color: badgeColor,
                                           shape: BoxShape.circle,
                                         ),
                                       ),
@@ -252,7 +331,7 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
                                         style: TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.w700,
-                                          color: primaryBrown,
+                                          color: badgeColor,
                                         ),
                                       ),
                                     ],
@@ -278,14 +357,14 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
                             Container(
                               padding: const EdgeInsets.all(6),
                               decoration: BoxDecoration(
-                                color: primaryBrown,
+                                color: infoIconBg,
                                 shape: BoxShape.circle,
                               ),
-                              child: const Icon(Icons.info_outline, color: Colors.white, size: 20),
+                              child: Icon(infoIcon, color: Colors.white, size: 20),
                             ),
                             const SizedBox(height: 16),
                             Text(
-                              l10n?.alreadyHaveAppTitle ?? 'You already have a scholarship application in progress.',
+                              infoTitle,
                               style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
@@ -296,7 +375,7 @@ class _CheckScholarshipStatusScreenState extends State<CheckScholarshipStatusScr
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              l10n?.alreadyHaveAppDesc ?? 'A student can receive only one scholarship at a time under Ministry guidelines.',
+                              infoDesc,
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w400,

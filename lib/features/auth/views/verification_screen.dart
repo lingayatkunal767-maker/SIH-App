@@ -8,6 +8,7 @@ import 'package:sih_app/features/verification/models/digilocker_models.dart';
 import 'package:sih_app/features/verification/services/digilocker_service.dart';
 import 'package:sih_app/features/verification/widgets/digilocker_auth_sheet.dart';
 import 'package:sih_app/features/verification/widgets/certificate_preview_dialog.dart';
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
 
 class VerificationScreen extends StatefulWidget {
   const VerificationScreen({super.key});
@@ -26,6 +27,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
   @override
   void initState() {
     super.initState();
+    GlobalJagoFab.hide();
     _checkExistingDocs();
   }
 

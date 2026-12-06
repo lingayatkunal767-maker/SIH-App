@@ -5,14 +5,19 @@ import 'package:sih_app/l10n/app_localizations.dart';
 
 import 'core/providers/locale_provider.dart';
 import 'core/services/supabase_service.dart';
+import 'core/services/push_notification_service.dart';
 import 'core/services/realtime_service.dart';
 import 'features/auth/views/splash_screen.dart';
+import 'features/jago/widgets/global_jago_fab.dart';
 
 final _navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SupabaseService.init();
+
+  PushNotificationService().navigatorKey = _navigatorKey;
+  await PushNotificationService().initialize();
 
   runApp(
     MultiProvider(
@@ -24,7 +29,6 @@ void main() async {
     ),
   );
 }
-
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -56,6 +60,12 @@ class MyApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
       ],
+      builder: (context, child) {
+        return GlobalJagoFab(
+          navigatorKey: _navigatorKey,
+          child: child,
+        );
+      },
       home: const SplashScreen(),
     );
   }

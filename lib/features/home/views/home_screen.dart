@@ -1,10 +1,10 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/features/profile/views/profile_screen.dart';
 import 'package:sih_app/features/applications/views/applications_screen.dart';
 import 'package:sih_app/features/applications/views/new_application_screen.dart';
-import 'package:sih_app/features/applications/views/application_details_screen.dart';
 import 'package:sih_app/features/applications/views/check_scholarship_status_screen.dart';
 import 'package:sih_app/features/documents/views/digivault_screen.dart';
 import 'package:sih_app/features/profile/views/notifications_screen.dart';
@@ -12,9 +12,11 @@ import 'package:sih_app/features/payments/views/payments_screen.dart';
 import 'package:sih_app/features/jago/views/jago_screen.dart';
 import 'package:sih_app/features/eligibility/views/check_eligibility_screen.dart';
 import 'package:sih_app/core/services/supabase_service.dart';
+import 'package:sih_app/core/services/push_notification_service.dart';
 import 'package:sih_app/models/student.dart';
 import 'package:sih_app/models/application.dart';
 import 'package:sih_app/models/scholarship.dart';
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
 
 class HomeScreen extends StatefulWidget {
   final int initialIndex;
@@ -38,21 +40,36 @@ class _HomeScreenState extends State<HomeScreen> {
   static const Color _green = Color(0xFF2E7D32);
   static const Color _greenBg = Color(0xFFE8F5E9);
   
-  static const double _kFabWidth = 142.0;
-  static const double _kFabHeight = 50.0;
-  
-  Offset? _jagoPosition;
-  bool _isDraggingJago = false;
   bool _hasAppliedForScholarship = false;
   StudentModel? _activeStudent;
   ApplicationModel? _activeApplication;
   List<ScholarshipModel> _dynamicSchemes = [];
+  StreamSubscription? _statusSub;
+  Timer? _homeRefreshTimer;
 
   @override
   void initState() {
     super.initState();
+    GlobalJagoFab.show();
     _selectedIndex = widget.initialIndex;
     _loadDynamicHomeData();
+
+    // 1. Listen for real-time admin processing notifications
+    _statusSub = PushNotificationService().onApplicationStatusChanged.listen((_) {
+      if (mounted) _loadDynamicHomeData();
+    });
+
+    // 2. Refresh dynamic status periodically to ensure sync with Web Dashboard
+    _homeRefreshTimer = Timer.periodic(const Duration(seconds: 4), (_) {
+      if (mounted) _loadDynamicHomeData();
+    });
+  }
+
+  @override
+  void dispose() {
+    _statusSub?.cancel();
+    _homeRefreshTimer?.cancel();
+    super.dispose();
   }
 
   Future<void> _loadDynamicHomeData() async {
@@ -89,16 +106,11 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final screenSize = MediaQuery.of(context).size;
-    final double rightSnapX = screenSize.width - _kFabWidth - 18.0;
-    final double defaultY = screenSize.height - kBottomNavigationBarHeight - 96.0;
 
-    final currentPos = _jagoPosition ?? Offset(rightSnapX, defaultY);
-    final clampedX = currentPos.dx.clamp(16.0, rightSnapX);
-    final clampedY = currentPos.dy.clamp(
-      kToolbarHeight + 10,
-      screenSize.height - kBottomNavigationBarHeight - _kFabHeight - 20,
-    );
+    // Guarantee JAGO floating assistant appears when user is in HomeScreen/tabs
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      GlobalJagoFab.show();
+    });
 
     if (_selectedIndex == 1) {
       return ApplicationsScreen(
@@ -111,105 +123,12 @@ class _HomeScreenState extends State<HomeScreen> {
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.dark,
       ),
-      child: Stack(
-        children: [
-          Scaffold(
-            backgroundColor: _bgColor,
-            body: SafeArea(
-              child: _buildBody(l10n),
-            ),
-            bottomNavigationBar: _buildBottomNav(l10n),
-          ),
-          if (_selectedIndex == 0)
-            AnimatedPositioned(
-              duration: _isDraggingJago ? Duration.zero : const Duration(milliseconds: 400),
-              curve: Curves.easeOutCubic,
-              left: clampedX,
-              top: clampedY,
-              child: GestureDetector(
-                onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const JagoScreen()));
-                },
-                onPanStart: (_) => setState(() => _isDraggingJago = true),
-                onPanUpdate: (details) {
-                  setState(() {
-                    final currentPos = _jagoPosition ?? Offset(rightSnapX, defaultY);
-                    final newX = (currentPos.dx + details.delta.dx).clamp(16.0, rightSnapX);
-                    final newY = (currentPos.dy + details.delta.dy).clamp(
-                      kToolbarHeight + 10,
-                      screenSize.height - kBottomNavigationBarHeight - _kFabHeight - 20,
-                    );
-                    _jagoPosition = Offset(newX, newY);
-                  });
-                },
-                onPanEnd: (details) {
-                  // Snap to left or right edge based on the final position
-                  final targetX = (clampedX < screenSize.width / 2) ? 16.0 : rightSnapX;
-                  final targetY = clampedY;
-                  setState(() {
-                    _isDraggingJago = false;
-                    _jagoPosition = Offset(targetX, targetY);
-                  });
-                },
-                child: _buildJagoFab(),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildJagoFab() {
-    return AnimatedScale(
-      scale: _isDraggingJago ? 1.05 : 1.0,
-      duration: const Duration(milliseconds: 150),
-      child: Material(
-        type: MaterialType.transparency,
-        child: Container(
-          width: _kFabWidth,
-          height: _kFabHeight,
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF8C3848), Color(0xFF4A1821)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(26),
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF4A1821).withValues(alpha: 0.45),
-                blurRadius: 14,
-                spreadRadius: 1,
-                offset: const Offset(0, 6),
-              ),
-              const BoxShadow(
-                color: Color(0x26000000),
-                blurRadius: 6,
-                offset: Offset(0, 2),
-              ),
-            ],
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.35),
-              width: 1.5,
-            ),
-          ),
-          child: const Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.mic, color: Colors.white, size: 20),
-              SizedBox(width: 6),
-              Text(
-                'JAGO',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 14,
-                  letterSpacing: 0.8,
-                ),
-              ),
-            ],
-          ),
+      child: Scaffold(
+        backgroundColor: _bgColor,
+        body: SafeArea(
+          child: _buildBody(l10n),
         ),
+        bottomNavigationBar: _buildBottomNav(l10n),
       ),
     );
   }
@@ -411,6 +330,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 MaterialPageRoute(builder: (context) => const NotificationsScreen()),
               );
             },
+            onLongPress: () {
+              PushNotificationService().triggerDemoFloatingBanner();
+            },
             child: Stack(
               clipBehavior: Clip.none,
               children: [
@@ -530,6 +452,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   context,
                   MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()),
                 );
+              } else {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()),
+                );
               }
             },
             child: Container(
@@ -539,83 +466,118 @@ class _HomeScreenState extends State<HomeScreen> {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: _borderColor),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              child: Builder(
+                builder: (context) {
+                  final statusUpper = (_activeApplication?.status ?? '').toUpperCase();
+                  final isSanctioned = statusUpper == 'SANCTIONED';
+                  final isDisbursed = statusUpper == 'DISBURSED';
+                  final isRejected = statusUpper == 'REJECTED';
+                  final amount = _activeApplication?.sanctionedAmount.toInt() ?? 20000;
+
+                  Color pillBg = _cardBg;
+                  Color pillColor = _primaryRed;
+                  String pillText = _activeApplication != null ? _activeApplication!.status : 'Not Started';
+                  String amountStr = _activeApplication != null && _activeApplication!.sanctionedAmount > 0
+                      ? '₹${_activeApplication!.sanctionedAmount.toInt()}'
+                      : 'Processing';
+
+                  if (isDisbursed) {
+                    pillBg = _greenBg;
+                    pillColor = _green;
+                    pillText = 'Disbursed';
+                    amountStr = '₹$amount';
+                  } else if (isSanctioned) {
+                    pillBg = _greenBg;
+                    pillColor = _green;
+                    pillText = 'Sanctioned';
+                    amountStr = '₹$amount';
+                  } else if (isRejected) {
+                    pillBg = const Color(0xFFFFEBEE);
+                    pillColor = const Color(0xFFC62828);
+                    pillText = 'Rejected';
+                    amountStr = '₹0';
+                  } else if (_activeApplication == null) {
+                    pillText = 'NOT STARTED';
+                    amountStr = '₹20,000';
+                  }
+
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.currency_rupee, color: _primaryRed, size: 20),
-                      Flexible(
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: _activeApplication?.status == 'DISBURSED' || _activeApplication?.status == 'SANCTIONED' ? _greenBg : _cardBg,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(
-                            _activeApplication?.status.toUpperCase() ?? 'NOT STARTED',
-                            style: TextStyle(
-                              fontSize: 9,
-                              fontWeight: FontWeight.bold,
-                              color: _activeApplication?.status == 'DISBURSED' || _activeApplication?.status == 'SANCTIONED' ? _green : _primaryRed,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Icon(Icons.currency_rupee, color: pillColor, size: 20),
+                          Flexible(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: pillBg,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                pillText.toUpperCase(),
+                                style: TextStyle(
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.bold,
+                                  color: pillColor,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'EXPECTED GRANT',
+                        style: TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.bold,
+                          color: _textMid,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                      Text(
+                        amountStr,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w900,
+                          color: _textDark,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _activeApplication?.courseName ?? 'Post-Matric AY 2024–25',
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: _textMid,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const Spacer(),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: _textDark,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          _activeApplication != null ? 'View details' : 'Apply now',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
                           ),
                         ),
                       ),
                     ],
-                  ),
-                  const SizedBox(height: 12),
-                  const Text(
-                    'EXPECTED GRANT',
-                    style: TextStyle(
-                      fontSize: 9,
-                      fontWeight: FontWeight.bold,
-                      color: _textMid,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                  Text(
-                    _activeApplication?.sanctionedAmount != null && _activeApplication!.sanctionedAmount > 0 
-                        ? '₹${_activeApplication!.sanctionedAmount.toInt()}' 
-                        : 'Processing',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w900,
-                      color: _textDark,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    _activeApplication?.courseName ?? 'Post-Matric AY 2024–25',
-                    style: const TextStyle(
-                      fontSize: 10,
-                      color: _textMid,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const Spacer(),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: _textDark,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      _activeApplication != null ? 'View details' : 'Apply now',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ],
+                  );
+                },
               ),
             ),
           ),
@@ -727,7 +689,30 @@ class _HomeScreenState extends State<HomeScreen> {
     final appId = _activeApplication?.id ?? 'MOTA-24-08172';
     final schemeName = _activeApplication?.courseName ?? 'Post-Matric Scholarship';
     final status = _activeApplication?.status ?? 'Under Verification';
-    final stage = _activeApplication?.currentStage ?? 3;
+    final statusUpper = status.toUpperCase();
+    final isSanctioned = statusUpper == 'SANCTIONED';
+    final isDisbursed = statusUpper == 'DISBURSED';
+    final isRejected = statusUpper == 'REJECTED';
+    final rawStage = _activeApplication?.currentStage ?? 3;
+    final effectiveStage = isDisbursed ? 5 : (isSanctioned ? 4 : (rawStage >= 5 ? 5 : rawStage));
+
+    Color badgeBg = const Color(0xFFFDF0EC);
+    Color badgeColor = _primaryRed;
+    String badgeText = status;
+
+    if (isDisbursed) {
+      badgeBg = const Color(0xFFE8F5E9);
+      badgeColor = const Color(0xFF2E7D32);
+      badgeText = 'DISBURSED';
+    } else if (isSanctioned) {
+      badgeBg = const Color(0xFFE8F5E9);
+      badgeColor = const Color(0xFF2E7D32);
+      badgeText = 'SANCTIONED';
+    } else if (isRejected) {
+      badgeBg = const Color(0xFFFFEBEE);
+      badgeColor = const Color(0xFFC62828);
+      badgeText = 'REJECTED';
+    }
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -758,16 +743,16 @@ class _HomeScreenState extends State<HomeScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: badgeBg,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: _borderColor),
+                  border: Border.all(color: badgeColor.withOpacity(0.3)),
                 ),
                 child: Text(
-                  status,
-                  style: const TextStyle(
+                  badgeText.toUpperCase(),
+                  style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
-                    color: _textDark,
+                    color: badgeColor,
                   ),
                 ),
               ),
@@ -785,7 +770,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Stage $stage of 5 · Health Score ${_activeApplication?.healthScore ?? 90}%',
+            'Stage $effectiveStage of 5 · Health Score ${_activeApplication?.healthScore ?? 90}%',
             style: const TextStyle(
               fontSize: 12,
               color: _textMid,
@@ -795,11 +780,11 @@ class _HomeScreenState extends State<HomeScreen> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildTrackerStep('Applied', stage >= 1 ? (stage == 1 ? 'active' : 'completed') : 'inactive', hasLeftLine: false, hasRightLine: true, isLeftCompleted: false, isRightCompleted: stage > 1),
-              _buildTrackerStep('School\nverified', stage >= 2 ? (stage == 2 ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: stage > 1, isRightCompleted: stage > 2),
-              _buildTrackerStep('District\nattested', stage >= 3 ? (stage == 3 ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: stage > 2, isRightCompleted: stage > 3),
-              _buildTrackerStep('Sanction', stage >= 4 ? (stage == 4 ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: stage > 3, isRightCompleted: stage > 4),
-              _buildTrackerStep('Paid', stage >= 5 ? 'completed' : 'inactive', hasLeftLine: true, hasRightLine: false, isLeftCompleted: stage >= 5, isRightCompleted: false),
+              _buildTrackerStep('Applied', effectiveStage >= 1 ? (effectiveStage == 1 ? 'active' : 'completed') : 'inactive', hasLeftLine: false, hasRightLine: true, isLeftCompleted: false, isRightCompleted: effectiveStage > 1),
+              _buildTrackerStep('School\nverified', effectiveStage >= 2 ? (effectiveStage == 2 ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: effectiveStage > 1, isRightCompleted: effectiveStage > 2),
+              _buildTrackerStep('District\nattested', effectiveStage >= 3 ? (effectiveStage == 3 ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: effectiveStage > 2, isRightCompleted: effectiveStage > 3),
+              _buildTrackerStep('Sanction', effectiveStage >= 4 ? (effectiveStage == 4 && !isDisbursed ? 'active' : 'completed') : 'inactive', hasLeftLine: true, hasRightLine: true, isLeftCompleted: effectiveStage > 3, isRightCompleted: effectiveStage > 4),
+              _buildTrackerStep('Paid', effectiveStage >= 5 ? 'completed' : 'inactive', hasLeftLine: true, hasRightLine: false, isLeftCompleted: effectiveStage >= 5, isRightCompleted: false),
             ],
           ),
           const SizedBox(height: 16),
@@ -807,7 +792,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 12),
           GestureDetector(
             onTap: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const ApplicationDetailsScreen()));
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const CheckScholarshipStatusScreen()));
             },
             child: Text(
               l10n?.trackStatus ?? 'Track status',

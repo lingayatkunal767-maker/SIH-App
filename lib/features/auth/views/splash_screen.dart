@@ -14,13 +14,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    GlobalJagoFab.isVisible.value = false;
-  }
-
-  @override
-  void dispose() {
-    GlobalJagoFab.isVisible.value = true;
-    super.dispose();
+    GlobalJagoFab.hide();
   }
 
   void _onContinue() {

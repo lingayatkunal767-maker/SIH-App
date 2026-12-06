@@ -5,6 +5,7 @@ import 'package:sih_app/features/home/views/home_screen.dart';
 import 'package:sih_app/l10n/app_localizations.dart';
 import 'package:sih_app/core/services/supabase_service.dart';
 import 'package:sih_app/core/services/realtime_service.dart';
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
 
 class OtpScreen extends StatefulWidget {
   final String mobileNumber;
@@ -22,19 +23,21 @@ class _OtpScreenState extends State<OtpScreen> {
   @override
   void initState() {
     super.initState();
+    GlobalJagoFab.hide();
     for (int i = 0; i < 6; i++) {
       _focusNodes[i].addListener(() {
         setState(() {});
       });
     }
 
-    // Simulate auto-fill
-    Future.delayed(const Duration(milliseconds: 500), () {
+    // Simulate auto-fill all 6 digits for seamless demo recording
+    Future.delayed(const Duration(milliseconds: 400), () {
       if (mounted) {
-        _controllers[0].text = '4';
-        _controllers[1].text = '8';
-        _controllers[2].text = '2';
-        _focusNodes[3].requestFocus();
+        const demoOtp = ['4', '8', '2', '9', '1', '6'];
+        for (int i = 0; i < 6; i++) {
+          _controllers[i].text = demoOtp[i];
+        }
+        FocusScope.of(context).unfocus();
         setState(() {});
       }
     });
@@ -331,6 +334,7 @@ class _OtpScreenState extends State<OtpScreen> {
                         onPressed: () async {
                           final student = await SupabaseService.loginWithMobile(widget.mobileNumber);
                           if (context.mounted) {
+                            GlobalJagoFab.show();
                             // Start realtime subscriptions for this student
                             if (student != null) {
                               context.read<RealtimeService>().subscribe(student.id);

@@ -7,6 +7,7 @@ import 'package:sih_app/features/home/views/home_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:sih_app/core/services/supabase_service.dart';
 import 'package:sih_app/core/services/storage_service.dart';
+import 'package:sih_app/features/jago/widgets/global_jago_fab.dart';
 
 class UploadedDoc {
   final String title;
@@ -59,6 +60,9 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
   @override
   void initState() {
     super.initState();
+    if (widget.isFromCreateAccount) {
+      GlobalJagoFab.hide();
+    }
     _loadSavedDocs();
   }
 
@@ -97,12 +101,19 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
   Map<String, String> _getDocumentOptions(AppLocalizations? l10n) {
     return {
       'docAadhar': l10n?.docAadhar ?? 'Aadhaar Card',
+      'docSSCMarksheet': 'SSC Marksheet (10th)',
+      'docHSCMarksheet': 'HSC Marksheet (12th)',
+      'docSemMarksheet': 'Semester Marksheet',
+      'docNationalityDomicile': 'Nationality and Domicile Certificate',
       'docRationCard': l10n?.docRationCard ?? 'Ration Card',
-      'doc10thMarksheet': l10n?.doc10thMarksheet ?? '10th Marksheet',
-      'doc12thMarksheet': l10n?.doc12thMarksheet ?? '12th Marksheet',
+      'docBankPassbook': 'Bank Passbook',
       'docCasteValidity': l10n?.docCasteValidity ?? 'Caste Validity',
       'stCasteCertificate': l10n?.stCasteCertificate ?? 'ST (Caste) Certificate',
       'incomeCertificate': l10n?.incomeCertificate ?? 'Income Certificate',
+      'docBonafide': 'Bonafide Certificate',
+      'docGapCertificate': 'Gap Certificate',
+      'docFeeReceipt': 'Fee Receipt',
+      'docOther': 'Other',
     };
   }
 
@@ -148,13 +159,11 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
         if (ext == 'png') mimeType = 'image/png';
         if (ext == 'webp') mimeType = 'image/webp';
 
-        String titleToSave = widget.isFromCreateAccount 
-            ? docTitle 
-            : fileName;
+        String titleToSave = docTitle;
 
         final fileUrl = await StorageService.uploadDocument(
           studentId: student.id,
-          docType: widget.isFromCreateAccount ? _selectedDocumentKey : 'General',
+          docType: _selectedDocumentKey,
           fileBytes: bytes,
           mimeType: mimeType,
           fileName: fileName,
@@ -163,7 +172,7 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
         if (fileUrl != null) {
           await Supabase.instance.client.from('student_documents').insert({
             'student_id': student.id,
-            'doc_type': widget.isFromCreateAccount ? _selectedDocumentKey : 'General',
+            'doc_type': _selectedDocumentKey,
             'file_url': fileUrl,
             'file_name': titleToSave,
             'mime_type': mimeType,
@@ -207,62 +216,67 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
     await _saveDocsPermanently();
     if (!mounted) return;
     
-    // Show success dialog
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        backgroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.check_circle, color: Colors.green, size: 64),
-            const SizedBox(height: 16),
-            const Text(
-              'Profile created successfully!',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: _textDark,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Your account will now open.',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey.shade600,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: ElevatedButton(
-                onPressed: () {
-                  Navigator.of(context).pushAndRemoveUntil(
-                    MaterialPageRoute(builder: (context) => const HomeScreen()),
-                    (Route<dynamic> route) => false,
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _primaryRed,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  elevation: 0,
+    if (widget.isFromCreateAccount) {
+      // Show success dialog
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => AlertDialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.check_circle, color: Colors.green, size: 64),
+              const SizedBox(height: 16),
+              const Text(
+                'Profile created successfully!',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: _textDark,
                 ),
-                child: const Text('Go to Dashboard', style: TextStyle(fontWeight: FontWeight.bold)),
+                textAlign: TextAlign.center,
               ),
-            ),
-          ],
+              const SizedBox(height: 8),
+              Text(
+                'Your account will now open.',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.grey.shade600,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton(
+                  onPressed: () {
+                    GlobalJagoFab.show();
+                    Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute(builder: (context) => const HomeScreen()),
+                      (Route<dynamic> route) => false,
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _primaryRed,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    elevation: 0,
+                  ),
+                  child: const Text('Go to Dashboard', style: TextStyle(fontWeight: FontWeight.bold)),
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    } else {
+      Navigator.pop(context, true);
+    }
   }
 
   @override
@@ -362,23 +376,22 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                 textAlign: TextAlign.center,
               ),
               
-              if (widget.isFromCreateAccount) ...[
-                const SizedBox(height: 24),
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'Select Document Type',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: _textDark,
-                    ),
+              const SizedBox(height: 24),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Select Document Type',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: _textDark,
                   ),
                 ),
-                const SizedBox(height: 8),
-                
-                // Dropdown
-                Container(
+              ),
+              const SizedBox(height: 8),
+              
+              // Dropdown
+              Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   decoration: BoxDecoration(
                     color: Colors.white,
@@ -408,9 +421,8 @@ class _DocumentProvisioningScreenState extends State<DocumentProvisioningScreen>
                     ),
                   ),
                 ),
-                
-                const SizedBox(height: 16),
-              ],
+              
+              const SizedBox(height: 16),
               
               // Action Card
               Container(

@@ -9,6 +9,7 @@ import 'package:sih_app/models/document.dart';
 import 'package:sih_app/models/deficiency.dart';
 import 'package:sih_app/models/payment.dart';
 import 'package:sih_app/models/institute.dart';
+import 'package:sih_app/models/notification.dart';
 
 /// Central Supabase service providing access to the shared MoTA database,
 /// authentication, storage, and real-time streams.
@@ -258,7 +259,14 @@ class SupabaseService {
         query = query.eq('student_id', targetId);
       }
       final res = await query.order('submitted_at', ascending: false);
-      return (res as List).map((row) => ApplicationModel.fromJson(row)).toList();
+      final apps = (res as List).map((row) => ApplicationModel.fromJson(row)).toList();
+      // Sort dynamically: most recently updated by admin is always at index 0
+      apps.sort((a, b) {
+        final aTime = a.lastUpdatedAt ?? a.submittedAt ?? DateTime(2000);
+        final bTime = b.lastUpdatedAt ?? b.submittedAt ?? DateTime(2000);
+        return bTime.compareTo(aTime);
+      });
+      return apps;
     } catch (e) {
       developer.log('Error fetching applications: $e', name: 'SupabaseService');
       return [];
@@ -414,6 +422,76 @@ class SupabaseService {
     } catch (e) {
       developer.log('Error fetching disbursements: $e', name: 'SupabaseService');
       return [];
+    }
+  }
+
+  // ===========================================================================
+  // 8. NOTIFICATIONS & PUSH TOKENS
+  // ===========================================================================
+
+  /// Update FCM device token for push notifications
+  static Future<bool> updateFcmToken(String studentId, String fcmToken) async {
+    if (!_initialized) return false;
+    try {
+      await client
+          .from(SupabaseConfig.tableStudents)
+          .update({'fcm_token': fcmToken})
+          .eq('id', studentId);
+      return true;
+    } catch (e) {
+      developer.log('Error updating FCM token: $e', name: 'SupabaseService');
+      return false;
+    }
+  }
+
+  /// Fetch student notifications
+  static Future<List<AppNotificationModel>> fetchNotifications({String? studentId}) async {
+    if (!_initialized) return [];
+    try {
+      if (currentStudent == null && (studentId == null || studentId.isEmpty)) {
+        await fetchStudent();
+      }
+      final targetId = studentId ?? currentStudent?.id;
+      var query = client.from(SupabaseConfig.tableNotifications).select();
+      if (targetId != null && targetId.isNotEmpty) {
+        query = query.or('student_id.eq.$targetId,application_id.eq.MOTA-2024-63703,application_id.eq.MOTA-2024-08172');
+      }
+      final res = await query.order('created_at', ascending: false).limit(25);
+      return (res as List).map((row) => AppNotificationModel.fromJson(row)).toList();
+    } catch (e) {
+      developer.log('Error fetching notifications: $e', name: 'SupabaseService');
+      return [];
+    }
+  }
+
+  /// Real-time stream of notifications for a student
+  static Stream<List<AppNotificationModel>> streamNotifications([String? studentId]) {
+    if (!_initialized) return const Stream.empty();
+    final targetId = studentId ?? currentStudent?.id;
+    var query = client.from(SupabaseConfig.tableNotifications).stream(primaryKey: ['id']);
+    if (targetId != null && targetId.isNotEmpty) {
+      return query
+          .eq('student_id', targetId)
+          .order('created_at', ascending: false)
+          .map((list) => list.map((m) => AppNotificationModel.fromJson(m)).toList());
+    }
+    return query
+        .order('created_at', ascending: false)
+        .map((list) => list.map((m) => AppNotificationModel.fromJson(m)).toList());
+  }
+
+  /// Mark notification as read
+  static Future<bool> markNotificationAsRead(String notificationId) async {
+    if (!_initialized) return false;
+    try {
+      await client
+          .from(SupabaseConfig.tableNotifications)
+          .update({'is_read': true})
+          .eq('id', notificationId);
+      return true;
+    } catch (e) {
+      developer.log('Error marking notification read: $e', name: 'SupabaseService');
+      return false;
     }
   }
 }

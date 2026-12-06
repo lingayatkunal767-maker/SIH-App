@@ -22,168 +22,151 @@ class JagoAIService {
     final cleanQuery = query.toLowerCase().trim();
     final lang = languageCode.toUpperCase();
     String intent = 'GENERAL';
-    ChatMessage? response;
+    ChatMessage response;
 
-    // 1. Try Gemini Generative AI first for dynamic, conversational answers
-    if (ApiConstants.geminiApiKey.isNotEmpty) {
-      try {
-        final geminiReply = await _callGeminiApi(query, lang);
-        if (geminiReply != null && geminiReply.trim().isNotEmpty) {
-          intent = 'GEMINI_AI_REPLY';
-
-          // If the query is related to status or income deficiency, attach interactive action
-          JagoStatusCard? statusCard;
-          if (_matchesPattern(cleanQuery, ['income', 'deficiency', 'reject', 'renew', 'आय', 'उत्पन्न'])) {
-            final app = await _repository.getActiveApplication();
-            if (app['hasDeficiency'] == true && onReviewIncomeAction != null) {
-              statusCard = JagoStatusCard(
-                schemeName: app['schemeName'] ?? 'Post-Matric ST Scholarship',
-                status: 'ACTION REQUIRED',
-                statusSubtitle: 'Document deficiency detected',
-                items: [
-                  const JagoStatusItem(
-                    icon: Icons.error_outline,
-                    iconColor: Color(0xFFD32F2F),
-                    title: 'Income Certificate Expired',
-                    subtitle: 'Requires Tahsildar FY 24-25 certificate',
-                    badgeText: 'Action Needed',
-                    badgeIcon: Icons.warning_amber_rounded,
-                  ),
-                ],
-                actionButtonText: 'Review Income Certificate',
-                actionButtonIcon: Icons.upload_file,
-                onAction: onReviewIncomeAction,
-              );
-            }
-          }
-
-          response = ChatMessage(
-            id: DateTime.now().millisecondsSinceEpoch.toString(),
-            text: geminiReply.trim(),
-            isUser: false,
-            timestamp: DateTime.now(),
-            statusCard: statusCard,
-            suggestionChips: [
-              JagoStrings.get('checkStatus', lang),
-              JagoStrings.get('documentsRequired', lang),
-              JagoStrings.get('dbtStatus', lang),
-              JagoStrings.get('checkEligibility', lang),
-            ],
-          );
-        }
-      } catch (e) {
-        debugPrint('Gemini AI error: $e. Falling back to rule-based engine.');
-      }
-    }
-
-    // 2. Offline / Fallback Rule-Based Engine
-    if (response == null) {
-      if (_matchesPattern(cleanQuery, [
-        'status',
-        'track',
-        'application status',
-        'post-matric',
-        'scholarship status',
-        'where is my',
-        'verification',
-        'स्थिति',
-        'अर्ज',
-        'पडताळणी',
-        'దరఖాస్తు',
-        'పరిశీలన',
-        'நிலை',
-        'சரிபார்ப்பு',
-      ])) {
-        intent = 'APPLICATION_STATUS';
-        response = await _generateStatusResponse(
-          lang: lang,
-          onReviewIncome: onReviewIncomeAction,
+    // 1. Check for live application status queries
+    if (_matchesPattern(cleanQuery, [
+      'status',
+      'track',
+      'application status',
+      'post-matric',
+      'scholarship status',
+      'where is my',
+      'verification',
+      'स्थिति',
+      'अर्ज',
+      'पडताळणी',
+      'దరఖాస్తు',
+      'పరిశీలన',
+      'நிலை',
+      'சரிபார்ப்பு',
+    ])) {
+      intent = 'APPLICATION_STATUS';
+      response = await _generateStatusResponse(
+        lang: lang,
+        onReviewIncome: onReviewIncomeAction,
+      );
+    } else if (_matchesPattern(cleanQuery, [
+      'eligibility',
+      'eligible',
+      'can i apply',
+      'criteria',
+      'qualify',
+      'income limit',
+      'scheme',
+      'पात्रता',
+      'पात्र',
+      'అర్హత',
+      'స్కాలర్‌షిప్',
+      'தகுதி',
+      'உதவித்தொகை',
+    ])) {
+      intent = 'ELIGIBILITY_CHECK';
+      response = await _generateEligibilityResponse(lang: lang);
+    } else if (_matchesPattern(cleanQuery, [
+      'document',
+      'documents',
+      'certificate',
+      'what to upload',
+      'required',
+      'papers',
+      'digilocker',
+      'digivault',
+      'दस्तावेज',
+      'कागदपत्रे',
+      'పత్రాలు',
+      'ధృవీకరణ',
+      'ஆவணங்கள்',
+      'சான்றிதழ்',
+    ])) {
+      intent = 'DOCUMENTS_REQUIRED';
+      response = _generateDocumentsResponse(lang: lang);
+    } else if (_matchesPattern(cleanQuery, [
+      'dbt',
+      'payment',
+      'disbursement',
+      'money',
+      'bank',
+      'aadhaar seed',
+      'npci',
+      'pfms',
+      'account',
+      'भुगतान',
+      'पैसे',
+      'पेमेंट',
+      'ఖాతా',
+      'చెల్లింపు',
+      'பணம்',
+      'கணக்கு',
+    ])) {
+      intent = 'DBT_PAYMENT_STATUS';
+      response = await _generateDbtResponse(lang: lang);
+    } else if (_matchesPattern(cleanQuery, [
+      'income certificate',
+      'renew income',
+      'fy 24-25',
+      'tahsildar',
+      'update income',
+      'आय प्रमाण',
+      'उत्पन्न',
+      'ఆదాయ',
+      'வருமானம்',
+    ])) {
+      intent = 'DEFICIENCY_RESOLUTION';
+      response = _generateIncomeRenewalResponse(lang: lang);
+    } else {
+      // 5. Query Supabase jago_knowledge (RAG Fallback)
+      final ragResponse = await _repository.queryJagoKnowledge(query, lang);
+      if (ragResponse != null && ragResponse.isNotEmpty) {
+        intent = 'KNOWLEDGE_BASE_RAG';
+        response = ChatMessage(
+          id: DateTime.now().millisecondsSinceEpoch.toString(),
+          text: ragResponse,
+          isUser: false,
+          timestamp: DateTime.now(),
+          suggestionChips: [
+            JagoStrings.get('checkStatus', lang),
+            JagoStrings.get('documentsRequired', lang),
+          ],
         );
-      } else if (_matchesPattern(cleanQuery, [
-        'eligibility',
-        'eligible',
-        'can i apply',
-        'criteria',
-        'qualify',
-        'income limit',
-        'scheme',
-        'पात्रता',
-        'पात्र',
-        'అర్హత',
-        'స్కాలర్‌షిప్',
-        'தகுதி',
-        'உதவித்தொகை',
-      ])) {
-        intent = 'ELIGIBILITY_CHECK';
-        response = await _generateEligibilityResponse(lang: lang);
-      } else if (_matchesPattern(cleanQuery, [
-        'document',
-        'documents',
-        'certificate',
-        'what to upload',
-        'required',
-        'papers',
-        'digilocker',
-        'digivault',
-        'दस्तावेज',
-        'कागदपत्रे',
-        'పత్రాలు',
-        'ధృవీకరణ',
-        'ஆவணங்கள்',
-        'சான்றிதழ்',
-      ])) {
-        intent = 'DOCUMENTS_REQUIRED';
-        response = _generateDocumentsResponse(lang: lang);
-      } else if (_matchesPattern(cleanQuery, [
-        'dbt',
-        'payment',
-        'disbursement',
-        'money',
-        'bank',
-        'aadhaar seed',
-        'npci',
-        'pfms',
-        'account',
-        'भुगतान',
-        'पैसे',
-        'पेमेंट',
-        'ఖాతా',
-        'చెల్లింపు',
-        'பணம்',
-        'கணக்கு',
-      ])) {
-        intent = 'DBT_PAYMENT_STATUS';
-        response = await _generateDbtResponse(lang: lang);
-      } else if (_matchesPattern(cleanQuery, [
-        'income certificate',
-        'renew income',
-        'fy 24-25',
-        'tahsildar',
-        'update income',
-        'आय प्रमाण',
-        'उत्पन्न',
-        'ఆదాయ',
-        'வருமானம்',
-      ])) {
-        intent = 'DEFICIENCY_RESOLUTION';
-        response = _generateIncomeRenewalResponse(lang: lang);
+      } else if (ApiConstants.geminiApiKey.isNotEmpty) {
+        ChatMessage? geminiMsg;
+        try {
+          final geminiReply = await _callGeminiApi(query, lang);
+          if (geminiReply != null && geminiReply.isNotEmpty) {
+            intent = 'GEMINI_AI_REPLY';
+            geminiMsg = ChatMessage(
+              id: DateTime.now().millisecondsSinceEpoch.toString(),
+              text: geminiReply,
+              isUser: false,
+              timestamp: DateTime.now(),
+              suggestionChips: [
+                JagoStrings.get('checkStatus', lang),
+                JagoStrings.get('documentsRequired', lang),
+                JagoStrings.get('dbtStatus', lang),
+                JagoStrings.get('checkEligibility', lang),
+              ],
+            );
+          }
+        } catch (e) {
+          debugPrint('Gemini API call error: $e. Falling back to MoTA domain engine.');
+        }
+        response = geminiMsg ?? _generateDefaultMoTAResponse(query, lang: lang);
       } else {
         intent = 'GENERAL_MOTA_QUERY';
         response = _generateDefaultMoTAResponse(query, lang: lang);
       }
     }
 
-    final finalResponse = response;
-
     // Persist conversation to Supabase jago_chat_history in the background
     _repository.logChatMessage(
       query: query,
-      response: finalResponse.text,
+      response: response.text,
       intent: intent,
       languageCode: lang,
     );
 
-    return finalResponse;
+    return response;
   }
 
   bool _matchesPattern(String text, List<String> keywords) {
@@ -561,48 +544,148 @@ class JagoAIService {
   }
 
   ChatMessage _generateDefaultMoTAResponse(String query, {required String lang}) {
+    final clean = query.toLowerCase();
     String text;
+    List<String> chips = [
+      JagoStrings.get('checkEligibility', lang),
+      JagoStrings.get('checkStatus', lang),
+      JagoStrings.get('documentsRequired', lang),
+      JagoStrings.get('dbtStatus', lang),
+    ];
 
-    if (lang == 'HI') {
+    // Check for specific app-related questions
+    if (clean.contains('how to apply') ||
+        clean.contains('apply') ||
+        clean.contains('आवेदन कैसे') ||
+        clean.contains('अर्ज कसा') ||
+        clean.contains('దరఖాస్తు చేయడం ఎలా')) {
+      if (lang == 'HI') {
+        text = "📝 धृति (Dhriti) ऐप में छात्रवृत्ति के लिए आवेदन कैसे करें:\n\n"
+            "1. 'होम' (Home) स्क्रीन पर जाएं और 'Apply Now' या किसी पात्र योजना पर टैप करें।\n"
+            "2. अपनी कक्षा/डिग्री के अनुसार छात्रवृत्ति चुनें (जैसे पोस्ट-मैट्रिक छात्रवृत्ति)।\n"
+            "3. आपके दस्तावेज़ (जाति और आय प्रमाण पत्र) 'डिजिव्हॉल्ट' (DigiVault) से स्वचालित रूप से लिंक हो जाएंगे।\n"
+            "4. अपने विवरण की समीक्षा करें और 'Submit Application' पर क्लिक करें। आपका आवेदन तुरंत संबंधित संस्थान और कल्याण अधिकारी को भेज दिया जाएगा!";
+        chips = ['पात्रता जांचें', 'दस्तावेज आवश्यकता', 'आवेदन स्थिति'];
+      } else if (lang == 'MR') {
+        text = "📝 धृती (Dhriti) ॲपमध्ये शिष्यवृत्तीसाठी अर्ज कसा करावा:\n\n"
+            "1. 'होम' स्क्रीनवर जा आणि 'Apply Now' किंवा संबंधित योजनेवर क्लिक करा.\n"
+            "2. तुमच्या शिक्षणानुसार योजना निवडा (उदा. पोस्ट-मॅट्रिक शिष्यवृत्ती).\n"
+            "3. तुमची कागदपत्रे 'डिजिव्हॉल्ट' (DigiVault) मधून थेट जोडली जातील.\n"
+            "4. माहिती तपासा आणि 'Submit Application' वर क्लिक करा. अर्ज थेट संबंधित अधिकाऱ्याकडे जमा होईल!";
+        chips = ['पात्रता तपासा', 'कागदपत्रे', 'अर्ज स्थिती'];
+      } else if (lang == 'TE') {
+        text = "📝 ధృతి (Dhriti) యాప్‌లో స్కాలర్‌షిప్ కోసం ఎలా దరఖాస్తు చేయాలి:\n\n"
+            "1. 'హోమ్' స్క్రీన్‌కి వెళ్లి 'Apply Now' బటన్‌పై నొక్కండి.\n"
+            "2. మీ కోర్సు ప్రకారం తగిన స్కాలర్‌షిప్ పథకాన్ని ఎంచుకోండి (ఉదా. పోస్ట్-మెట్రిక్).\n"
+            "3. మీ ధృవీకరణ పత్రాలు 'డిజివాల్ట్' (DigiVault) నుండి ఆటోమేటిక్‌గా జతచేయబడతాయి.\n"
+            "4. వివరాలను సమీక్షించి 'Submit Application' పై నొక్కండి!";
+        chips = ['అర్హత తనిఖీ', 'పత్రాలు', 'దరఖాస్తు స్థితి'];
+      } else {
+        text = "📝 How to Apply for a Scholarship in the Dhriti App:\n\n"
+            "1. Go to the 'Home' screen and tap 'Apply Now' or select an eligible scheme card.\n"
+            "2. Choose your scheme (e.g. Post-Matric Scholarship for ST Students).\n"
+            "3. Your statutory documents (Caste & Income certificates) are auto-fetched from DigiVault.\n"
+            "4. Review your profile details and tap 'Submit Application'. Your application is instantly routed to your Institute & District Welfare Officer (DWO)!";
+        chips = ['Check Eligibility', 'Required Documents', 'Track Status'];
+      }
+    } else if (clean.contains('digivault') ||
+        clean.contains('upload document') ||
+        clean.contains('डिजिव्हॉल्ट') ||
+        clean.contains('दस्तावेज अपलोड') ||
+        clean.contains('कागदपत्रे')) {
+      if (lang == 'HI') {
+        text = "📂 डिजिव्हॉल्ट (DigiVault) क्या है और दस्तावेज़ कैसे देखें:\n\n"
+            "• डिजिव्हॉल्ट आपका सुरक्षित डिजिटल लॉकर है जो डिजिलॉकर (DigiLocker) API से जुड़ा है।\n"
+            "• यह आपके जाति प्रमाण पत्र, आय प्रमाण पत्र और 10वीं/12वीं अंकपत्र को तुरंत सत्यापित करता है।\n"
+            "• यदि किसी अधिकारी ने दस्तावेज़ में त्रुटि बताई है, तो आप डिजिव्हॉल्ट में जाकर 1-क्लिक में नया प्रमाण पत्र अपलोड कर सकते हैं।\n"
+            "• इसे देखने के लिए नीचे दिए गए नेविगेशन बार में 'DigiVault' टैब पर टैप करें।";
+      } else {
+        text = "📂 What is DigiVault & How to Manage Documents:\n\n"
+            "• DigiVault is your statutory digital locker integrated with DigiLocker API Setu.\n"
+            "• It auto-verifies your ST Caste Certificate, Income Certificate, Marksheets, and Passbook with verified green badges.\n"
+            "• If an officer flags an outdated document, you can re-upload your updated certificate directly in DigiVault in 1-click.\n"
+            "• Access it anytime by tapping the 'DigiVault' tab in the bottom navigation bar.";
+      }
+      chips = ['Upload New Certificate', 'Check Status', 'DBT Status'];
+    } else if (clean.contains('language') ||
+        clean.contains('भाषा') ||
+        clean.contains('భాష') ||
+        clean.contains('மொழி')) {
+      if (lang == 'HI') {
+        text = "🌐 भाषा कैसे बदलें (How to Change Language):\n\n"
+            "• ऐप में ऊपर दिए गए 'भाषा' (Language) आइकन पर टैप करें, या\n"
+            "• 'Profile' टैब -> 'Settings' -> 'Language' पर जाएं।\n"
+            "• धृति ऐप 5 भाषाओं का समर्थन करता है: English, हिंदी, मराठी, తెలుగు, और தமிழ்।\n"
+            "• आप जागो (JAGO) से अपनी पसंदीदा भाषा में बोलकर या लिखकर भी बात कर सकते हैं!";
+      } else {
+        text = "🌐 How to Change Language in the Dhriti App:\n\n"
+            "• Tap the Language icon on the top app bar, or\n"
+            "• Go to the 'Profile' tab -> 'Settings' -> 'Language'.\n"
+            "• Dhriti supports 5 languages: English, Hindi (हिंदी), Marathi (मराठी), Telugu (తెలుగు), and Tamil (தமிழ்).\n"
+            "• You can also converse with JAGO by voice or text in any of these languages!";
+      }
+      chips = ['English', 'हिंदी', 'मराठी', 'తెలుగు', 'தமிழ்'];
+    } else if (clean.contains('receipt') ||
+        clean.contains('रसीद') ||
+        clean.contains('पावती') ||
+        clean.contains('రసీదు')) {
+      if (lang == 'HI') {
+        text = "🧾 भुगतान रसीद (Payment Receipt) कैसे प्राप्त करें:\n\n"
+            "1. नीचे दिए गए नेविगेशन में 'Payments' टैब पर टैप करें।\n"
+            "2. आपको प्रत्यक्ष लाभ अंतरण (DBT) द्वारा बैंक खाते में जमा की गई राशि और UTR नंबर दिखाई देगा।\n"
+            "3. आधिकारिक सरकारी रसीद देखने और डाउनलोड करने के लिए 'View Receipt' पर क्लिक करें!";
+      } else {
+        text = "🧾 How to View & Download Your Payment Receipt:\n\n"
+            "1. Tap the 'Payments' tab in the bottom navigation bar.\n"
+            "2. View your Direct Benefit Transfer (DBT) credit history, credited date, and PFMS UTR number.\n"
+            "3. Tap 'View Receipt' to preview and download the official MoTA disbursement receipt!";
+      }
+      chips = ['Check DBT Status', 'View Application', 'Speak to Helpdesk'];
+    } else if (lang == 'HI') {
       text =
-          "मैं जागो (JAGO) हूँ, जनजातीय कार्य मंत्रालय (MoTA) का आधिकारिक सहायक। मैं आपकी इन विषयों में सहायता कर सकता हूँ:\n\n"
-          "• पोस्ट-मैट्रिक एवं प्री-मैट्रिक एसटी छात्रवृत्ति आवेदन की स्थिति देखना\n"
-          "• छात्रवृत्ति योजनाओं के लिए पात्रता जांचना\n"
-          "• जाति एवं आय प्रमाण पत्र संबंधी समस्याओं का समाधान\n"
-          "• आधार एवं बैंक डीबीटी (DBT) भुगतान स्थिति जांचना\n\n"
-          "कृपया अपना प्रश्न पूछें या नीचे दिए गए विकल्पों में से चुनें।";
+          "मैं जागो (JAGO) हूँ, धृति (Dhriti) और जनजातीय कार्य मंत्रालय (MoTA) का आधिकारिक AI सहायक। मैं आपकी इन सभी विषयों में सहायता कर सकता हूँ:\n\n"
+          "• छात्रवृत्ति आवेदन की स्थिति और 4-चरणीय सत्यापन ट्रैक करना\n"
+          "• नई छात्रवृत्ति योजनाओं के लिए पात्रता जांचना और आवेदन करना\n"
+          "• डिजिव्हॉल्ट (DigiVault) में जाति व आय प्रमाण पत्र अपलोड/सत्यापित करना\n"
+          "• आधार-NPCI बैंक डीबीटी (DBT) भुगतान स्थिति व रसीद देखना\n"
+          "• ऐप नेविगेशन, भाषा बदलने और सामान्य सहायता\n\n"
+          "कृपया ऐप से संबंधित अपना कोई भी प्रश्न पूछें या नीचे दिए गए विकल्पों में से चुनें।";
     } else if (lang == 'MR') {
       text =
-          "मी जागो (JAGO) आहे, आदिवासी कार्य मंत्रालय (MoTA) चा अधिकृत सहाय्यक. मी तुम्हाला खालील गोष्टींमध्ये मदत करू शकतो:\n\n"
-          "• पोस्ट-मॅट्रिक व प्री-मॅट्रिक शिष्यवृत्ती अर्जाची स्थिती तपासणे\n"
-          "• विविध आदिवासी योजनांसाठी पात्रता तपासणे\n"
-          "• जात व उत्पन्न प्रमाणपत्र त्रुटींचे निवारण\n"
-          "• आधार बँक डीबीटी (DBT) पेमेंट स्थिती तपासणे\n\n"
-          "कृपया आपला प्रश्न विचारा किंवा खालील पर्यायांवर क्लिक करा.";
+          "मी जागो (JAGO) आहे, धृती (Dhriti) आणि आदिवासी कार्य मंत्रालय (MoTA) चा अधिकृत AI सहाय्यक. मी तुम्हाला खालील सर्व बाबींमध्ये मदत करू शकतो:\n\n"
+          "• शिष्यवृत्ती अर्जाची थेट स्थिती व पडताळणी तपासणे\n"
+          "• विविध योजनांसाठी पात्रता तपासणे व नवीन अर्ज करणे\n"
+          "• डिजिव्हॉल्ट (DigiVault) मध्ये जात व उत्पन्न प्रमाणपत्रे अपलोड करणे\n"
+          "• आधार-बँक डीबीटी (DBT) पेमेंट जमा तपासणे व पावती मिळवणे\n"
+          "• ॲप वापरणे, भाषा बदलणे व इतर कोणतीही मदत\n\n"
+          "कृपया आपला कोणताही प्रश्न विचारा किंवा खालील पर्यायांवर क्लिक करा.";
     } else if (lang == 'TE') {
       text =
-          "నేను జాగో (JAGO), గిరిజన వ్యవహారాల మంత్రిత్వ శాఖ (MoTA) అధికారిక సహాయకుడను. నేను మీకు సహాయం చేయగలను:\n\n"
-          "• పోస్ట్-మెట్రిక్ & ప్రీ-మెట్రిక్ స్కాలర్‌షిప్ దరఖాస్తు స్థితిని తనిఖీ చేయడం\n"
-          "• స్కాలర్‌షిప్ పథకాల అర్హతను పరిశీలించడం\n"
-          "• కుల మరియు ఆదాయ ధృవీకరణ పత్రాల సమస్యల పరిష్కారం\n"
-          "• ఆధార్ మరియు బ్యాంక్ DBT చెల్లింపు స్థితిని తనిఖీ చేయడం\n\n"
-          "దయచేసి మీ ప్రశ్నను అడగండి లేదా క్రింది ఎంపికలను ఎంచుకోండి.";
+          "నేను జాగో (JAGO), ధృతి (Dhriti) & గిరిజన వ్యవహారాల మంత్రిత్వ శాఖ (MoTA) అధికారిక AI సహాయకుడను. నేను మీకు సహాయం చేయగలను:\n\n"
+          "• స్కాలర్‌షిప్ దరఖాస్తు తాజా స్థితిని తనిఖీ చేయడం\n"
+          "• అర్హత తనిఖీ చేసి నూతన స్కాలర్‌షిప్‌కు దరఖాస్తు చేసుకోవడం\n"
+          "• డిజివాల్ట్ (DigiVault) లో పత్రాలను అప్‌లోడ్ & ధృవీకరించడం\n"
+          "• ఆధార్-బ్యాంక్ DBT చెల్లింపు స్థితి మరియు రసీదులు పొందడం\n"
+          "• యాప్ ఫీచర్లు మరియు భాషను మార్చుకోవడం\n\n"
+          "దయచేసి యాప్‌కు సంబంధించిన మీ ప్రశ్నను అడగండి లేదా క్రింది ఎంపికలను ఎంచుకోండి.";
     } else if (lang == 'TA') {
       text =
-          "நான் ஜாகோ (JAGO), பழங்குடியினர் விவகார அமைச்சகத்தின் (MoTA) அதிகாரப்பூர்வ உதவியாளர். நான் உதவ முடியும்:\n\n"
-          "• போஸ்ட்-மெட்ரிக் கல்வி உதவித்தொகை விண்ணப்ப நிலையை அறிய\n"
-          "• உதவித்தொகை திட்டங்களின் தகுதியை சரிபார்க்க\n"
-          "• சாதி மற்றும் வருமானச் சான்றிதழ் சிக்கல்களை தீர்க்க\n"
-          "• ஆதார் மற்றும் வங்கி DBT கட்டண நிலையை சரிபார்க்க\n\n"
+          "நான் ஜாகோ (JAGO), திரிதி (Dhriti) மற்றும் பழங்குடியினர் விவகார அமைச்சகத்தின் (MoTA) அதிகாரப்பூர்வ AI உதவியாளர். நான் உதவ முடியும்:\n\n"
+          "• உதவித்தொகை விண்ணப்ப நிலையை நிகழ்நேரத்தில் அறிய\n"
+          "• தகுதியான திட்டங்களை அறிந்து புதிய விண்ணப்பம் சமர்ப்பிக்க\n"
+          "• டிஜிவால்ட்டில் (DigiVault) சான்றிதழ்களை பதிவேற்ற\n"
+          "• ஆதார் மற்றும் வங்கி DBT கட்டண விவரங்கள் & ரசீது பெற\n"
+          "• பயன்பாட்டைப் பயன்படுத்துதல் மற்றும் மொழி மாற்றுதல்\n\n"
           "தயவுசெய்து உங்கள் கேள்வியைக் கேளுங்கள் அல்லது கீழே உள்ள தேர்வுகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்.";
     } else {
       text =
-          "I am JAGO, your Ministry of Tribal Affairs (MoTA) assistant. I can help you with:\n\n"
-          "• Tracking your Post-Matric & Pre-Matric scholarship application\n"
-          "• Checking your eligibility for MoTA tribal schemes\n"
-          "• Resolving document deficiencies (e.g. Income or Caste certificates)\n"
-          "• Checking DBT / Aadhaar bank account status\n\n"
-          "Feel free to ask a specific question or select one of the quick options below.";
+          "I am JAGO, your official AI assistant in the Dhriti app for the Ministry of Tribal Affairs (MoTA). I can help you with all app features:\n\n"
+          "• Tracking your scholarship application through 4-stage verification\n"
+          "• Applying for eligible MoTA schemes with 1-click submission\n"
+          "• Managing statutory ST certificates inside DigiVault\n"
+          "• Checking Aadhaar-linked DBT bank disbursement & downloading receipts\n"
+          "• Navigating the app, changing languages, and resolving document flags\n\n"
+          "Feel free to ask any question about the app or choose a quick topic below.";
     }
 
     return ChatMessage(
@@ -610,27 +693,46 @@ class JagoAIService {
       text: text,
       isUser: false,
       timestamp: DateTime.now(),
-      suggestionChips: [
-        JagoStrings.get('checkEligibility', lang),
-        JagoStrings.get('checkStatus', lang),
-        JagoStrings.get('documentsRequired', lang),
-        JagoStrings.get('dbtStatus', lang),
-      ],
+      suggestionChips: chips,
     );
   }
 
-  /// Calls Google Gemini API with explicit language grounding
+  /// Calls Google Gemini API with comprehensive Dhriti app knowledge grounding
   Future<String?> _callGeminiApi(String query, String languageCode) async {
     final profile = await _repository.getStudentProfile();
     final app = await _repository.getActiveApplication();
 
     final systemInstruction =
-        "You are JAGO, the official AI guidance assistant for the Ministry of Tribal Affairs (MoTA), Government of India. "
-        "You assist Scheduled Tribe (ST) students with scholarship applications, scheme eligibility (Post-Matric, Pre-Matric, National Overseas, Top Class Education), "
-        "DigiLocker document verification, income criteria (<= 2.5 Lakh for Post-Matric, <= 6 Lakh for Top Class), Aadhaar-NPCI DBT payment tracking, and tribal welfare office queries. "
-        "Student context: Name: ${profile['name']}, Category: ${profile['category']}, College: ${profile['institution']}, Active Application: ${app['schemeName']} (${app['status']}), DBT: ${app['dbtStatus']}. "
-        "CRITICAL RULE: The student interaction language is '$languageCode'. You MUST respond completely in this language ($languageCode: English if EN, Hindi if HI, Marathi if MR, Telugu if TE, Tamil if TA). "
-        "Provide friendly, empathetic, clear, and actionable advice with bullet points.";
+        "You are JAGO (जागो), the official multilingual AI guidance assistant inside the 'Dhriti' (धृति) mobile application developed for the Ministry of Tribal Affairs (MoTA), Government of India.\n\n"
+        "APP CONTEXT & ARCHITECTURE (DHRITI APP):\n"
+        "• Mission: Empowering Scheduled Tribe (ST) scholars across India with paperless statutory verification, DigiLocker integration, transparent status tracking, and direct Aadhaar-NPCI DBT bank disbursement.\n"
+        "• Five Main Bottom Navigation Tabs:\n"
+        "  1. 'Home' (घर): Displays active scholarship progress, eligible scheme recommendation cards, quick action tiles (Check Status, DigiVault, Eligibility Radar, Helpdesk), and the floating JAGO assistant.\n"
+        "  2. 'Applications' (आवेदन): Live tracking of submitted applications with a 4-stage verification timeline: (1) Institute Verification -> (2) District Welfare Officer (DWO) -> (3) State Welfare Officer (SWO) -> (4) DBT Bank Disbursement via PFMS. Allows viewing full application details.\n"
+        "  3. 'DigiVault' (डिजिव्हॉल्ट): Paperless document locker connected with DigiLocker API Setu. Automatically verifies ST Caste Certificate, Income Certificate, 10th/12th Marksheets, and Bank Passbook with green verification badges. Enables 1-click re-upload for any deficiency.\n"
+        "  4. 'Payments' (भुगतान / DBT): Direct Benefit Transfer tracker displaying credited amounts (e.g. ₹15,000 - ₹20,000), date credited, bank account last 4 digits, and PFMS UTR reference numbers. Allows students to preview and download official payment receipts.\n"
+        "  5. 'Profile' (प्रोफाइल): Displays student's full name, masked Aadhaar (•••• •••• 4821), APAAR ID (One Nation One Student ID), tribe/community (e.g. Bhil, Gond, Santhal), state domicile, annual family income, and settings.\n\n"
+        "• Key Workflows in the App:\n"
+        "  - How to Apply: Tap 'Apply Now' on Home or Schemes screen -> select eligible scheme -> documents are auto-fetched from DigiVault -> review and tap 'Submit Application'.\n"
+        "  - How to Check Status: Go to Home -> 'Check Status' or the 'Applications' tab to see real-time stage progress.\n"
+        "  - How to Fix Document Deficiency: If an officer flags an outdated certificate, a red alert banner appears with a 'Resolve' action. Upload the updated certificate in DigiVault, which notifies the officer in real-time.\n"
+        "  - How to Change Language: Tap the Language icon on the top bar or go to Profile -> Settings -> Language. Dhriti supports 5 languages: English, Hindi (हिंदी), Marathi (मराठी), Telugu (తెలుగు), and Tamil (தமிழ்).\n"
+        "  - Floating JAGO Assistant: JAGO is always accessible across EVERY screen of the app as a draggable floating button. Students can tap to type or speak by voice in their native language.\n"
+        "  - MoTA Central Schemes:\n"
+        "    • Post-Matric Scholarship for ST Students (Class 11 to Ph.D., annual family income <= ₹2.5 Lakh)\n"
+        "    • Pre-Matric Scholarship for ST Students (Classes 9 & 10, annual family income <= ₹2.5 Lakh)\n"
+        "    • National Overseas Scholarship for ST (Master's & Ph.D. abroad, annual income <= ₹6.0 Lakh)\n"
+        "    • National Fellowship & Scholarship for Higher Education of ST Students\n\n"
+        "STUDENT CONTEXT:\n"
+        "• Student Name: ${profile['name'] ?? 'Student'}\n"
+        "• Community / Category: ${profile['category'] ?? 'Scheduled Tribe (ST)'}\n"
+        "• Institution: ${profile['institution'] ?? 'Affiliated College'}\n"
+        "• Active Application: ${app['schemeName'] ?? 'Post-Matric Scholarship for ST Students'} (Status: ${app['status'] ?? 'Under Verification'})\n"
+        "• DBT Status: ${app['dbtStatus'] ?? 'Aadhaar Seeded'}\n\n"
+        "CRITICAL INSTRUCTIONS:\n"
+        "1. Response Language: The user is communicating in language code '$languageCode'. You MUST reply 100% in this language ($languageCode: English if EN, Hindi if HI, Marathi if MR, Telugu if TE, Tamil if TA). Do not mix languages unless mentioning official scheme names.\n"
+        "2. Answering Questions: When asked ANY question about the app (how to apply, how to check status, how to use DigiVault, how to get receipts, how to change language, how DBT works, who JAGO is), give clear, step-by-step, actionable guidance referencing the exact tabs, buttons, or features in the Dhriti app.\n"
+        "3. Tone: Warm, respectful, empathetic, and encouraging for tribal students.";
 
     final url = Uri.parse(ApiConstants.geminiEndpoint);
     final response = await http.post(
@@ -650,7 +752,7 @@ class JagoAIService {
         ],
         'generationConfig': {
           'temperature': 0.3,
-          'maxOutputTokens': 500,
+          'maxOutputTokens': 550,
         }
       }),
     );
